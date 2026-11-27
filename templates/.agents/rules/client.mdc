@@ -1,0 +1,15 @@
+---
+description: Client structure, state and copy (ZSORG §7)
+globs: "client/**"
+alwaysApply: false
+---
+# Client
+
+- Views mirror the route tree, and guards are UX only (U1).
+- Components are grouped by domain; `ui/` holds domain-free primitives (U2, U3).
+- Server data goes through the one fetch/cache layer, with explicit cache updates
+  and explicit refetching (U4). Don't add a parallel cache.
+- No prose in components: user-facing text comes from `core/copy/` through the
+  generated accessors (U5). API errors are shown by their code.
+- One wiring module per lib (U6): `client/src/<lib>.ts`.
+- Never render data as raw HTML, and check URL schemes from data (H5).

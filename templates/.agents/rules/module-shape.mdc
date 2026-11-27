@@ -1,0 +1,17 @@
+---
+description: Module shape, naming and function style (ZSORG §8, K5, K6)
+globs: "**/*.ts,**/*.tsx"
+alwaysApply: false
+---
+# Module shape
+
+- Constructors, not inheritance (M1): `createX(deps)` returns an object of
+  capabilities. Its type is `ReturnType<typeof createX>` (K5).
+- No barrel files (M3): import from the real path. A folder's `index.*` is its
+  module's entry point, not a re-export hub.
+- Names and paths both mirror the concept (M4):
+  `components/subscription/drawer/header.tsx` → `SubscriptionDrawerHeader`.
+  Named exports only.
+- `function` declarations at module level, arrows inside (K6).
+- Enums are `as const` arrays with a derived union (C2). Schema types are
+  `z.infer`, never restated.

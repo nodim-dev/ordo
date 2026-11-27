@@ -1,0 +1,19 @@
+---
+description: The project follows ZSORG; where the rules are and how to use them
+alwaysApply: true
+---
+# ZSORG
+
+This project follows **ZSORG <version> + <extensions>**. The rules are in
+`docs/zsorg/` (core in `ZSORG.md`, extensions in `ext/`). Rule IDs in these files
+(`L1`, `S2`, `TS-4`) refer to them.
+
+- Before changing a layer, read its ZSORG section. "Where does it go?" (§14)
+  answers most placement questions.
+- **Must** rules are hard boundaries. Other rules are defaults: break one only
+  with a reason, and write the reason down (in the change, or in `AGENTS.md`
+  under "Deviations").
+- Project facts in `AGENTS.md` (paths, invariants, commands) are specific; ZSORG
+  is general. If they conflict, say so instead of picking one silently.
+- Code, comments, names and agent docs are in English (M7). Only `core/copy/` and
+  `core/content/` are in other languages.

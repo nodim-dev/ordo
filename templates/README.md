@@ -1,0 +1,61 @@
+# ZSORG templates
+
+Starting points for a project that follows ZSORG. Copy them into the project root
+and fill in the `<placeholders>`. Delete every section and rule file that doesn't
+apply.
+
+| File | For |
+|---|---|
+| `AGENTS.md` | the agent entry point (A1) |
+| `CLAUDE.md` | a one-line pointer to `AGENTS.md`, for tools that look for it |
+| `.agents/rules/*.mdc` | the starter rule set (A2) |
+| `docs/operations/release.md` | the release checklist (R5) |
+| `docs/glossary.md` | official domain terms kept in their own language (M7) |
+| `CHANGELOG.md` | the changelog (R4) |
+| `patches/RATIONALE.md` | why each dependency patch exists (R2) |
+
+## With an agent
+
+Tell the agent, in the target repository:
+
+> Bootstrap ZSORG in this repository. ZSORG is at `<path to the zsorg folder>`.
+> Follow `bootstrap/SKILL.md` there.
+
+It works for a new project (it scaffolds the layout and proves the wiring with
+one example domain) and for an existing codebase (docs and config only, plus an
+adoption list). The agent agrees the declaration with you before writing
+anything. `bootstrap/` is also a valid skill folder: copy it into your agent's
+skills folder to make it available in every repository.
+
+The steps below are what the agent does, if you'd rather do it by hand.
+
+## Setting up
+
+1. **Vendor ZSORG.** Copy `ZSORG.md` and the extensions the project declares into
+   `docs/zsorg/` (`docs/zsorg/ZSORG.md`, `docs/zsorg/ext/<name>.md`). Only the
+   declared ones, so agents load exactly what applies. Updating to a new ZSORG
+   version is its own change (R1).
+2. **Copy the templates.** Fill in `AGENTS.md` with the project's real paths,
+   invariants and commands. Keep it short and point to code (A1).
+3. **Pick the rule files.**
+   - Core rules: keep all of them, and adjust the `globs` to the real paths.
+   - Extension rules (`ext-*.mdc`): keep only the declared extensions.
+   - Add project rules next to them for things ZSORG doesn't know (a critical
+     pipeline, an invariant that's easy to break). Name them after the concern,
+     not after ZSORG.
+4. **Link the tool folders** (A2). Point each agent tool's rules folder at
+   `.agents/rules`, usually with a symlink. Check what file format and
+   frontmatter each tool expects; some need a different extension or field
+   names.
+5. **Existing codebase:** also create `docs/zsorg-adoption.md` with the list of
+   deviations to fix (§16), and link it from `AGENTS.md`.
+
+## How the rule files are written
+
+- **Point to ZSORG, don't repeat it.** A rule file names the ZSORG rule IDs it
+  applies, plus a few lines that make them concrete for this project. The full
+  text stays in `docs/zsorg/`, so the two can't drift apart.
+- **Always-on rules are short.** Path-scoped rules (`globs`) can go deeper,
+  because they only load where they matter.
+- The frontmatter is the common `.mdc` format: `description`, `globs`,
+  `alwaysApply`.

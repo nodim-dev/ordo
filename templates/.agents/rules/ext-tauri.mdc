@@ -1,0 +1,13 @@
+---
+description: Tauri app rules (ZSORG ext/tauri.md); keep only if the project declares `tauri`
+globs: "desktop/**"
+alwaysApply: false
+---
+# Tauri
+
+- Each app has one role: client, server or standalone (TAURI-1). A client app has
+  no services, no database and no listening port.
+- The webview calls one bridge command, `api_request` (TAURI-2). Native commands
+  are only for native things (TAURI-4).
+- The CSP allows only IPC (TAURI-3). Capabilities are least-privilege (TAURI-5).
+- Credentials never reach the webview (TAURI-7).

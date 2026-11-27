@@ -1,0 +1,18 @@
+---
+description: Layer boundaries and dependency direction (ZSORG §3)
+alwaysApply: true
+---
+# Layers
+
+Follow the dependency table in ZSORG §3 (**must**, L1). Lint and CI enforce it
+(K7), so a violation is a design problem, not a lint problem: move the code down,
+usually into `core` or `lib`.
+
+- Edges are thin (L2): handlers and views call services and `core`, and hold no
+  business rules.
+- Only `<config path>` reads env (L3). The client gets public config from
+  `client/src/config.ts`, never env.
+- Services never import `api` (L4). Libs import only packages and utility libs,
+  never app code (B1).
+- Folder names are fixed (§2), and domain folder names are the same in every
+  layer.

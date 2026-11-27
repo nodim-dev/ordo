@@ -1,0 +1,19 @@
+---
+description: How agents work in this repo (ZSORG §15)
+alwaysApply: true
+---
+# Agent workflow
+
+- **Scope** (A4): the smallest change that solves the task. Mention extra cleanup
+  as a follow-up instead of doing it.
+- **Verify** (A5): format, lint, types and the relevant tests, plus a smoke check.
+  Say what you skipped.
+- **Docs** (A3): update `AGENTS.md`, rules and `docs/` in the same change. End with
+  a one-line sync note.
+- **Changelog** (R4): user- or operator-visible changes add a line under
+  `Unreleased`.
+- **Dependencies** (R1, R2): a new dependency needs a reason. Never drop a patch
+  without checking its removal criterion in `patches/RATIONALE.md`.
+- **Guardrails** (A6): deploying, applying migrations and destructive tooling need
+  explicit approval for each run, after you've stated what they do and imply.
+  Destructive tools run as a dry run first.

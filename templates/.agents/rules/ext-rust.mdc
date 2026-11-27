@@ -1,0 +1,16 @@
+---
+description: Rust server rules (ZSORG ext/rust.md); keep only if the project declares `rust`
+globs: "**/*.rs,**/Cargo.toml"
+alwaysApply: false
+---
+# Rust
+
+- One crate per layer; each `Cargo.toml` follows §3 (RS-1).
+- Structs with `new(deps)`, `Arc<dyn Trait>` for dependencies (RS-2). Rust naming:
+  `billing::FeaturePlansService`, no `mod.rs` (RS-3). `lib.rs` is the manifest
+  (RS-4).
+- Errors are `thiserror` enums with stable codes; `anyhow` only in binaries (RS-5).
+- Wire types derive `specta::Type`. After changing them, regenerate the TS
+  contracts and commit the output (RS-6).
+- sqlx with checked queries. Refresh `.sqlx/` with `cargo sqlx prepare` (RS-9).
+- `tracing` for logs, never `println!` outside CLI output (RS-17).

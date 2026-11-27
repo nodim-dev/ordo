@@ -1,0 +1,16 @@
+---
+description: Schema, migrations and DB invariants (ZSORG S5, S6)
+globs: "<db and migrations paths>"
+alwaysApply: false
+---
+# Database
+
+- The schema has one source of truth (S5): <the generated or SQL-first path, per
+  the language extension>.
+- Migrations follow expand/contract. Never edit a migration that has been applied
+  anywhere; fix forward. A hand edit to a generated migration is called out for
+  review.
+- Invariants the DB can express go in the DB (S6): unique, FK, check, triggers.
+  Remember `NULL` is distinct in `UNIQUE`; use a partial unique index.
+- **Applying migrations is an operator action** (A6). Prepare them, explain what
+  they change and which phase they're in, and wait for explicit approval.
