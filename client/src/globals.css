@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: oklch(0.99 0.003 250);
+  --foreground: oklch(0.22 0.02 260);
+  --muted: oklch(0.955 0.006 250);
+  --muted-foreground: oklch(0.52 0.02 260);
+  --border: oklch(0.9 0.008 250);
+  --primary: oklch(0.5 0.17 262);
+  --primary-foreground: oklch(0.98 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --ring: var(--primary);
+  --opinion: oklch(0.58 0.13 65);
+  --opinion-surface: oklch(0.97 0.03 80);
+}
+
+.dark {
+  --background: oklch(0.17 0.012 260);
+  --foreground: oklch(0.93 0.008 250);
+  --muted: oklch(0.24 0.014 260);
+  --muted-foreground: oklch(0.68 0.015 260);
+  --border: oklch(0.3 0.015 260);
+  --primary: oklch(0.72 0.13 262);
+  --primary-foreground: oklch(0.17 0.012 260);
+  --popover: oklch(0.21 0.014 260);
+  --opinion: oklch(0.78 0.12 75);
+  --opinion-surface: oklch(0.24 0.03 70);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-ring: var(--ring);
+  --color-opinion: var(--opinion);
+  --color-opinion-surface: var(--opinion-surface);
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Rendered spec content. */
+.spec-prose {
+  line-height: 1.7;
+}
+.spec-prose > * + * {
+  margin-top: 1rem;
+}
+.spec-prose h2 {
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.spec-prose h3 {
+  margin-top: 2rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.spec-prose a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+.spec-prose a:hover {
+  text-decoration: underline;
+}
+.spec-prose ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.spec-prose ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.spec-prose li + li,
+.spec-prose li > ul,
+.spec-prose li > ol {
+  margin-top: 0.35rem;
+}
+.spec-prose code {
+  border-radius: 0.3rem;
+  background: var(--muted);
+  padding: 0.1rem 0.3rem;
+  font-size: 0.875em;
+}
+.spec-prose pre {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--muted);
+  padding: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.spec-prose pre code {
+  background: none;
+  padding: 0;
+}
+.spec-prose strong {
+  font-weight: 600;
+}
+.spec-table {
+  overflow-x: auto;
+}
+.spec-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.spec-prose th,
+.spec-prose td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.45rem 0.75rem 0.45rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.spec-prose th {
+  font-weight: 600;
+}
+
+/* A rule: anchor link in the margin, highlight when linked to. */
+.spec-rule {
+  position: relative;
+  border-radius: 0.375rem;
+  transition: background-color 0.6s;
+}
+.spec-rule-anchor {
+  position: absolute;
+  left: -1.25rem;
+  opacity: 0;
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+li.spec-rule > .spec-rule-anchor {
+  left: -2.75rem;
+}
+.spec-rule:hover > .spec-rule-anchor {
+  opacity: 1;
+}
+.spec-target {
+  background: color-mix(in oklch, var(--primary) 12%, transparent);
+}
+
+/* Rule references. */
+.spec-ref {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+}
+
+/* Opinion callouts. */
+.spec-opinion {
+  border-left: 3px solid var(--opinion);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--opinion-surface);
+  padding: 0.9rem 1.1rem;
+}
+.spec-opinion > * + * {
+  margin-top: 0.6rem;
+}
+.spec-opinion-collapsed summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.spec-opinion-collapsed summary::-webkit-details-marker {
+  display: none;
+}
+.spec-opinion-collapsed:not([open]) {
+  padding-block: 0.5rem;
+}
+.spec-opinion-label {
+  margin-right: 0.35rem;
+  color: var(--opinion);
+  font-weight: 600;
+}

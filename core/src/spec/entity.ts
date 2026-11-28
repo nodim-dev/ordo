@@ -1,0 +1,109 @@
+import type { Root as HastRoot } from "hast";
+
+/** A file under `core/content/zsorg/`, with its path relative to that folder. */
+export interface ContentFile {
+  path: string;
+  text: string;
+}
+
+export const DOCUMENT_KINDS = ["core", "extension", "page"] as const;
+export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
+
+export interface Heading {
+  depth: number;
+  text: string;
+  /** GitHub-compatible anchor, so links written for GitHub keep working. */
+  anchor: string;
+}
+
+/** A `##` section. Core sections are pages of their own; others are outline entries. */
+export interface Section {
+  /** The section number in core (`3` for "## 3. Layers …"), if it has one. */
+  number: number | null;
+  title: string;
+  anchor: string;
+  /** URL slug for core section pages: the title without its number. */
+  slug: string;
+  route: string;
+  ruleIds: string[];
+  /** Rendered body. Only filled for core sections. */
+  body: HastRoot | null;
+}
+
+export interface ExtensionMeta {
+  name: string;
+  kind: string;
+  requires: string[];
+  worksWith: string[];
+}
+
+export interface SpecDocument {
+  /** `core`, `ext/<name>`, or the path without `.md` for other pages. */
+  id: string;
+  kind: DocumentKind;
+  path: string;
+  route: string;
+  title: string;
+  version: string | null;
+  frontmatter: Record<string, unknown>;
+  extension: ExtensionMeta | null;
+  /** Core: the part before the first section. Others: the whole document. */
+  body: HastRoot;
+  headings: Heading[];
+  sections: Section[];
+}
+
+export interface Rule {
+  id: string;
+  title: string;
+  /** Plain-text preview of the rule, for hover cards and search. */
+  preview: string;
+  documentId: string;
+  sectionAnchor: string | null;
+  anchor: string;
+  route: string;
+}
+
+export interface Opinion {
+  title: string;
+  /** The rule it explains: named in the title (`Opinion (P6)`), or the rule before it. */
+  ruleId: string | null;
+  documentId: string;
+  anchor: string;
+  route: string;
+  preview: string;
+}
+
+/** A non-Markdown file shown as source, such as a template rule file. */
+export interface SourceFile {
+  path: string;
+  route: string;
+  text: string;
+  language: string;
+}
+
+export const PROBLEM_KINDS = [
+  "duplicate-rule",
+  "unknown-reference",
+  "broken-link",
+  "unknown-extension",
+  "extension-table",
+] as const;
+export type ProblemKind = (typeof PROBLEM_KINDS)[number];
+
+export interface Problem {
+  kind: ProblemKind;
+  path: string;
+  message: string;
+}
+
+export interface Spec {
+  version: string | null;
+  documents: SpecDocument[];
+  rules: Rule[];
+  opinions: Opinion[];
+  sources: SourceFile[];
+  /** Extension names linked from core's extension table. */
+  listedExtensions: string[];
+  problems: Problem[];
+}

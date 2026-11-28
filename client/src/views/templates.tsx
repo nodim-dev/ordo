@@ -1,0 +1,31 @@
+import { Link } from "react-router";
+import { SpecDocumentPage } from "@/client/components/spec/document-page";
+import { getDocument, spec } from "@/client/state/spec";
+import { NotFound } from "./not-found";
+
+export function Templates() {
+  const document = getDocument("templates/README");
+  if (!document) return <NotFound />;
+  const files = spec.sources.filter((source) => source.path.startsWith("templates/"));
+  return (
+    <SpecDocumentPage
+      title={document.title}
+      body={document.body}
+      sections={document.sections}
+      footer={
+        <div>
+          <h2 className="mb-3 font-semibold">Files</h2>
+          <ul className="space-y-1 font-mono text-sm">
+            {files.map((file) => (
+              <li key={file.path}>
+                <Link to={file.route} className="text-primary hover:underline">
+                  {file.path.replace(/^templates\//, "")}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      }
+    />
+  );
+}

@@ -1,0 +1,41 @@
+import { Check, Copy } from "lucide-react";
+import { useState } from "react";
+import { Link, useParams } from "react-router";
+import { getSource } from "@/client/state/spec";
+import { Button } from "@/client/ui/button";
+import { NotFound } from "./not-found";
+
+export function Source() {
+  const path = useParams()["*"] ?? "";
+  const source = getSource(path);
+  const [copied, setCopied] = useState(false);
+  if (!source) return <NotFound />;
+
+  const copy = async () => {
+    await navigator.clipboard.writeText(source.text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
+  return (
+    <div className="max-w-4xl">
+      <p className="text-muted-foreground mb-2 text-sm">
+        <Link to="/templates" className="hover:text-foreground">
+          Templates
+        </Link>
+      </p>
+      <div className="flex items-center gap-4">
+        <h1 className="font-mono text-2xl font-bold tracking-tight">
+          {path.replace(/^templates\//, "")}
+        </h1>
+        <Button variant="outline" size="sm" className="ml-auto" onClick={copy}>
+          {copied ? <Check /> : <Copy />}
+          {copied ? "Copied" : "Copy"}
+        </Button>
+      </div>
+      <pre className="border-border bg-muted mt-6 overflow-x-auto rounded-lg border p-4 text-sm leading-relaxed">
+        <code>{source.text}</code>
+      </pre>
+    </div>
+  );
+}

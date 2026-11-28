@@ -7,7 +7,8 @@ description: Set up ZSORG in a repository, either a new project or an existing c
 
 You're setting up ZSORG in the repository you're working in (the **target**).
 ZSORG itself (the **source**) is the folder that contains `ZSORG.md`, `ext/`,
-`templates/` and this file. If you don't know where the source is, ask.
+`templates/` and `bootstrap/` (this file). In the ZSORG repository, that's
+`core/content/zsorg/`. If you don't know where the source is, ask.
 
 Read `ZSORG.md` (all of it) and `templates/README.md` before you start. Read each
 extension file once you know which ones the project declares.

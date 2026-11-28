@@ -771,7 +771,8 @@ for inner scopes and callbacks.
   `@/server`, `@/lib`), and an `overrides` entry per layer with
   `noRestrictedImports` for what that layer must not import. A boundary Biome
   can't express gets a small check script that runs in CI.
-- Tailwind classes are sorted by Biome's `useSortedClasses`.
+- Tailwind classes are sorted by Biome's `useTailwindSortedClasses` (still in the
+  nursery group, so enable it explicitly).
 - Type errors are caught by `tsc --noEmit`, not by the linter. Both run in every
   check (A5).
 - Every language keeps one formatter and one linter in CI. Rust uses rustfmt and

@@ -1,0 +1,11 @@
+---
+description: How agents work in this repo (ZSORG §15)
+alwaysApply: true
+---
+# Agent workflow
+
+- Smallest change that solves the task (A4).
+- Verify with `bun run check` (A5). Parser changes come with tests (T1).
+- Update `AGENTS.md` and `CHANGELOG.md` in the same change when behavior or
+  content changes (A3, R4).
+- Deploying is an operator action (A6).

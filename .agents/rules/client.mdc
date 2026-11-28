@@ -1,0 +1,13 @@
+---
+description: Site client rules (ZSORG §7, §8)
+globs: "client/**"
+alwaysApply: false
+---
+# Client
+
+- Views mirror the route tree (U1); components are grouped by area; `ui/` holds
+  primitives (U3).
+- Content comes only from `@/client/state/spec` (the build-time spec). Components
+  never read raw files (C7).
+- Module shape: named exports, `function` declarations at module level (M4, K6).
+- UI tests run in happy-dom (K4): `*.test.tsx` next to the code.

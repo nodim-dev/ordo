@@ -1,0 +1,22 @@
+---
+description: Writing and changing ZSORG's content
+globs: "core/content/**"
+alwaysApply: false
+---
+# Writing ZSORG content
+
+- **Plain Markdown only** (C7). No site-only syntax, no components, no HTML. Agents
+  read these files raw.
+- **Keep it project-agnostic.** No references to concrete projects.
+- **Rules start with a bold label**: `**L1.**` or `**L2. Title.**`, at the start of
+  a paragraph. The parser finds rules this way.
+- **Opinions** are blockquotes starting with `**Opinion: title.**` or
+  `**Opinion (P6): title.**`.
+- **Extension headers** are the paragraph after the title:
+  `**Version …** · Kind: … · Requires: … · Works with …`, with links to required
+  extensions.
+- **Rule IDs are stable.** Don't renumber or reuse an ID. A removed rule leaves a
+  gap.
+- Writing style: short sentences, plain words, one idea per bullet.
+- After every change: `bun run check:content` must report 0 problems. New
+  extensions also go in core's extension table.

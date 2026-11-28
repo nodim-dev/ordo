@@ -1,0 +1,29 @@
+import type { ComponentProps } from "react";
+import { useOpinionMode } from "@/client/state/settings";
+import { spec } from "@/client/state/spec";
+
+/** An `Opinion` blockquote: why ZSORG makes a choice. Collapsible site-wide. */
+export function SpecOpinionCallout({
+  id,
+  children,
+  "data-opinion": _ruleId,
+  ...props
+}: ComponentProps<"aside"> & { "data-opinion"?: string }) {
+  const mode = useOpinionMode();
+  const opinion = spec.opinions.find((item) => item.anchor === id);
+  if (mode === "collapsed") {
+    return (
+      <details id={id} className="spec-opinion spec-opinion-collapsed">
+        <summary>
+          <span className="spec-opinion-label">Opinion</span> {opinion?.title}
+        </summary>
+        {children}
+      </details>
+    );
+  }
+  return (
+    <aside id={id} className="spec-opinion" {...props}>
+      {children}
+    </aside>
+  );
+}

@@ -1,0 +1,36 @@
+import { resolve } from "node:path";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
+import { zsorgSpec } from "./tools/vite-spec";
+
+const alias = {
+  "@/core": resolve(import.meta.dirname, "core/src"),
+  "@/client": resolve(import.meta.dirname, "client/src"),
+  "@/tools": resolve(import.meta.dirname, "tools"),
+};
+
+// Plain environment by default; only UI tests get a DOM (K4).
+export default defineConfig({
+  resolve: { alias },
+  test: {
+    projects: [
+      {
+        resolve: { alias },
+        test: {
+          name: "plain",
+          environment: "node",
+          include: ["core/**/*.test.ts", "tools/**/*.test.ts"],
+        },
+      },
+      {
+        plugins: [react(), zsorgSpec()],
+        resolve: { alias },
+        test: {
+          name: "ui",
+          environment: "happy-dom",
+          include: ["client/**/*.test.tsx"],
+        },
+      },
+    ],
+  },
+});

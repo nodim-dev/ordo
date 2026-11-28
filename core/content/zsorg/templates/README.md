@@ -18,8 +18,9 @@ apply.
 
 Tell the agent, in the target repository:
 
-> Bootstrap ZSORG in this repository. ZSORG is at `<path to the zsorg folder>`.
-> Follow `bootstrap/SKILL.md` there.
+> Bootstrap ZSORG in this repository. ZSORG is at
+> `<path to the ZSORG repository>/core/content/zsorg`. Follow `bootstrap/SKILL.md`
+> there.
 
 It works for a new project (it scaffolds the layout and proves the wiring with
 one example domain) and for an existing codebase (docs and config only, plus an

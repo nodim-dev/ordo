@@ -1,0 +1,59 @@
+import { act, cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { afterEach, describe, expect, it } from "vitest";
+import { routes } from "@/client/app";
+import { $opinionMode } from "@/client/state/settings";
+import { getCore, getOpinionOfRule, spec } from "@/client/state/spec";
+
+function renderAt(path: string) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] });
+  render(<RouterProvider router={router} />);
+  return router;
+}
+
+afterEach(() => {
+  cleanup();
+  $opinionMode.set("shown");
+});
+
+describe("core section page", () => {
+  const section = getCore().sections.find((item) => item.ruleIds.length > 0);
+  if (!section) throw new Error("The content has no core section with rules.");
+
+  it("renders the section with an anchor for each of its rules", () => {
+    renderAt(section.route);
+    expect(screen.getByRole("heading", { level: 1, name: section.title })).toBeTruthy();
+    for (const id of section.ruleIds) {
+      expect(document.querySelector(`[data-rule="${id}"]`)?.id).toBe(id.toLowerCase());
+    }
+  });
+
+  it("links rule references to the rule", () => {
+    const rule = spec.rules.find((item) => item.route.startsWith(section.route));
+    renderAt(section.route);
+    const references = [...document.querySelectorAll<HTMLAnchorElement>("a[data-ref]")];
+    for (const reference of references) {
+      const target = spec.rules.find((item) => item.id === reference.dataset.ref);
+      expect(target, `reference ${reference.dataset.ref}`).toBeTruthy();
+      expect(reference.getAttribute("href")).toBe(target?.route);
+    }
+    expect(rule).toBeTruthy();
+  });
+
+  it("collapses opinions from the header toggle", async () => {
+    const withOpinion = getCore().sections.find((item) =>
+      item.ruleIds.some((id) => getOpinionOfRule(id)),
+    );
+    if (!withOpinion) return;
+    renderAt(withOpinion.route);
+    expect(document.querySelector("aside.spec-opinion")).toBeTruthy();
+
+    await userEvent.click(screen.getByRole("button", { name: "Collapse opinions" }));
+    await act(async () => {});
+    expect(document.querySelector("aside.spec-opinion")).toBeNull();
+    expect(document.querySelector("details.spec-opinion summary")?.textContent).toContain(
+      "Opinion",
+    );
+  });
+});
