@@ -9,3 +9,7 @@ alwaysApply: true
 - Update `AGENTS.md` and `CHANGELOG.md` in the same change when behavior or
   content changes (A3, R4).
 - Deploying is an operator action (A6).
+- End with the report (A7): verified, sync note, deciding rules, deviations, gaps.
+- Changing an enforcement template (`templates/biome.jsonc`, `tools/`,
+  `clippy.toml`, `Cargo.toml`) means running it against a scratch project with
+  one violation per rule, and checking the "Checked by" labels still hold.

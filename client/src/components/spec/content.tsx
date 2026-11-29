@@ -3,9 +3,11 @@ import { type Components, toJsxRuntime } from "hast-util-to-jsx-runtime";
 import { type ComponentProps, useMemo } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import { cn } from "@/client/ui/utils";
+import { isRuleCheck } from "@/core/spec/entity";
 import { SpecLink } from "./link";
 import { SpecOpinionCallout } from "./opinion-callout";
 import { SpecRuleBlock } from "./rule-block";
+import { SpecRuleChecks } from "./rule-checks";
 
 const components: Partial<Components> = {
   a: SpecLink,
@@ -25,6 +27,12 @@ const components: Partial<Components> = {
       </SpecRuleBlock>
     ) : (
       <li {...props} />
+    ),
+  span: ({ "data-check": checks, ...props }: ComponentProps<"span"> & { "data-check"?: string }) =>
+    checks === undefined ? (
+      <span {...props} />
+    ) : (
+      <SpecRuleChecks checks={checks.split(" ").filter(isRuleCheck)} />
     ),
   table: (props: ComponentProps<"table">) => (
     <div className="spec-table">

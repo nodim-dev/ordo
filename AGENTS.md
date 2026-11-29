@@ -45,9 +45,13 @@ editing any content file reloads the page.
 - **Writing ZSORG content:** see `.agents/rules/content.mdc`. In short: plain
   Markdown only, rule IDs are never reused or renumbered without a note, and the
   content check must pass.
-- **The parser depends on the content's conventions** (rule labels, `Opinion`
-  callouts, extension headers). Changing a convention means changing the parser
-  and its tests in the same change.
+- **The parser depends on the content's conventions** (rule labels, `Checked by`
+  markers, `Opinion` callouts, extension headers). Changing a convention means
+  changing the parser and its tests in the same change.
+- **Enforcement templates are code.** `templates/biome.jsonc`, `templates/tools/`
+  (GritQL plugins, `check-names.ts` with its test), `templates/Cargo.toml` and
+  `templates/clippy.toml` back the `lint` and `check` labels. This repo's own
+  `biome.jsonc` loads the plugins from there.
 
 ## Deviations from ZSORG
 

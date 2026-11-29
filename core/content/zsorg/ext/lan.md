@@ -17,7 +17,8 @@ extension says how to build them (for Rust: RS-15 and RS-16).
 
 **LAN-1. LAN clients are native apps.** A client that talks to a LAN server over
 the network is a native program, such as a Tauri client app (TAURI-1) or a CLI.
-Never a browser page.
+Never a browser page. _Checked by: review._
+
 - A browser can't pin a self-signed certificate (LAN-4), so it can't tell the real
   server from a fake one.
 - Signing requests (LAN-6) in page JavaScript would expose the device key to any
@@ -26,15 +27,15 @@ Never a browser page.
   UI reachable across the network needs a CA certificate, which means the
   internet setup in core, not this extension.
 
-**LAN-2. Three ways to run a LAN server, one codebase.** All three serve the same
-product API over the same services. They differ only in how the server is
-administered:
+**LAN-2. Three ways to run a LAN server, one codebase.** _Checked by: review._
+All three serve the same product API over the same services. They differ only in
+how the server is administered:
 
-| Shape | Admin through | Typical use |
-|---|---|---|
-| **Headless** | CLI subcommands | a machine without a desktop, run as an OS service |
-| **Browser admin** | an admin SPA served on loopback only (LAN-10) | a desktop machine, no app install beyond the server |
-| **Tauri server app** | its own webview UI, in-process (TAURI-8) | a desktop machine, with tray and native dialogs |
+| Shape                | Admin through                                 | Typical use                                         |
+| -------------------- | --------------------------------------------- | --------------------------------------------------- |
+| **Headless**         | CLI subcommands                               | a machine without a desktop, run as an OS service   |
+| **Browser admin**    | an admin SPA served on loopback only (LAN-10) | a desktop machine, no app install beyond the server |
+| **Tauri server app** | its own webview UI, in-process (TAURI-8)      | a desktop machine, with tray and native dialogs     |
 
 - **The admin API is never on the LAN.** It's a separate router, and only the
   admin channel of the chosen shape reaches it.
@@ -44,7 +45,8 @@ administered:
 
 ## Trust and identity
 
-**LAN-3. Device trust and user identity are separate layers.**
+**LAN-3. Device trust and user identity are separate layers.** _Checked by: test._
+
 - A client device is trusted after pairing (LAN-5).
 - A user identifies on top of that, for example with a staff login or a PIN. The
   server checks both on every request (S2).
@@ -53,7 +55,8 @@ administered:
 
 ## Protocol
 
-**LAN-4. TLS with a pinned certificate.**
+**LAN-4. TLS with a pinned certificate.** _Checked by: test._
+
 - On the LAN the server speaks **HTTPS only**. Plain HTTP is allowed only on
   loopback, behind an explicit dev flag, for tests.
 - On first start, the server creates a self-signed certificate (ECDSA P-256) and
@@ -65,7 +68,8 @@ administered:
 - Exactly one endpoint is public (unauthenticated). It returns only the program ID,
   the version and the protocol version (LAN-7).
 
-**LAN-5. Pairing: the code never crosses the network.**
+**LAN-5. Pairing: the code never crosses the network.** _Checked by: test._
+
 - The server shows a **pairing code** (in its admin UI or CLI): random, at least 60
   bits, from an alphabet without ambiguous characters (no `0/O`, `1/I`), grouped
   for typing (`ABCD-EFGH-JKMN`). It's masked in logs and console output by default.
@@ -82,7 +86,8 @@ administered:
   Each device can be revoked on its own, and a new code doesn't force every device
   to pair again.
 
-**LAN-6. Every request is signed.**
+**LAN-6. Every request is signed.** _Checked by: test._
+
 - Headers carry a timestamp, a nonce (16 random bytes) and
   `HMAC-SHA256(key, METHOD \n PATH?QUERY \n TS \n NONCE \n hex(SHA256(body)))`.
 - The server compares in constant time, and rejects requests whose clock skew is
@@ -96,10 +101,11 @@ returns an integer `proto` and feature flags. If the client doesn't support the
 server's protocol, it stops and says it needs updating. During a rollout, servers
 support the current and the previous `proto`. API changes follow expand/contract
 (S5): add endpoints and fields first, remove them once clients have updated.
+_Checked by: test, review._
 
 **LAN-8. The server sets explicit limits (H1):** body size, concurrent requests, open
 connections, header-read and request timeouts. After an authentication failure,
-the connection isn't kept open.
+the connection isn't kept open. _Checked by: review._
 
 ## Clients
 
@@ -107,11 +113,13 @@ the connection isn't kept open.
 user session tokens are stored in the OS keychain, or encrypted in the client's
 data store. No UI layer (webview, JS) ever receives them (TAURI-7). Each saved
 server is a **connection profile** (address, pinned fingerprint, device ID): user
-config, never env, never built into the binary.
+config, never env, never built into the binary. _Checked by: review._
 
 ## Administration
 
 **LAN-10. Browser admin is loopback-only, and still authenticated.**
+_Checked by: test._
+
 - **A separate listener bound to `127.0.0.1`** (and `::1`) serves the admin SPA and
   the admin API. It's not a route filter on the LAN listener, so a routing mistake
   can't expose admin to the network.
@@ -129,6 +137,8 @@ config, never env, never built into the binary.
 ## Running on customers' machines
 
 **LAN-11. The server is a long-running, self-updating service.**
+_Checked by: review._
+
 - It runs as an OS service (Windows service, systemd, launchd), or from the tray
   in a Tauri server app, and starts with the machine.
 - It owns its database: it backs it up and applies migrations at startup, and
@@ -149,8 +159,11 @@ until it's back.
 
 ## Tests
 
-**LAN-12. The protocol is security-critical (T7), so it gets full coverage,**
-including the negative cases:
+**LAN-12. The protocol is security-critical (T7), so it gets full coverage.**
+_Checked by: review._
+
+That includes the negative cases:
+
 - wrong fingerprint, wrong pairing proof, wrong pairing code
 - replayed nonce, clock skew outside the window, tampered body
 - revoked device, unknown device

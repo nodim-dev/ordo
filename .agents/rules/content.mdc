@@ -10,6 +10,13 @@ alwaysApply: false
 - **Keep it project-agnostic.** No references to concrete projects.
 - **Rules start with a bold label**: `**L1.**` or `**L2. Title.**`, at the start of
   a paragraph. The parser finds rules this way.
+- **Every rule says how it's checked** with `*Checked by: lint, review.*` at the
+  end of its first paragraph, or right after the label when the paragraph leads
+  into a list. Values: `lint`, `type`, `check`, `test`, `review` (see the table
+  in core's intro). Only claim an automatic check that the templates really
+  provide; otherwise it's `review`.
+- **Template files are checked too:** rule IDs and `§N` cited in `templates/`
+  (rule files, configs, scripts) must exist.
 - **Opinions** are blockquotes starting with `**Opinion: title.**` or
   `**Opinion (P6): title.**`.
 - **Extension headers** are the paragraph after the title:

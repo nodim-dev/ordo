@@ -1,0 +1,17 @@
+// K6: functions at module level are `function` declarations. Arrow functions are
+// for inner scopes and callbacks, so anything inside another function is fine.
+language js
+
+or { `const $name = $value`, `const $name: $type = $value`, `let $name = $value` } where {
+  $value <: or { JsArrowFunctionExpression(), JsFunctionExpression() },
+  $name <: not within or {
+    JsFunctionDeclaration(),
+    JsFunctionExpression(),
+    JsArrowFunctionExpression(),
+    JsMethodObjectMember()
+  },
+  register_diagnostic(
+    span=$name,
+    message="Module-level functions are `function` declarations, not arrow functions or function expressions (K6)."
+  )
+}

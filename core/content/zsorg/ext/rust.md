@@ -10,7 +10,7 @@ idioms for the module-shape rules.
 
 ## Layout
 
-**RS-1. A cargo workspace with one crate per layer.**
+**RS-1. A cargo workspace with one crate per layer.** _Checked by: lint._
 
 ```
 server/
@@ -38,13 +38,13 @@ server/
 > **Opinion: let the compiler enforce the layers.** In Rust, a crate can only use
 > what its `Cargo.toml` declares. With one crate per layer, the §3 table stops
 > being a lint rule and becomes a compile error: an upward import doesn't build.
-> It also keeps incremental builds fast. *Cost:* more `Cargo.toml` files, and a
+> It also keeps incremental builds fast. _Cost:_ more `Cargo.toml` files, and a
 > layer change sometimes means a workspace change.
 
 ## Module shape
 
 **RS-2. M1 in Rust:** a struct with private fields and a `new(deps)` constructor.
-It holds its dependencies and exposes capabilities as methods.
+It holds its dependencies and exposes capabilities as methods. _Checked by: review._
 
 ```rust
 pub struct FeaturePlansService {
@@ -68,6 +68,8 @@ impl FeaturePlansService {
 
 **RS-3. M4 in Rust: follow Rust's naming conventions.** The module path is part of
 the name, so the concept is spelled by **path + item** together.
+_Checked by: review._
+
 - Files and modules are `snake_case` and mirror the concept, like the TS paths do
   (`services/src/billing/feature_plans.rs`).
 - Items are named by thing and role, and read well when imported by name
@@ -81,9 +83,10 @@ the name, so the concept is spelled by **path + item** together.
 **RS-4. M3 in Rust: the crate root is the manifest.** `lib.rs` declares the modules
 and is the only place where `pub use` shapes the crate's public API. Nested
 modules don't re-export as hubs, and there are no glob re-exports (`pub use x::*`).
-Internals are `pub(crate)` by default.
+Internals are `pub(crate)` by default. _Checked by: review._
 
-**RS-5. Errors carry stable codes (S2, U5).**
+**RS-5. Errors carry stable codes (S2, U5).** _Checked by: lint, review._
+
 - Each lib or service crate defines its own error enums with `thiserror`.
 - Every variant has a stable code (`fn code(&self) -> &'static str`) and never
   user-facing prose.
@@ -94,7 +97,8 @@ Internals are `pub(crate)` by default.
 
 ## Contracts and domain types
 
-**RS-6. C3 in Rust: Rust types are the source.**
+**RS-6. C3 in Rust: Rust types are the source.** _Checked by: type, check._
+
 - Wire types live in `core` and derive `serde::{Serialize, Deserialize}` and
   `specta::Type`.
 - `contracts-gen` exports them, along with the error-code unions, as TS into
@@ -107,10 +111,11 @@ Internals are `pub(crate)` by default.
 
 > **Opinion: the strongest type system is the source.** Rust's types are stricter
 > than any schema language you'd add on top. Generating TS from them keeps the
-> client in sync without maintaining a third definition. *Cost:* the client only
+> client in sync without maintaining a third definition. _Cost:_ the client only
 > sees contract changes after regeneration, which is why CI checks for drift.
 
-**RS-7. C4 in Rust:**
+**RS-7. C4 in Rust:** _Checked by: review._
+
 - **Time:** `jiff` (`Timestamp`, `civil::Date`, `Zoned`). It's modelled on
   Temporal, so types match the client one to one.
 - **Money:** `rust_decimal`, or `i64` minor units.
@@ -119,7 +124,8 @@ Internals are `pub(crate)` by default.
 
 ## Server
 
-**RS-8. HTTP: tokio + axum + tower.**
+**RS-8. HTTP: tokio + axum + tower.** _Checked by: test, review._
+
 - A handler is: an auth extractor (the `withAuth` binding, which yields the
   principal), a validated input, access checks, service calls, then a response
   (S2, L2).
@@ -130,6 +136,8 @@ Internals are `pub(crate)` by default.
   open connections.
 
 **RS-9. DB: S5's SQL-first path, with sqlx for SQLite and Postgres.**
+_Checked by: type, check._
+
 - Migrations are ordered SQL files in `crates/db/migrations/` (`sqlx migrate add`),
   embedded with `sqlx::migrate!()`.
 - The process that owns the database applies them at startup. The migrator
@@ -144,6 +152,7 @@ Internals are `pub(crate)` by default.
 - Repos hold the pool, implement the repo traits and map rows to `core` types.
 
 **SQLite specifics:**
+
 - Connection options set `journal_mode = WAL`, `synchronous = FULL` for data that
   matters, `foreign_keys = ON` and a `busy_timeout`.
 - **One writer.** Writes go through a pool with a single connection, and reads
@@ -164,16 +173,18 @@ Internals are `pub(crate)` by default.
 > queries checked against them at build time, give the same guarantee S5 is after:
 > the schema and the code can't drift apart. sqlx does this for both SQLite and
 > Postgres, and it's async, so it fits axum without a blocking thread pool.
-> *Cost:* migrations are written by hand, so expand/contract (S5) needs more
+> _Cost:_ migrations are written by hand, so expand/contract (S5) needs more
 > discipline in review.
 
 **RS-10. Config (L3):** the `config` crate is the only reader of env vars, CLI
 arguments (`clap`) and config files. It returns a typed `AppConfig`. Secrets never
 appear in logs or `Debug` output; wrap them (for example with `secrecy`).
+_Checked by: lint, type._
 
 ## Tests
 
-**RS-11. §10 in Rust:**
+**RS-11. §10 in Rust:** _Checked by: review._
+
 - **Unit tests** go in `#[cfg(test)] mod tests` in the same file (T6). **Integration
   tests** go in the crate's `tests/` folder.
 - **Fakes and fixtures** live in the crate that owns the contract, behind a
@@ -184,21 +195,27 @@ appear in logs or `Debug` output; wrap them (for example with `secrecy`).
 - **API tests** call the `Router` directly with `tower::ServiceExt::oneshot`.
 - **Clock and randomness** are injected through traits (`Clock`, `IdSource`) (T5).
 
-**RS-12. Tooling:**
+**RS-12. Tooling:** _Checked by: lint._
+
 - `rustfmt`, plus `clippy` with `-D warnings`
 - `cargo test` in CI
 - edition 2024, with the toolchain pinned in `rust-toolchain.toml`
+- start from `templates/Cargo.toml` (workspace lints) and `templates/clippy.toml`:
+  env only in the config crate (RS-10), no `println!` outside the CLI's output
+  (RS-17), and no `unwrap()` / `expect()` outside tests (RS-5). A crate that's
+  allowed one of these says so at its root, with the rule ID.
 
 ## Libs
 
 **RS-13. B3 in Rust:** a product lib is one `Lib::new(config)` constructor. It
 exposes its routes as `fn router(&self) -> axum::Router`, which the app nests under
 its base path. Adapters are traits, callbacks are `Arc<dyn Fn ...>` or small
-traits, and the lib owns no app concepts (B4).
+traits, and the lib owns no app concepts (B4). _Checked by: review._
 
 ## Copy
 
-**RS-14. U5 in Rust:**
+**RS-14. U5 in Rust:** _Checked by: test._
+
 - Server-originated text (email, push, PDFs) is rendered with `fluent-bundle`
   from the same `core/copy/<locale>/<domain>.ftl` files the client uses. They're
   embedded at build time with `include_str!`, so the binary is self-contained.
@@ -209,7 +226,8 @@ traits, and the lib owns no app concepts (B4).
 ## Running on customers' machines
 
 **RS-15. A headless server is a plain binary, no Tauri.** `bins/server` builds
-without GUI dependencies.
+without GUI dependencies. _Checked by: review._
+
 - **CLI (S8):** `clap` subcommands. `serve` runs the server. Admin tasks (pairing,
   devices, backups, settings) are subcommands that build the same services as
   `serve` and call their methods (L2). No admin logic lives in the CLI code.
@@ -221,7 +239,8 @@ without GUI dependencies.
   config file from there.
 - **Self-update** (if offered) only installs signed builds (LAN-11).
 
-**RS-16. `lan` in Rust.**
+**RS-16. `lan` in Rust.** _Checked by: test, review._
+
 - **TLS:** `rustls`, with the self-signed certificate generated by `rcgen`
   (LAN-4).
 - **`crates/lib/lan-pairing/`:** one lib crate with both halves (B5): pairing
@@ -245,4 +264,4 @@ without GUI dependencies.
 **RS-17. Logging (§11):** `tracing` with a JSON `tracing-subscriber` in
 production. `tower-http`'s request-ID layers create and return the ID (O2), and a
 span per request carries it, with the principal's ID added by the auth extractor.
-Never `println!` outside the CLI's own output.
+Never `println!` outside the CLI's own output. _Checked by: lint, review._

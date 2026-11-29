@@ -12,13 +12,13 @@ talk to a server. The protocol between a client app and a LAN server is in `lan`
 
 ## App roles
 
-**TAURI-1. Every app has exactly one role.**
+**TAURI-1. Every app has exactly one role.** _Checked by: lint, review._
 
-| Role | Its UI is for | Its Rust backend | Network |
-|---|---|---|---|
-| **Client app** | working with the product | a thin gateway: forwards API calls to a server, holds credentials, does native things | outgoing only, never listens |
-| **Server app** | operating the server: status, pairing, devices, backups, settings | the services, the database and the API | serves the API on the LAN (a LAN server, LAN-2) |
-| **Standalone app** | working with the product, on one machine | the services, the database and the API, in-process | none |
+| Role               | Its UI is for                                                     | Its Rust backend                                                                      | Network                                         |
+| ------------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| **Client app**     | working with the product                                          | a thin gateway: forwards API calls to a server, holds credentials, does native things | outgoing only, never listens                    |
+| **Server app**     | operating the server: status, pairing, devices, backups, settings | the services, the database and the API                                                | serves the API on the LAN (a LAN server, LAN-2) |
+| **Standalone app** | working with the product, on one machine                          | the services, the database and the API, in-process                                    | none                                            |
 
 - **An app is never both a client and a server.** A client app has no services, no
   database and no listening port. A server app never connects to another server.
@@ -81,9 +81,11 @@ desktop/                    # one Tauri app crate per app (Tauri's "src-tauri")
 
 ## One API, behind one bridge
 
-**TAURI-2. The webview calls one bridge command.** The webview sends every API
-call through a single IPC command, `api_request({ method, path, headers, body })`,
-and gets back `{ status, headers, body }`. The Rust bridge routes it by role:
+**TAURI-2. The webview calls one bridge command.** _Checked by: review._ The
+webview sends every API call through a single IPC command,
+`api_request({ method, path, headers, body })`, and gets back
+`{ status, headers, body }`. The Rust bridge routes it by role:
+
 - **Client app:** sends it over HTTPS to the server in the connection profile,
   through `remote.rs`: signed and pinned for a LAN server (LAN-4 to LAN-6), with
   user auth for an internet server.
@@ -98,28 +100,29 @@ transport built on this command, so app code never knows where the API runs.
 > both a Tauri command and an HTTP endpoint, each handler would exist twice and
 > the two copies would drift. Sending the same HTTP-shaped request through the
 > bridge keeps one set of handlers, one contract (S2) and one test suite, whether
-> the router is in-process or on another machine. *Cost:* in-process calls are
+> the router is in-process or on another machine. _Cost:_ in-process calls are
 > serialized like HTTP. That is negligible for a UI.
 
 **TAURI-3. The webview has no network access to the backend.** The CSP
 `connect-src` allows only IPC (`ipc:`, and `http://ipc.localhost` on Windows). All
 backend traffic goes through Rust, because that's where certificate pinning,
 signing and credentials live (TAURI-7). If you need any other origin, such as
-analytics, list it explicitly.
+analytics, list it explicitly. _Checked by: review._
 
 **TAURI-4. Native commands are only for native things:** windows, the updater, the
 pairing flow, starting with the OS, file dialogs. They're thin edges (L2), grouped by
 domain under `commands/`. In a server or standalone app they call services; in a
 client app they call the gateway or native modules. Their types are exported with
-`tauri-specta` (C3).
+`tauri-specta` (C3). _Checked by: review._
 
 **TAURI-5. Capabilities are least-privilege.** Each window, or group of windows, gets
 a capability file listing only what it needs. The app's own commands are
-allow-listed explicitly.
+allow-listed explicitly. _Checked by: review._
 
 ## Trust and identity
 
-**TAURI-6. Trust by role.**
+**TAURI-6. Trust by role.** _Checked by: review._
+
 - **Client app, LAN server:** device pairing plus user identity (LAN-3, LAN-5).
 - **Client app, internet server:** standard user auth (sessions or tokens) over
   CA-signed TLS. Device pairing isn't needed.
@@ -130,17 +133,21 @@ allow-listed explicitly.
 fingerprints and session tokens are stored in the OS keychain (`keyring`) or
 encrypted in the app's data store. **The webview never receives them.** It only
 knows which server it's connected to and whether the connection is healthy.
+_Checked by: review._
 
 ## Server apps
 
 **TAURI-8. A server app is a LAN server (LAN-2) with a webview admin UI.**
+_Checked by: review._
+
 - It runs the same server code as the headless shape (RS-15, RS-16): the same
   `api` on the LAN listener, and `admin-api` reached in-process through the bridge
   instead of on loopback.
 - It starts serving when it starts, keeps serving while its window is closed
   (tray), and can be set to start with the OS (LAN-11).
 
-**TAURI-9. Config (L3) for desktop apps:** no env.
+**TAURI-9. Config (L3) for desktop apps:** no env. _Checked by: review._
+
 - User settings and connection profiles live in the app's data folder.
 - The webview gets public build-time config, as in core.
 - The binary is public, like a client bundle, so it holds no secrets. Anything
@@ -148,14 +155,15 @@ knows which server it's connected to and whether the connection is healthy.
 
 **TAURI-10. Data and migrations.** The app that owns the database (a server app
 or a standalone app) follows LAN-11 and RS-9: back up, migrate at startup, refuse a
-newer schema.
+newer schema. _Checked by: review._
 
 **TAURI-11. Updates are always signed** (the Tauri updater, with the public key in
-the config). The operator publishes update channels (A6).
+the config). The operator publishes update channels (A6). _Checked by: review._
 
 ## Tests
 
-**TAURI-12. §10 for Tauri:**
+**TAURI-12. §10 for Tauri:** _Checked by: review._
+
 - The API and the admin API are tested through their `Router`s (`oneshot`).
 - The client app's gateway is tested against a test server: routing, signing,
   pinning and error mapping.

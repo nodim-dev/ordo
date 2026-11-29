@@ -27,9 +27,10 @@ Intro text.
 
 ## 2. Layers
 
-**L1.** Imports **must** follow the table. See P1 and §1.
+**L1.** Imports **must** follow the table. See P1 and §1. *Checked by: lint.*
 
 **L2. Edges are thin.** Handlers delegate (L1). P-256 and D1 are not rules.
+*Checked by: review.*
 
 - a list item
 - another one
@@ -47,7 +48,7 @@ Works with [\`beta\`](beta.md)
 
 ## Basics
 
-**ALPHA-1. Alpha binds L1.** Follow L2 too.
+**ALPHA-1. Alpha binds L1.** Follow L2 too. *Checked by: lint, review.*
 `,
     "ext/beta.md": `# ZSORG extension: \`beta\`
 
@@ -55,11 +56,12 @@ Works with [\`beta\`](beta.md)
 
 ## Use
 
-**BETA-1. Beta needs alpha** (ALPHA-1).
+**BETA-1. Beta needs alpha.** See ALPHA-1. *Checked by: review.*
 `,
     "templates/README.md": "# Templates\n\nCopy [AGENTS.md](AGENTS.md).\n",
     "templates/AGENTS.md": "# AGENTS.md\n\n<placeholder>\n",
-    "templates/.agents/rules/layers.mdc": "---\ndescription: Layers\n---\n# Layers\n",
+    "templates/.agents/rules/layers.mdc":
+      "---\ndescription: Layers\n---\n# Layers\n\nFollow L1 (§2).\n",
     ...overrides,
   };
   return Object.entries(files).map(([path, text]) => ({ path, text }));

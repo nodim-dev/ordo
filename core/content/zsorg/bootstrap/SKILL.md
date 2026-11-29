@@ -38,6 +38,7 @@ extension file once you know which ones the project declares.
 - **Existing codebase:** anything else.
 
 For an existing codebase, look before you ask. Check:
+
 - manifests and lockfiles: `package.json`, `bun.lock` or other lockfiles,
   `Cargo.toml`, `tauri.conf.json`, `wrangler.*`
 - the folder tree (two or three levels), entry points, and the router
@@ -115,6 +116,10 @@ difference as a checkbox item.
 - **Each item says:** what's different, where (real paths), the rule ID, and the
   fix you suggest. Check with a search before you write an item; don't list
   suspicions.
+- **Run the checks once.** Copy the enforcement templates (templates README,
+  step 6), fit their paths, and run them: Biome, `tools/check-names.ts`, and for
+  Rust `cargo clippy -- -D warnings`. Every finding is evidence for an item.
+  Don't add them to CI yet, and don't fix code (ground rules).
 - **Group the items:**
   1. **Bugs:** a broken **must** rule, such as an upward import, env read on the
      client, or secrets in the client
@@ -123,6 +128,8 @@ difference as a checkbox item.
   4. **Copy and error codes**
   5. **Tests and tooling**
   6. one group per declared extension
+- **End with an "Open questions for ZSORG" section.** It's empty at first. Gaps
+  that agents report later go there (A7).
 - Order the work the way §16 does, and say which items can ship on their own.
 
 ## 6b. New project: scaffold it
@@ -140,7 +147,10 @@ features, just enough to prove the wiring works end to end:
   - `package.json` scripts: `dev`, `build`, `check` (format, lint, types, tests),
     `test` and `gen`
   - `tsconfig.json`: strict, with the path aliases
-  - `biome.json` with the §3 overrides (K7)
+  - `biome.jsonc`, `tools/biome/` and `tools/check-names.ts` from the templates
+    (K7), with `bun tools/check-names.ts` in the `check` script. For a Rust
+    server, the workspace lints from `templates/Cargo.toml` and
+    `templates/clippy.toml` (RS-12)
   - Vite with the `/api` proxy, and Vitest with a plain project and a happy-dom
     project (K4)
 - **Config:** `client/src/config.ts` with public config, and the server's one env
@@ -155,12 +165,15 @@ features, just enough to prove the wiring works end to end:
   list.
 - **Every path in `AGENTS.md` and the rule globs exists.**
 - **Every rule ID you cite exists** in the vendored `docs/zsorg/`.
+- **The always-on rule files are short.** They point to ZSORG sections instead of
+  repeating them (A2).
 - **New project:** `bun run check` passes, and the example flow works in the
   browser or the app.
 
 ## 8. Report
 
 Tell the user:
+
 - what you wrote and what you changed, file by file. For existing agent docs, say
   what was kept, moved, replaced and removed.
 - the assumptions you made

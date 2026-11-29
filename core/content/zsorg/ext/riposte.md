@@ -16,8 +16,10 @@ Reference: the Riposte README, next to the library's source.
 **RP-1. One wiring module (U6).** `client/src/riposte.ts` creates the client with
 `createRiposteClient({ onError, onUnexpectedError })` and exports `riposte`,
 `createFetcher` and `createMutator`. The rest of the app imports from there.
+*Checked by: review.*
 
 **RP-2. Fetchers and mutators live in `client/src/state/<domain>/` (U4).**
+*Checked by: review.*
 - Fetchers are named as stores (`$widgets`). The cache key is the request (path +
   query). A fetcher waits while any query value is empty.
 - A mutator states its target (`"PATCH /api/widgets/:widgetId"`), which cache it
@@ -28,24 +30,25 @@ Reference: the Riposte README, next to the library's source.
 **RP-3. Requests are strings:** `"METHOD /path/:param"`, or a bare path for `GET`.
 `:param` segments are filled from `input` and checked at compile time. The other
 fields become the JSON body, or the query string for `GET` and `DELETE`.
+*Checked by: type.*
 
 **RP-4. Schemas come from `core` (C3).** The request schema is `expects` and the
 response schema is `returns`. Codecs (Zod `z.codec`) turn wire JSON into app types
 such as `Temporal.PlainDate`. Schemas live in `core/src/<domain>/`, not under
-`server/api`.
+`server/api`. *Checked by: type.*
 
 ## Server (requires `ts`)
 
 **RP-5. Handlers use the helpers:** `checkFields(data, Schema)` returns the data or
 an error `Response`, and `success(data, schema?)` / `error(status, body)` return a
 `Response`. The handler shape is S2: `withAuth` → `checkFields` → access check →
-services → `success`.
+services → `success`. *Checked by: review.*
 
 ## Wire format
 
 **RP-6. S2's format:** the HTTP status plus a JSON resource on success; on error,
 `{ code, message?, fields? }`. There's no envelope, and the client derives success
-UX itself.
+UX itself. *Checked by: type, test.*
 
 ## Gaps in Riposte today
 

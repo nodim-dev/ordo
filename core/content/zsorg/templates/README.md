@@ -4,15 +4,20 @@ Starting points for a project that follows ZSORG. Copy them into the project roo
 and fill in the `<placeholders>`. Delete every section and rule file that doesn't
 apply.
 
-| File | For |
-|---|---|
-| `AGENTS.md` | the agent entry point (A1) |
-| `CLAUDE.md` | a one-line pointer to `AGENTS.md`, for tools that look for it |
-| `.agents/rules/*.mdc` | the starter rule set (A2) |
-| `docs/operations/release.md` | the release checklist (R5) |
-| `docs/glossary.md` | official domain terms kept in their own language (M7) |
-| `CHANGELOG.md` | the changelog (R4) |
-| `patches/RATIONALE.md` | why each dependency patch exists (R2) |
+| File                         | For                                                                                           |
+| ---------------------------- | --------------------------------------------------------------------------------------------- |
+| `AGENTS.md`                  | the agent entry point (A1)                                                                    |
+| `CLAUDE.md`                  | a one-line pointer to `AGENTS.md`, for tools that look for it                                 |
+| `.agents/rules/*.mdc`        | the starter rule set (A2)                                                                     |
+| `docs/operations/release.md` | the release checklist (R5)                                                                    |
+| `docs/glossary.md`           | official domain terms kept in their own language (M7)                                         |
+| `CHANGELOG.md`               | the changelog (R4)                                                                            |
+| `patches/RATIONALE.md`       | why each dependency patch exists (R2)                                                         |
+| `biome.jsonc`                | Biome with the §3 layer table, core purity and module shape (K7)                              |
+| `tools/biome/*.grit`         | Biome plugins for what Biome has no rule for: classes, function style, env, core's clock (K7) |
+| `tools/check-names.ts`       | the M4 name check, with its test; add `bun tools/check-names.ts` to `check`                   |
+| `Cargo.toml`                 | Rust server: the workspace with its lints (RS-1, RS-12)                                       |
+| `clippy.toml`                | Rust server: env, printing and panics (RS-5, RS-10, RS-17)                                    |
 
 ## With an agent
 
@@ -50,6 +55,12 @@ The steps below are what the agent does, if you'd rather do it by hand.
    names.
 5. **Existing codebase:** also create `docs/zsorg-adoption.md` with the list of
    deviations to fix (§16), and link it from `AGENTS.md`.
+6. **Turn on the checks** (K7, RS-12). Copy `biome.jsonc` and `tools/`, and for a
+   Rust server `clippy.toml` and the lints from `Cargo.toml`. Fit the paths to
+   the project, and delete the overrides for layers it doesn't have. A new
+   project runs them in `check` from the start. An existing codebase runs them
+   once, puts what they find on the adoption list, and adds each one to CI when
+   its items are fixed (§16, step 6).
 
 ## How the rule files are written
 

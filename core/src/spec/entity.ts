@@ -53,9 +53,22 @@ export interface SpecDocument {
   sections: Section[];
 }
 
+/**
+ * How a project checks a rule, from the rule's `*Checked by: …*` marker. Every
+ * check but `review` is automatic once the project's setup follows the templates.
+ */
+export const RULE_CHECKS = ["lint", "type", "check", "test", "review"] as const;
+export type RuleCheck = (typeof RULE_CHECKS)[number];
+
+export function isRuleCheck(value: string): value is RuleCheck {
+  return (RULE_CHECKS as readonly string[]).includes(value);
+}
+
 export interface Rule {
   id: string;
   title: string;
+  /** Empty for principles, which other rules make concrete. */
+  checks: RuleCheck[];
   /** Plain-text preview of the rule, for hover cards and search. */
   preview: string;
   documentId: string;
@@ -88,6 +101,8 @@ export const PROBLEM_KINDS = [
   "broken-link",
   "unknown-extension",
   "extension-table",
+  "missing-check",
+  "unknown-check",
 ] as const;
 export type ProblemKind = (typeof PROBLEM_KINDS)[number];
 

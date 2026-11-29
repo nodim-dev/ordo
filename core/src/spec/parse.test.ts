@@ -55,6 +55,24 @@ describe("parseSpec", () => {
     );
   });
 
+  it("reads how each rule is checked, and leaves the marker out of titles and previews", () => {
+    expect(spec.rules.map((rule) => [rule.id, rule.checks])).toEqual([
+      ["P1", []],
+      ["P2", []],
+      ["L1", ["lint"]],
+      ["L2", ["review"]],
+      ["ALPHA-1", ["lint", "review"]],
+      ["BETA-1", ["review"]],
+    ]);
+    const l1 = spec.rules.find((rule) => rule.id === "L1");
+    expect(l1?.preview).not.toContain("Checked by");
+    expect(spec.rules.find((rule) => rule.id === "L2")?.preview).not.toContain("Checked by");
+    const markers = findInHast(core?.sections[1]?.body, (node) => node.tagName === "span").map(
+      (node) => (node.properties as Record<string, string>).dataCheck,
+    );
+    expect(markers).toEqual(["lint", "review"]);
+  });
+
   it("finds opinions and the rule each one explains", () => {
     expect(spec.opinions.map((opinion) => [opinion.ruleId, opinion.title])).toEqual([
       ["P2", "One place is enough"],
@@ -116,7 +134,7 @@ describe("parseSpec", () => {
     const broken = parseSpec(
       buildContentFiles({
         "ext/beta.md":
-          "# ZSORG extension: `beta`\n\n**BETA-1.** See L9, §9, [x](nope.md), [y](alpha.md#nope).\n\n**BETA-1.** Again.\n",
+          "# ZSORG extension: `beta`\n\n**BETA-1.** See L9, §9, [x](nope.md), [y](alpha.md#nope). *Checked by: review.*\n\n**BETA-1.** Again. *Checked by: review.*\n",
       }),
     );
     expect(broken.problems.map((problem) => problem.kind).sort()).toEqual([
@@ -125,6 +143,54 @@ describe("parseSpec", () => {
       "duplicate-rule",
       "unknown-reference",
       "unknown-reference",
+    ]);
+  });
+
+  it("reads a check marker right after the label, for rules that lead into a list", () => {
+    const leadIn = parseSpec(
+      buildContentFiles({
+        "ext/beta.md":
+          "# ZSORG extension: `beta`\n\n**BETA-1.** *Checked by: test.* Two kinds:\n- one\n- two\n",
+      }),
+    );
+    const beta = leadIn.rules.find((rule) => rule.id === "BETA-1");
+    expect(beta?.checks).toEqual(["test"]);
+    expect(beta?.title).toBe("Two kinds");
+    expect(beta?.preview).not.toContain("Checked by");
+  });
+
+  it("reports rules without a check marker, and unknown checks", () => {
+    const unchecked = parseSpec(
+      buildContentFiles({
+        "ext/beta.md":
+          "# ZSORG extension: `beta`\n\n**BETA-1.** No marker.\n\n**BETA-2.** Odd. *Checked by: lint, vibes.*\n",
+      }),
+    );
+    expect(unchecked.problems.map((problem) => [problem.kind, problem.message])).toEqual([
+      ["missing-check", expect.stringContaining("BETA-1")],
+      ["unknown-check", expect.stringContaining('"vibes"')],
+    ]);
+    expect(unchecked.rules.find((rule) => rule.id === "BETA-2")?.checks).toEqual(["lint"]);
+  });
+
+  it("reports unknown rule and section references in template files", () => {
+    const stale = parseSpec(
+      buildContentFiles({
+        "templates/.agents/rules/layers.mdc":
+          "# Layers\n\nFollow L1 and L7 (§2, §8). P-256 is fine.\n",
+      }),
+    );
+    expect(stale.problems).toEqual([
+      {
+        kind: "unknown-reference",
+        path: "templates/.agents/rules/layers.mdc",
+        message: "L7 doesn't exist.",
+      },
+      {
+        kind: "unknown-reference",
+        path: "templates/.agents/rules/layers.mdc",
+        message: "§8 doesn't exist.",
+      },
     ]);
   });
 });

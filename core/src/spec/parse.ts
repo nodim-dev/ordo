@@ -19,18 +19,21 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 import { parse as parseYaml } from "yaml";
-import type {
-  ContentFile,
-  DocumentKind,
-  ExtensionMeta,
-  Heading,
-  Opinion,
-  Problem,
-  Rule,
-  Section,
-  SourceFile,
-  Spec,
-  SpecDocument,
+import {
+  type ContentFile,
+  type DocumentKind,
+  type ExtensionMeta,
+  type Heading,
+  isRuleCheck,
+  type Opinion,
+  type Problem,
+  RULE_CHECKS,
+  type Rule,
+  type RuleCheck,
+  type Section,
+  type SourceFile,
+  type Spec,
+  type SpecDocument,
 } from "./entity";
 import { findReferenceTokens, getReferencePrefixes, type ReferencePrefixes } from "./reference";
 import {
@@ -42,6 +45,7 @@ import {
 } from "./route";
 
 const RULE_ID_PATTERN = /^([A-Z]+-\d+|[A-Z]\d+)\.(?:\s+|$)/;
+const CHECK_PATTERN = /^Checked by: (.+)\.$/;
 const PREVIEW_LENGTH = 420;
 
 const markdown = unified().use(remarkParse).use(remarkGfm).use(remarkFrontmatter, ["yaml"]);
@@ -85,6 +89,7 @@ export function parseSpec(files: ContentFile[]): Spec {
     rewriteLinks(draft, context);
     insertReferences(draft.tree, draft.document.path, context);
   }
+  for (const source of sources) checkSourceReferences(source, context);
 
   const documents = drafts.map((draft) => finishDocument(draft, coreSections));
   const listedExtensions = core ? findListedExtensions(core.tree) : [];
@@ -276,7 +281,13 @@ function collectRulesAndOpinions(
     let sectionAnchor = block.section?.section.anchor ?? null;
     let lastRuleId: string | null = null;
 
-    const addRule = (id: string, title: string, preview: string, node: RootContent) => {
+    const addRule = (
+      id: string,
+      title: string,
+      preview: string,
+      node: RootContent,
+      checks: RuleCheck[],
+    ) => {
       if (seen.has(id)) {
         problems.push({
           kind: "duplicate-rule",
@@ -296,6 +307,7 @@ function collectRulesAndOpinions(
       rules.push({
         id,
         title,
+        checks,
         preview,
         documentId: document.id,
         sectionAnchor,
@@ -314,7 +326,8 @@ function collectRulesAndOpinions(
       if (node.type === "paragraph") {
         const id = getRuleId(node);
         if (!id) return;
-        addRule(id, getRuleTitle(node), getPreview(block.nodes, index), node);
+        const checks = readChecks(id, node, document.path, problems);
+        addRule(id, getRuleTitle(node), getPreview(block.nodes, index), node, checks);
         return;
       }
       if (node.type === "list" && node.ordered && block.section?.section.number === 1) {
@@ -347,7 +360,13 @@ function collectRulesAndOpinions(
 /** Core §1 is a numbered list; item N is principle PN. */
 function collectPrinciples(
   list: List,
-  addRule: (id: string, title: string, preview: string, node: RootContent) => void,
+  addRule: (
+    id: string,
+    title: string,
+    preview: string,
+    node: RootContent,
+    checks: RuleCheck[],
+  ) => void,
 ): void {
   list.children.forEach((item, index) => {
     const paragraph = item.children[0];
@@ -355,7 +374,7 @@ function collectPrinciples(
     const strong = paragraph.children[0];
     const title = strong?.type === "strong" ? cleanTitle(toPlainText(strong)) : "";
     const preview = truncate(toBlockText({ ...paragraph, children: paragraph.children.slice(1) }));
-    addRule(`P${index + 1}`, title, preview, item as unknown as RootContent);
+    addRule(`P${index + 1}`, title, preview, item as unknown as RootContent, []);
   });
 }
 
@@ -369,8 +388,59 @@ function getRuleTitle(paragraph: Paragraph): string {
   const strong = paragraph.children[0] as Strong;
   const inStrong = cleanTitle(toPlainText(strong).replace(RULE_ID_PATTERN, ""));
   if (inStrong) return inStrong;
-  const rest = toPlainText({ ...paragraph, children: paragraph.children.slice(1) }).trim();
+  const rest = toPlainText({ ...paragraph, children: getRuleText(paragraph) }).trim();
   return truncate(firstSentence(rest), 90);
+}
+
+/**
+ * The `*Checked by: lint, review.*` marker: at the end of a rule's first paragraph,
+ * or right after its label when the paragraph leads into a list.
+ */
+function findCheckMarker(paragraph: Paragraph): PhrasingContent | null {
+  const text = paragraph.children
+    .slice(1)
+    .filter((node) => node.type !== "text" || node.value.trim() !== "");
+  for (const node of [text[0], text[text.length - 1]]) {
+    if (node?.type === "emphasis" && CHECK_PATTERN.test(toPlainText(node))) return node;
+  }
+  return null;
+}
+
+/** A rule paragraph's text without its label and check marker. */
+function getRuleText(paragraph: Paragraph): PhrasingContent[] {
+  const marker = findCheckMarker(paragraph);
+  return paragraph.children.slice(1).filter((node) => node !== marker);
+}
+
+/** Reads the check marker, marks it for the site, and reports missing or unknown checks. */
+function readChecks(
+  id: string,
+  paragraph: Paragraph,
+  path: string,
+  problems: Problem[],
+): RuleCheck[] {
+  const marker = findCheckMarker(paragraph);
+  if (!marker) {
+    problems.push({
+      kind: "missing-check",
+      path,
+      message: `Rule ${id} doesn't say how it's checked (*Checked by: …* in its first paragraph).`,
+    });
+    return [];
+  }
+  const names = (CHECK_PATTERN.exec(toPlainText(marker))?.[1] ?? "").split(/,\s*/);
+  const checks: RuleCheck[] = [];
+  for (const name of names) {
+    if (isRuleCheck(name)) checks.push(name);
+    else
+      problems.push({
+        kind: "unknown-check",
+        path,
+        message: `Rule ${id} is checked by "${name}", which isn't one of ${RULE_CHECKS.join(", ")}.`,
+      });
+  }
+  setProperties(marker as RootContent, { dataCheck: checks.join(" ") }, "span");
+  return checks;
 }
 
 /** The rule's paragraph plus what follows it, up to the next rule, heading or opinion. */
@@ -384,9 +454,7 @@ function getPreview(nodes: RootContent[], index: number): string {
       if (node.type === "paragraph" && getRuleId(node)) break;
     }
     const withoutLabel =
-      i === index && node.type === "paragraph"
-        ? { ...node, children: node.children.slice(1) }
-        : node;
+      i === index && node.type === "paragraph" ? { ...node, children: getRuleText(node) } : node;
     parts.push(toBlockText(withoutLabel));
     if (parts.join(" ").length > PREVIEW_LENGTH) break;
   }
@@ -515,6 +583,21 @@ function splitReferences(node: Text, path: string, context: LinkContext): RootCo
   if (position < node.value.length)
     result.push({ type: "text", value: node.value.slice(position) });
   return result;
+}
+
+/**
+ * Template files (rule files, configs, scripts) cite rule IDs too, but aren't pages.
+ * A reference there that doesn't exist is reported like one in a page.
+ */
+function checkSourceReferences(source: SourceFile, context: LinkContext): void {
+  for (const token of findReferenceTokens(source.text, context.prefixes)) {
+    if (getReferenceRoute(token.text, token.kind, context)) continue;
+    context.problems.push({
+      kind: "unknown-reference",
+      path: source.path,
+      message: `${token.text} doesn't exist.`,
+    });
+  }
 }
 
 function getReferenceRoute(text: string, kind: "rule" | "section", context: LinkContext) {

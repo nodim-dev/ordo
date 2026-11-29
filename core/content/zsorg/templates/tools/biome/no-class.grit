@@ -1,0 +1,11 @@
+// M1, K5: stateful modules are built by factory functions, not classes.
+// A real exception (a platform API that needs a subclass) is a deviation:
+// `// biome-ignore lint/plugin: <rule ID and reason>` on the line before.
+language js
+
+or { JsClassDeclaration(), JsClassExpression(), JsClassExportDefaultDeclaration() } as $class where {
+  register_diagnostic(
+    span=$class,
+    message="No classes: build stateful modules with a factory function, createX(deps) (M1, K5)."
+  )
+}

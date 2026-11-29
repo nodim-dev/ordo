@@ -155,6 +155,27 @@ li.spec-rule > .spec-rule-anchor {
   background: color-mix(in oklch, var(--primary) 12%, transparent);
 }
 
+/* How a rule is checked: small labels after its label. Review is the one to watch. */
+.spec-rule-checks {
+  display: inline-flex;
+  gap: 0.25rem;
+  vertical-align: 0.1em;
+}
+.spec-rule-check {
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0 0.45rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72em;
+  font-style: normal;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.spec-rule-check-review {
+  border-color: var(--opinion);
+  color: var(--opinion);
+}
+
 /* Rule references. */
 .spec-ref {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;

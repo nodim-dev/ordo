@@ -12,10 +12,11 @@ extension only adds what is specific to the server.
 
 **TS-1. Runtime:** Bun (K3), or an edge runtime such as Cloudflare Workers. The
 toolchain is Bun either way. Workers projects add Wrangler, run through
-`bun run`.
+`bun run`. _Checked by: review._
 
 **TS-2. HTTP: Hono.** Handlers take and return the web-standard `Request` and
-`Response` (S2).
+`Response` (S2). _Checked by: review._
+
 - `server/src/app.ts` builds the Hono app and mounts `api/<domain>` routers.
 - Product libs are mounted with one delegating line each (B3):
   `app.on(["GET", "POST"], "/api/auth/*", (c) => services.auth.handler(c.req.raw))`.
@@ -31,15 +32,17 @@ toolchain is Bun either way. Workers projects add Wrangler, run through
 
 **TS-3. `core` is imported directly.** There's no code generation. Client and
 server import the same `core/` modules through a path alias (`@/core/...`).
+_Checked by: type._
 
 **TS-4. Contracts are Zod schemas in `core` (C3).** Request and response schemas
 live in `core/src/<domain>/`. The server validates requests with them, and the
 client types requests with them. A validation failure returns 400 with a stable
-code and the field errors.
+code and the field errors. _Checked by: type, test._
 
 ## Env, config and composition
 
-**TS-5. Env (L3):** only `server/src/config.ts` reads env.
+**TS-5. Env (L3):** only `server/src/config.ts` reads env. _Checked by: lint._
+
 - **Bun:** env (`Bun.env`) is read once at startup, and `config.ts` returns a
   typed, frozen `AppConfig`.
 - **Workers:** env arrives with each event. Each entry handler (`fetch`,
@@ -51,10 +54,13 @@ code and the field errors.
 with a plain function or a DI container (for example Awilix). It's built lazily on
 first use: once per process on Bun, and once per isolate after `initEnv` on
 Workers. Handlers get it through `getServices()` inside the handler.
+_Checked by: review._
 
 ## Database
 
 **TS-7. Drizzle ORM, schema in code (S5, preferred path).**
+_Checked by: lint, check._
+
 - The schema lives in `server/src/db/schema/`, one file per table.
 - Migrations are generated with `drizzle-kit generate`. Custom SQL (triggers,
   backfills) goes through `drizzle-kit generate --custom`.
@@ -68,7 +74,8 @@ Workers. Handlers get it through `getServices()` inside the handler.
 
 ## Tests
 
-**TS-8. Server tests use Vitest (K4):**
+**TS-8. Server tests use Vitest (K4):** _Checked by: review._
+
 - **Services:** built with fakes through their factories (T4).
 - **Repos:** run against a real database. SQLite / D1 use an in-memory SQLite
   (`bun:sqlite` or `better-sqlite3`). Postgres uses PGlite or a local instance.
@@ -80,17 +87,19 @@ Workers. Handlers get it through `getServices()` inside the handler.
 
 **TS-9. K7 on the server:** the server layers in §3 get their own Biome
 `overrides` (for example, `server/src/api/**` must not import `@/server/repos` or
-`@/server/db`). CI fails on violations.
+`@/server/db`). CI fails on violations. `templates/biome.jsonc` has them.
+_Checked by: lint._
 
 ## Copy
 
 **TS-10. U5 on a TS server:** server-originated text is rendered with
 `@fluent/bundle`, using the generated accessors in `core/src/generated/` (the same
 ones the client uses), so message IDs and arguments are typechecked.
+_Checked by: type._
 
 ## Logging
 
 **TS-11. Logging (§11):** a small JSON logger over `console` (Workers collect
 console output as structured logs). Hono's `requestId` middleware creates and
 returns the ID (O2), and `AsyncLocalStorage` carries it, with the principal, to
-every log entry.
+every log entry. _Checked by: review._

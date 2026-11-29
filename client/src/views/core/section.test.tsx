@@ -29,6 +29,19 @@ describe("core section page", () => {
     }
   });
 
+  it("shows how each rule is checked", () => {
+    renderAt(section.route);
+    for (const id of section.ruleIds) {
+      const rule = spec.rules.find((item) => item.id === id);
+      if (!rule || rule.checks.length === 0) continue;
+      const labels = document.querySelectorAll(`[data-rule="${id}"] .spec-rule-check`);
+      expect(
+        [...labels].map((label) => label.textContent),
+        id,
+      ).toEqual(rule.checks);
+    }
+  });
+
   it("links rule references to the rule", () => {
     const rule = spec.rules.find((item) => item.route.startsWith(section.route));
     renderAt(section.route);
