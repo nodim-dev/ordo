@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { useOpinionMode } from "@/client/state/settings";
 import { spec } from "@/client/state/spec";
 
-/** An `Opinion` blockquote: why ZSORG makes a choice. Collapsible site-wide. */
+/** An `Opinion` blockquote: why Ordo makes a choice. Collapsible site-wide. */
 export function SpecOpinionCallout({
   id,
   children,

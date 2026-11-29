@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
-import { zsorgSpec } from "./tools/vite-spec";
+import { ordoSpec } from "./tools/vite-spec";
 
 const alias = {
   "@/core": resolve(import.meta.dirname, "core/src"),
@@ -23,7 +23,7 @@ export default defineConfig({
         },
       },
       {
-        plugins: [react(), zsorgSpec()],
+        plugins: [react(), ordoSpec()],
         resolve: { alias },
         test: {
           name: "ui",

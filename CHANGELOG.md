@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to ZSORG and its site. The format follows
+All notable changes to Ordo and its site. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow
 [semver](https://semver.org) (REPO-3).
 
@@ -30,16 +30,19 @@ All notable changes to ZSORG and its site. The format follows
 
 ### Changed
 
+- Renamed from ZSORG to **Ordo**: the core is `ORDO.md`, content lives in
+  `core/content/ordo/`, and projects vendor it into `docs/ordo/` with
+  `docs/ordo-adoption.md` as the adoption list.
 - Core rule IDs name their section, like extension IDs do: `L1` is now
   `LAYER-1`, `S2` is `SERV-2`, `P6` is `PRIN-6`, and so on. Rule anchors
   on the site change with them. §13 is now "Repository", to match `REPO`.
-- Content moved to `core/content/zsorg/` (CORE-7).
+- Content moved to `core/content/ordo/` (CORE-7).
 - STACK-7: the Biome config is `biome.jsonc`, so overrides and disabled rules can
   say why. The `@/lib` alias is gone; libs are imported through their layer's alias.
 - CLNT-4 and REPO-5 labels reworded so their "Checked by" label reads cleanly;
   LAN-12's label is now a full sentence.
 - The template rule files say how to look up a section or rule instead of
-  reading all of `ZSORG.md`, and to skip Opinion callouts unless deviating.
+  reading all of `ORDO.md`, and to skip Opinion callouts unless deviating.
 - The bootstrap skill runs the checks once on an existing codebase and lists
   the findings on the adoption list, which now ends with open questions for
-  ZSORG.
+  Ordo.

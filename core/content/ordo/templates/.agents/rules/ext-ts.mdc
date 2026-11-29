@@ -1,0 +1,13 @@
+---
+description: TypeScript server rules (Ordo ext/ts.md); keep only if the project declares `ts`
+globs: "server/**/*.ts"
+alwaysApply: false
+---
+# TypeScript server
+
+- Hono, with web-standard `Request`/`Response` (TS-2). Route files hold no logic.
+- Contracts are Zod schemas in `core`, imported directly (TS-3, TS-4).
+- Only `server/src/config.ts` reads env (TS-5). Services come from `getServices()`
+  inside handlers, never at module top level (TS-6).
+- Drizzle: schema in `server/src/db/schema/`, migrations generated (TS-7).
+- API tests go through `app.request(...)` (TS-8).

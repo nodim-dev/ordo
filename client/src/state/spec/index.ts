@@ -1,4 +1,4 @@
-import spec from "virtual:zsorg/spec";
+import spec from "virtual:ordo/spec";
 import type { Opinion, Rule, Section, SpecDocument } from "@/core/spec/entity";
 
 /** The spec is built into the bundle at build time, so lookups are synchronous. */
@@ -13,7 +13,7 @@ export function getDocument(id: string): SpecDocument | undefined {
 
 export function getCore(): SpecDocument {
   const core = documentsById.get("core");
-  if (!core) throw new Error("The content has no ZSORG.md.");
+  if (!core) throw new Error("The content has no ORDO.md.");
   return core;
 }
 

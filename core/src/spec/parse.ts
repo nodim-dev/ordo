@@ -60,7 +60,7 @@ interface Draft {
 }
 
 /**
- * Builds the spec from the files in `core/content/zsorg/`. Pure: the caller reads
+ * Builds the spec from the files in `core/content/ordo/`. Pure: the caller reads
  * the files. Problems (broken links, unknown references) are collected, not thrown,
  * so the site can still render while the check tool reports them.
  */
@@ -117,7 +117,7 @@ function toSourceFile(file: ContentFile): SourceFile {
 }
 
 function getDocumentKind(path: string): DocumentKind {
-  if (path === "ZSORG.md") return "core";
+  if (path === "ORDO.md") return "core";
   if (path.startsWith("ext/")) return "extension";
   return "page";
 }
@@ -182,7 +182,7 @@ function createDraft(file: ContentFile): Draft {
   };
 }
 
-/** `Kind: platform · Requires: ZSORG core + [rust](rust.md) · Works with [lan](lan.md)` */
+/** `Kind: platform · Requires: Ordo core + [rust](rust.md) · Works with [lan](lan.md)` */
 function parseExtensionHeader(path: string, header: Paragraph): ExtensionMeta {
   const name = /^ext\/(.+)\.md$/.exec(path)?.[1] ?? path;
   const segments: PhrasingContent[][] = [[]];
@@ -525,7 +525,7 @@ function resolveLink(fromPath: string, url: string, context: LinkContext): strin
 /** Replaces rule IDs (`LAYER-1`, `RS-9`) and `§3` in text with links. */
 function insertReferences(tree: Root, path: string, context: LinkContext): void {
   const roots: { children: RootContent[] }[] = [tree];
-  if (path === "ZSORG.md") {
+  if (path === "ORDO.md") {
     for (const entry of context.coreSections) roots.push({ children: entry.nodes });
   }
   for (const root of roots) transformText(root, path, context);

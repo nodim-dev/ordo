@@ -23,7 +23,7 @@ describe("parseSpec", () => {
 
   it("reads the title and version, and splits core into section pages", () => {
     expect(spec.version).toBe("0.1 (draft)");
-    expect(core?.title).toBe("ZSORG: test");
+    expect(core?.title).toBe("Ordo: test");
     expect(core?.sections.map((section) => [section.number, section.slug, section.route])).toEqual([
       [1, "principles", "/core/principles"],
       [2, "layers", "/core/layers"],
@@ -134,7 +134,7 @@ describe("parseSpec", () => {
     const broken = parseSpec(
       buildContentFiles({
         "ext/beta.md":
-          "# ZSORG extension: `beta`\n\n**BETA-1.** See LAYER-9, §9, [x](nope.md), [y](alpha.md#nope). *Checked by: review.*\n\n**BETA-1.** Again. *Checked by: review.*\n",
+          "# Ordo extension: `beta`\n\n**BETA-1.** See LAYER-9, §9, [x](nope.md), [y](alpha.md#nope). *Checked by: review.*\n\n**BETA-1.** Again. *Checked by: review.*\n",
       }),
     );
     expect(broken.problems.map((problem) => problem.kind).sort()).toEqual([
@@ -150,7 +150,7 @@ describe("parseSpec", () => {
     const leadIn = parseSpec(
       buildContentFiles({
         "ext/beta.md":
-          "# ZSORG extension: `beta`\n\n**BETA-1.** *Checked by: test.* Two kinds:\n- one\n- two\n",
+          "# Ordo extension: `beta`\n\n**BETA-1.** *Checked by: test.* Two kinds:\n- one\n- two\n",
       }),
     );
     const beta = leadIn.rules.find((rule) => rule.id === "BETA-1");
@@ -163,7 +163,7 @@ describe("parseSpec", () => {
     const unchecked = parseSpec(
       buildContentFiles({
         "ext/beta.md":
-          "# ZSORG extension: `beta`\n\n**BETA-1.** No marker.\n\n**BETA-2.** Odd. *Checked by: lint, vibes.*\n",
+          "# Ordo extension: `beta`\n\n**BETA-1.** No marker.\n\n**BETA-2.** Odd. *Checked by: lint, vibes.*\n",
       }),
     );
     expect(unchecked.problems.map((problem) => [problem.kind, problem.message])).toEqual([

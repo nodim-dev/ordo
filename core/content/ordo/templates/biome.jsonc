@@ -1,0 +1,484 @@
+// Biome for an Ordo project (STACK-7): formatting, lint, and the §3 layer table.
+//
+// - Paths assume one client app (`client/src/`) and a TS server (`server/src/`).
+//   With several apps (§2), repeat the client overrides per `client/<app>/src/`
+//   and add `client/shared/src/`. With a Rust server, delete the server overrides
+//   and keep the client and core ones; the crates enforce the server layers (RS-1).
+// - Cross-layer imports use the path aliases (`@/client/…`, `@/core/…`,
+//   `@/server/…`). The `../**/<layer>` patterns catch relative imports that
+//   leave a layer.
+// - Turning a rule off needs a comment here saying why (STACK-7). A deviation in code
+//   is `// biome-ignore <rule>: <rule ID and reason>` on the line before.
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!**/generated", "!core/content"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 100 },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "plugins": [
+    // MOD-1, STACK-5: factories, no classes.
+    "./tools/biome/no-class.grit",
+    // STACK-6: module-level functions are declarations.
+    "./tools/biome/function-declarations.grit"
+  ],
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        // MOD-4: named exports only, so a name is the same at every import site.
+        "noDefaultExport": "error",
+        // LAYER-3: env is read only in server/src/config.ts (allowed below).
+        "noProcessEnv": "error"
+      },
+      "performance": {
+        // MOD-3: no barrel files, import from the real path.
+        "noBarrelFile": "error",
+        "noReExportAll": "error"
+      },
+      "nursery": {
+        // STACK-7: still in the nursery group, so enabled explicitly.
+        "useTailwindSortedClasses": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      // Tool config files must default-export their config.
+      "includes": ["*.config.ts", "*.config.mts"],
+      "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+    },
+    {
+      // LAYER-3: Bun.env and import.meta.env, everywhere but the config module.
+      "includes": ["**", "!server/src/config.ts"],
+      "plugins": ["./tools/biome/env.grit"]
+    },
+    {
+      // LAYER-3: the one reader of env.
+      "includes": ["server/src/config.ts"],
+      "linter": { "rules": { "style": { "noProcessEnv": "off" } } }
+    },
+
+    // ── core ────────────────────────────────────────────────────────────────
+    {
+      // CORE-1: core is pure. Libs in core/src/lib follow LIB-1 instead (below).
+      "includes": ["core/src/**", "!core/src/lib/**"],
+      "plugins": ["./tools/biome/core-purity.grit"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/client/**", "@/server/**", "../**/client/**", "../**/server/**"],
+                    "message": "core imports only packages and lib (§3)."
+                  },
+                  {
+                    "group": [
+                      "node:*",
+                      "bun",
+                      "bun:*",
+                      "react",
+                      "react/**",
+                      "react-dom",
+                      "react-dom/**",
+                      "hono",
+                      "hono/**",
+                      "drizzle-orm",
+                      "drizzle-orm/**",
+                      "nanostores",
+                      "@nanostores/**"
+                    ],
+                    "message": "core is pure: no I/O, no framework (CORE-1)."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "Date": "Use Temporal types, and pass `now` in (CORE-1, CORE-4).",
+                  "performance": "Pass the clock in (CORE-1).",
+                  "fetch": "core does no I/O (CORE-1).",
+                  "XMLHttpRequest": "core does no I/O (CORE-1).",
+                  "WebSocket": "core does no I/O (CORE-1).",
+                  "crypto": "Pass the ID or random source in (CORE-1).",
+                  "setTimeout": "core has no timers (CORE-1).",
+                  "setInterval": "core has no timers (CORE-1).",
+                  "localStorage": "core does no I/O (CORE-1).",
+                  "sessionStorage": "core does no I/O (CORE-1).",
+                  "window": "core runs on client and server alike (CORE-1).",
+                  "document": "core runs on client and server alike (CORE-1).",
+                  "navigator": "core runs on client and server alike (CORE-1).",
+                  "process": "core reads no env (CORE-1, LAYER-3).",
+                  "Bun": "core runs on client and server alike (CORE-1)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    // ── libs (LIB-1, LIB-5) ───────────────────────────────────────────────────────
+    {
+      // LIB-1: a lib imports only packages and other libs, never app code.
+      "includes": ["client/src/lib/**", "server/src/lib/**", "core/src/lib/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/client/**",
+                      "!@/client/lib/**",
+                      "@/server/**",
+                      "!@/server/lib/**",
+                      "@/core/**",
+                      "!@/core/lib/**"
+                    ],
+                    "message": "A lib imports only packages and other libs, never app code (LIB-1)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+
+    // ── client (§3, CLNT-3) ─────────────────────────────────────────────────────
+    {
+      // CLNT-3: ui is domain-free. LIB-5: the client never imports a lib's server half.
+      "includes": ["client/src/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/core/**",
+                      "!@/core/lib/**",
+                      "@/client/*",
+                      "@/client/state/**",
+                      "@/client/components/**",
+                      "@/client/views/**",
+                      "../**/state/**",
+                      "../**/components/**",
+                      "../**/views/**"
+                    ],
+                    "message": "ui is domain-free: packages, lib and other ui only (CLNT-3, §3)."
+                  },
+                  {
+                    "group": ["@/core/lib/*/server", "@/core/lib/*/server/**"],
+                    "message": "The client imports only a lib's client half (LIB-5)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // §3: wiring modules (<lib>.ts, config.ts) import lib and core only.
+      "includes": ["client/src/*.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/client/state/**",
+                      "@/client/components/**",
+                      "@/client/views/**",
+                      "./state/**",
+                      "./components/**",
+                      "./views/**"
+                    ],
+                    "message": "Wiring modules import lib and core only (§3)."
+                  },
+                  {
+                    "group": ["@/core/lib/*/server", "@/core/lib/*/server/**"],
+                    "message": "The client imports only a lib's client half (LIB-5)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // §3: state doesn't import UI.
+      "includes": ["client/src/state/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/client/components/**",
+                      "@/client/views/**",
+                      "@/client/ui/**",
+                      "../**/components/**",
+                      "../**/views/**",
+                      "../**/ui/**"
+                    ],
+                    "message": "state doesn't import components, views or ui (§3)."
+                  },
+                  {
+                    "group": ["@/core/lib/*/server", "@/core/lib/*/server/**"],
+                    "message": "The client imports only a lib's client half (LIB-5)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // §3: components don't import views.
+      "includes": ["client/src/components/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/client/views/**", "../**/views/**"],
+                    "message": "components don't import views (§3)."
+                  },
+                  {
+                    "group": ["@/core/lib/*/server", "@/core/lib/*/server/**"],
+                    "message": "The client imports only a lib's client half (LIB-5)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // LIB-5 for the rest of the client (views, app.tsx).
+      "includes": ["client/src/views/**", "client/src/*.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/core/lib/*/server", "@/core/lib/*/server/**"],
+                    "message": "The client imports only a lib's client half (LIB-5)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+
+    // ── server: TS servers only (TS-9). Delete with a Rust server. ──────────
+    {
+      // §3: the config module imports env, core and lib only.
+      "includes": ["server/src/config.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/server/api/**",
+                      "@/server/services/**",
+                      "@/server/repos/**",
+                      "@/server/db/**",
+                      "./api/**",
+                      "./services/**",
+                      "./repos/**",
+                      "./db/**"
+                    ],
+                    "message": "config imports env, core and lib only (§3)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // §3: db is the bottom layer.
+      "includes": ["server/src/db/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/server/repos/**",
+                      "@/server/services/**",
+                      "@/server/api/**",
+                      "../**/repos/**",
+                      "../**/services/**",
+                      "../**/api/**"
+                    ],
+                    "message": "db doesn't import repos, services or api (§3)."
+                  },
+                  {
+                    "group": ["@/core/lib/*/client", "@/core/lib/*/client/**"],
+                    "message": "The server imports only a lib's server half (LIB-5)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // §3: repos sit on db.
+      "includes": ["server/src/repos/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/server/services/**",
+                      "@/server/api/**",
+                      "../**/services/**",
+                      "../**/api/**"
+                    ],
+                    "message": "repos don't import services or api (§3)."
+                  },
+                  {
+                    "group": ["@/core/lib/*/client", "@/core/lib/*/client/**"],
+                    "message": "The server imports only a lib's server half (LIB-5)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // LAYER-4: services never import api. TS-7: only db and repos build queries.
+      "includes": ["server/src/services/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/server/api/**", "../**/api/**"],
+                    "message": "Services never import api (LAYER-4)."
+                  },
+                  {
+                    "group": ["drizzle-orm", "drizzle-orm/**"],
+                    "message": "Queries are built in repos (SERV-4, TS-7)."
+                  },
+                  {
+                    "group": ["@/core/lib/*/client", "@/core/lib/*/client/**"],
+                    "message": "The server imports only a lib's server half (LIB-5)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      // §3: api reaches services through the accessor, never repos, db or config.
+      "includes": ["server/src/api/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@/server/repos/**",
+                      "@/server/db/**",
+                      "@/server/config",
+                      "../**/repos/**",
+                      "../**/db/**",
+                      "../**/config"
+                    ],
+                    "message": "api uses the services accessor, core and lib only (§3)."
+                  },
+                  {
+                    "group": ["drizzle-orm", "drizzle-orm/**"],
+                    "message": "Queries are built in repos (SERV-4, TS-7)."
+                  },
+                  {
+                    "group": ["@/core/lib/*/client", "@/core/lib/*/client/**"],
+                    "message": "The server imports only a lib's server half (LIB-5)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+
+    // ── tools ───────────────────────────────────────────────────────────────
+    {
+      // §3: dev tools import only core and lib.
+      "includes": ["tools/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/client/**", "@/server/**", "../client/**", "../server/**"],
+                    "message": "tools import only core and lib (§3)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -28,7 +28,7 @@ export function checkSpec(spec: Spec): Problem[] {
     if (listed.has(name)) continue;
     problems.push({
       kind: "extension-table",
-      path: "ZSORG.md",
+      path: "ORDO.md",
       message: `Extension "${name}" is missing from the extension table.`,
     });
   }
@@ -36,7 +36,7 @@ export function checkSpec(spec: Spec): Problem[] {
     if (names.has(name)) continue;
     problems.push({
       kind: "extension-table",
-      path: "ZSORG.md",
+      path: "ORDO.md",
       message: `The extension table lists "${name}", which has no file.`,
     });
   }

@@ -1,0 +1,26 @@
+---
+description: The project follows Ordo; where the rules are and how to use them
+alwaysApply: true
+---
+# Ordo
+
+This project follows **Ordo <version> + <extensions>**. The rules are in
+`docs/ordo/` (core in `ORDO.md`, extensions in `ext/`). Rule IDs in these files
+(`LAYER-1`, `SERV-2`, `TS-4`) refer to them.
+
+- **Look rules up, don't read the whole file.** Before changing a layer, read its
+  section: find it with `grep -n "^## 6\." docs/ordo/ORDO.md` and read up to
+  the next `## `. Find one rule with `grep -n "^\*\*SERV-2\." docs/ordo/`.
+  "Where does it go?" (§14) answers most placement questions.
+- **Skip the Opinion callouts** (`> **Opinion …`) unless you're about to break
+  the rule they explain. They give the reasons, not the rules.
+- **Must** rules are hard boundaries. Other rules are defaults: break one only
+  with a reason, and write the reason down (in the change, or in `AGENTS.md`
+  under "Deviations").
+- **Checked by** ends each rule's first paragraph. `lint`, `type`, `check` and
+  `test` fail CI. `review` is the part no tool catches, so check the rules that
+  list it yourself before you finish, for the layers you touched.
+- Project facts in `AGENTS.md` (paths, invariants, commands) are specific; Ordo
+  is general. If they conflict, say so instead of picking one silently.
+- Code, comments, names and agent docs are in English (MOD-7). Only `core/copy/`
+  and `core/content/` are in other languages.

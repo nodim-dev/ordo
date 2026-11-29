@@ -1,9 +1,9 @@
 ---
-description: Writing and changing ZSORG's content
+description: Writing and changing Ordo's content
 globs: "core/content/**"
 alwaysApply: false
 ---
-# Writing ZSORG content
+# Writing Ordo content
 
 - **Plain Markdown only** (CORE-7). No site-only syntax, no components, no HTML.
   Agents read these files raw.

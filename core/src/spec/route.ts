@@ -1,7 +1,7 @@
 /** How content is addressed on the site (CORE-7: by path or slug). */
 
 export function getDocumentRoute(path: string): string {
-  if (path === "ZSORG.md") return "/";
+  if (path === "ORDO.md") return "/";
   const extension = /^ext\/([^/]+)\.md$/.exec(path);
   if (extension) return `/ext/${extension[1]}`;
   if (path === "templates/README.md") return "/templates";
@@ -22,6 +22,6 @@ export function getRuleAnchor(ruleId: string): string {
 }
 
 export function getDocumentId(path: string): string {
-  if (path === "ZSORG.md") return "core";
+  if (path === "ORDO.md") return "core";
   return path.replace(/\.md$/, "");
 }

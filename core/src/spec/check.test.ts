@@ -12,7 +12,7 @@ describe("checkSpec", () => {
     const spec = parseSpec(
       buildContentFiles({
         "ext/beta.md":
-          "# ZSORG extension: `beta`\n\n**Version 0.1 (draft), for ZSORG 0.1** · Kind: platform · Requires: ZSORG core + [`gamma`](gamma.md)\n",
+          "# Ordo extension: `beta`\n\n**Version 0.1 (draft), for Ordo 0.1** · Kind: platform · Requires: Ordo core + [`gamma`](gamma.md)\n",
       }),
     );
     const problems = checkSpec(spec).filter((problem) => problem.kind === "unknown-extension");
@@ -24,7 +24,7 @@ describe("checkSpec", () => {
     const files = buildContentFiles().filter((file) => file.path !== "ext/beta.md");
     files.push({
       path: "ext/delta.md",
-      text: "# ZSORG extension: `delta`\n\n**Version 0.1 (draft), for ZSORG 0.1** · Kind: x · Requires: ZSORG core\n",
+      text: "# Ordo extension: `delta`\n\n**Version 0.1 (draft), for Ordo 0.1** · Kind: x · Requires: Ordo core\n",
     });
     const messages = checkSpec(parseSpec(files))
       .filter((problem) => problem.kind === "extension-table" || problem.kind === "broken-link")

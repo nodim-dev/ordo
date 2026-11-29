@@ -9,7 +9,7 @@ export function Bootstrap() {
   return (
     <SpecDocumentPage
       eyebrow="Agent skill"
-      title="Bootstrapping ZSORG"
+      title="Bootstrapping Ordo"
       header={
         typeof description === "string" && <p className="text-muted-foreground">{description}</p>
       }

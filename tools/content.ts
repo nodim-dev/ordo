@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import type { ContentFile } from "../core/src/spec/entity";
 
-export const CONTENT_DIR = resolve(import.meta.dirname, "../core/content/zsorg");
+export const CONTENT_DIR = resolve(import.meta.dirname, "../core/content/ordo");
 
 /** Reads every file under the content folder, with paths relative to it. */
 export function readContentFiles(dir = CONTENT_DIR): ContentFile[] {

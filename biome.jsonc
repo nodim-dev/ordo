@@ -1,4 +1,4 @@
-// Biome for this repo (STACK-7). The plugins are ZSORG's own templates, so the repo
+// Biome for this repo (STACK-7). The plugins are Ordo's own templates, so the repo
 // that ships them also runs them. Content under core/content is Markdown and
 // template files, and isn't linted here.
 {
@@ -9,11 +9,11 @@
   "css": { "parser": { "tailwindDirectives": true } },
   "plugins": [
     // MOD-1, STACK-5: factories, no classes.
-    "./core/content/zsorg/templates/tools/biome/no-class.grit",
+    "./core/content/ordo/templates/tools/biome/no-class.grit",
     // STACK-6: module-level functions are declarations.
-    "./core/content/zsorg/templates/tools/biome/function-declarations.grit",
+    "./core/content/ordo/templates/tools/biome/function-declarations.grit",
     // LAYER-3: this repo has no server, so nothing reads env.
-    "./core/content/zsorg/templates/tools/biome/env.grit"
+    "./core/content/ordo/templates/tools/biome/env.grit"
   ],
   "linter": {
     "rules": {
@@ -82,7 +82,7 @@
           }
         }
       },
-      "plugins": ["./core/content/zsorg/templates/tools/biome/core-purity.grit"]
+      "plugins": ["./core/content/ordo/templates/tools/biome/core-purity.grit"]
     },
     // §3: tools import only core.
     {

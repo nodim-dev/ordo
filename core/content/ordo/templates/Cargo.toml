@@ -1,0 +1,27 @@
+# The cargo workspace for an Ordo Rust server (RS-1). It lives in `server/`; with
+# `tauri` it moves to the repository root and adds `desktop/*` to the members.
+# Every crate opts in to the lints with:
+#
+#   [lints]
+#   workspace = true
+#
+# Clippy runs with `-D warnings` in CI (RS-12), so a `warn` here fails the check.
+
+[workspace]
+resolver = "3"
+members = ["crates/*", "crates/lib/*", "bins/*"]
+# crates/lib holds lib crates, it isn't one itself (LIB-1).
+exclude = ["crates/lib"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+
+[workspace.dependencies]
+# Shared dependency versions go here, so every crate uses the same one (REPO-1).
+
+[workspace.lints.clippy]
+# RS-5: a panic is a bug. Startup code in bins/ uses anyhow, or allows expect()
+# for a startup invariant, with a comment saying which.
+unwrap_used = "warn"
+expect_used = "warn"

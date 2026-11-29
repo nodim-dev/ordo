@@ -1,0 +1,13 @@
+---
+description: This repo follows Ordo; its own content is the rule set
+alwaysApply: true
+---
+# Ordo
+
+This repo follows **Ordo 0.1** as a content site. The rules are
+`core/content/ordo/ORDO.md`; rule IDs refer to it. Read the section for a layer
+before changing it.
+
+- **Must** rules are hard boundaries. Other rules are defaults: break one only
+  with a reason written down.
+- Code, comments and names are in English (MOD-7).

@@ -2,16 +2,16 @@ import type { Plugin } from "vite";
 import { parseSpec } from "../core/src/spec/parse";
 import { CONTENT_DIR, readContentFiles } from "./content";
 
-const MODULE_ID = "virtual:zsorg/spec";
+const MODULE_ID = "virtual:ordo/spec";
 const RESOLVED_ID = `\0${MODULE_ID}`;
 
 /**
  * Serves the parsed spec as a virtual module. In development, any change under
  * the content folder rebuilds it and reloads the page.
  */
-export function zsorgSpec(): Plugin {
+export function ordoSpec(): Plugin {
   return {
-    name: "zsorg-spec",
+    name: "ordo-spec",
     resolveId(id) {
       return id === MODULE_ID ? RESOLVED_ID : undefined;
     },

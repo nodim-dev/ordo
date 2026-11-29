@@ -1,6 +1,6 @@
 import type { Root as HastRoot } from "hast";
 
-/** A file under `core/content/zsorg/`, with its path relative to that folder. */
+/** A file under `core/content/ordo/`, with its path relative to that folder. */
 export interface ContentFile {
   path: string;
   text: string;

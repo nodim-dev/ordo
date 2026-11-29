@@ -7,8 +7,8 @@ export type OpinionMode = (typeof OPINION_MODES)[number];
 export const THEMES = ["system", "light", "dark"] as const;
 export type Theme = (typeof THEMES)[number];
 
-export const $opinionMode = persistentAtom<OpinionMode>("zsorg:opinions", "shown");
-export const $theme = persistentAtom<Theme>("zsorg:theme", "system");
+export const $opinionMode = persistentAtom<OpinionMode>("ordo:opinions", "shown");
+export const $theme = persistentAtom<Theme>("ordo:theme", "system");
 
 export function useOpinionMode(): OpinionMode {
   return useStore($opinionMode);

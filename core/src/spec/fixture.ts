@@ -3,7 +3,7 @@ import type { ContentFile } from "./entity";
 /** A small but complete content folder: core with two sections, and two extensions. */
 export function buildContentFiles(overrides: Record<string, string> = {}): ContentFile[] {
   const files: Record<string, string> = {
-    "ZSORG.md": `# ZSORG: test
+    "ORDO.md": `# Ordo: test
 
 **Version 0.1 (draft)**
 
@@ -39,9 +39,9 @@ Intro text.
 
 See [the alpha extension](ext/alpha.md#alpha-1) and [principles](#1-principles).
 `,
-    "ext/alpha.md": `# ZSORG extension: \`alpha\`
+    "ext/alpha.md": `# Ordo extension: \`alpha\`
 
-**Version 0.1 (draft), for ZSORG 0.1** · Kind: language · Requires: ZSORG core ·
+**Version 0.1 (draft), for Ordo 0.1** · Kind: language · Requires: Ordo core ·
 Works with [\`beta\`](beta.md)
 
 ---
@@ -50,9 +50,9 @@ Works with [\`beta\`](beta.md)
 
 **ALPHA-1. Alpha binds LAYER-1.** Follow LAYER-2 too. *Checked by: lint, review.*
 `,
-    "ext/beta.md": `# ZSORG extension: \`beta\`
+    "ext/beta.md": `# Ordo extension: \`beta\`
 
-**Version 0.1 (draft), for ZSORG 0.1** · Kind: platform · Requires: ZSORG core + [\`alpha\`](alpha.md)
+**Version 0.1 (draft), for Ordo 0.1** · Kind: platform · Requires: Ordo core + [\`alpha\`](alpha.md)
 
 ## Use
 

@@ -11,7 +11,7 @@ export function Extension() {
   return (
     <SpecDocumentPage
       eyebrow={document.version && `Extension · version ${document.version}`}
-      title={document.title.replace(/^ZSORG extension:\s*/, "")}
+      title={document.title.replace(/^Ordo extension:\s*/, "")}
       header={<SpecExtensionBadges extension={document.extension} />}
       body={document.body}
       sections={document.sections}

@@ -6,7 +6,7 @@ export function Opinions() {
     <div className="max-w-3xl">
       <h1 className="text-3xl font-bold tracking-tight">All opinions</h1>
       <p className="text-muted-foreground mt-2">
-        Where ZSORG makes a choice that reasonable projects make differently, and why.
+        Where Ordo makes a choice that reasonable projects make differently, and why.
       </p>
       <ul className="mt-8 space-y-4">
         {spec.opinions.map((opinion) => (
