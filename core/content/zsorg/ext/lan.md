@@ -40,7 +40,7 @@ how the server is administered:
 - **The admin API is never on the LAN.** It's a separate router, and only the
   admin channel of the chosen shape reaches it.
 - Admin tasks (pairing, listing and revoking devices, backups, settings) are
-  service methods, so every shape exposes the same ones (L2).
+  service methods, so every shape exposes the same ones (LAYER-2).
 - **Discovery:** mDNS is optional. Entering the address by hand always works.
 
 ## Trust and identity
@@ -49,7 +49,7 @@ how the server is administered:
 
 - A client device is trusted after pairing (LAN-5).
 - A user identifies on top of that, for example with a staff login or a PIN. The
-  server checks both on every request (S2).
+  server checks both on every request (SERV-2).
 - User identity travels inside TLS, and the server validates it. PIN attempts are
   rate-limited, with a lockout.
 
@@ -100,11 +100,11 @@ how the server is administered:
 returns an integer `proto` and feature flags. If the client doesn't support the
 server's protocol, it stops and says it needs updating. During a rollout, servers
 support the current and the previous `proto`. API changes follow expand/contract
-(S5): add endpoints and fields first, remove them once clients have updated.
+(SERV-5): add endpoints and fields first, remove them once clients have updated.
 _Checked by: test, review._
 
-**LAN-8. The server sets explicit limits (H1):** body size, concurrent requests, open
-connections, header-read and request timeouts. After an authentication failure,
+**LAN-8. The server sets explicit limits (SEC-1):** body size, concurrent requests,
+open connections, header-read and request timeouts. After an authentication failure,
 the connection isn't kept open. _Checked by: review._
 
 ## Clients
@@ -144,10 +144,10 @@ _Checked by: review._
 - It owns its database: it backs it up and applies migrations at startup, and
   refuses a schema newer than it knows (no downgrades). The server language
   extension says how (RS-9).
-- **Updates are signed.** The operator publishes update channels (A6). A6 applies
-  to publishing releases, not to customers' machines. LAN-7 covers servers and
-  clients that update at different times.
-- Config (L3): what isn't secret lives in a config file in the data folder;
+- **Updates are signed.** The operator publishes update channels (AGENT-6). AGENT-6
+  applies to publishing releases, not to customers' machines. LAN-7 covers servers
+  and clients that update at different times.
+- Config (LAYER-3): what isn't secret lives in a config file in the data folder;
   secrets the server generates itself (its certificate key, device keys) stay in
   its data store, never in config files or logs.
 
@@ -159,7 +159,7 @@ until it's back.
 
 ## Tests
 
-**LAN-12. The protocol is security-critical (T7), so it gets full coverage.**
+**LAN-12. The protocol is security-critical (TEST-7), so it gets full coverage.**
 _Checked by: review._
 
 That includes the negative cases:

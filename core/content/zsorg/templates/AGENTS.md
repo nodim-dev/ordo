@@ -3,8 +3,8 @@
 <project> follows **ZSORG <version> + <extensions>** (for example
 "ZSORG 0.1 + ts + riposte"). The rules are vendored in `docs/zsorg/`: read
 `docs/zsorg/ZSORG.md` and the declared extensions in `docs/zsorg/ext/` before
-changing code in a layer you haven't worked in yet. Rule IDs (`L1`, `S2`, `TS-4`)
-refer to those files.
+changing code in a layer you haven't worked in yet. Rule IDs (`LAYER-1`, `SERV-2`,
+`TS-4`) refer to those files.
 
 <!-- Existing codebase only: -->
 The codebase is being moved to ZSORG. Where it still differs, the current state is
@@ -27,14 +27,14 @@ New code follows ZSORG (§16).
 | UI primitives | `client/src/ui/` | |
 | Core | `core/src/<domain>/` | entities, contracts, pure logic |
 | Copy | `core/copy/<locale>/<domain>.ftl` | default locale: `<locale>` |
-| Content | `core/content/<collection>/<slug>.md` | optional (C7) |
+| Content | `core/content/<collection>/<slug>.md` | optional (CORE-7) |
 | API | `server/src/api/<domain>/` | |
 | Services | `server/src/services/<domain>/` | root: `server/src/services/index.ts` |
 | Repos | `server/src/repos/` | |
 | DB | `server/src/db/` | migrations: `<path>` |
 | Libs | `<path>/lib/<name>/` | |
 | Entry points | `<path>` | `fetch`, queue, cron |
-| Operator CLI | `server/src/cli/` | commands call service methods (S8) |
+| Operator CLI | `server/src/cli/` | commands call service methods (SERV-8) |
 | Dev tools | `tools/` | codegen, checks |
 
 Domains: `<domain>`, `<domain>`, …
@@ -43,8 +43,8 @@ Domains: `<domain>`, `<domain>`, …
 
 - Runs on: <runtime, hosting, bindings>
 - Environments: <dev, stage, prod>, and how they differ
-- Config: env is read only in `<config path>` (L3). Variable names are listed in
-  `<.env.example>`. Never commit values.
+- Config: env is read only in `<config path>` (LAYER-3). Variable names are listed
+  in `<.env.example>`. Never commit values.
 
 ## Critical invariants
 
@@ -64,7 +64,7 @@ enforced: a DB constraint, a trigger, a service. Keep this list short and real.>
 | Generate contracts / copy accessors | `bun run gen` |
 | New migration | `<command>` |
 
-**Operator only** (A6: an agent runs these only with explicit approval for that
+**Operator only** (AGENT-6: an agent runs these only with explicit approval for that
 run, after stating what they do and imply):
 
 | What | Command |

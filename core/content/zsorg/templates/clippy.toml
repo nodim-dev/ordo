@@ -2,15 +2,15 @@
 # `Cargo.toml`: in `server/`, or at the repository root with `tauri`.
 #
 # A crate that's allowed what's denied here says so at its root, with the rule:
-# - the config crate: `#![allow(clippy::disallowed_methods)] // L3, RS-10: the one env reader`
-# - the CLI's output module: `#[allow(clippy::disallowed_macros)] // S8: the CLI prints its results`
+# - the config crate: `#![allow(clippy::disallowed_methods)] // LAYER-3, RS-10: the one env reader`
+# - the CLI's output module: `#[allow(clippy::disallowed_macros)] // SERV-8: the CLI prints its results`
 
-# L3, RS-10: only the config crate reads env.
+# LAYER-3, RS-10: only the config crate reads env.
 disallowed-methods = [
-  { path = "std::env::var", reason = "only the config crate reads env (L3, RS-10)" },
-  { path = "std::env::var_os", reason = "only the config crate reads env (L3, RS-10)" },
-  { path = "std::env::vars", reason = "only the config crate reads env (L3, RS-10)" },
-  { path = "std::env::vars_os", reason = "only the config crate reads env (L3, RS-10)" },
+  { path = "std::env::var", reason = "only the config crate reads env (LAYER-3, RS-10)" },
+  { path = "std::env::var_os", reason = "only the config crate reads env (LAYER-3, RS-10)" },
+  { path = "std::env::vars", reason = "only the config crate reads env (LAYER-3, RS-10)" },
+  { path = "std::env::vars_os", reason = "only the config crate reads env (LAYER-3, RS-10)" },
 ]
 
 # RS-17: log with tracing. Only the CLI's own output prints.

@@ -1,4 +1,4 @@
-/** How content is addressed on the site (C7: by path or slug). */
+/** How content is addressed on the site (CORE-7: by path or slug). */
 
 export function getDocumentRoute(path: string): string {
   if (path === "ZSORG.md") return "/";

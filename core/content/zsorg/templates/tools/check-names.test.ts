@@ -59,8 +59,8 @@ describe("checkNames", () => {
       file("core/src/invoice/commonplace.ts", "export function x() {}\n"),
     ]);
     expect(problems.map((problem) => [problem.path, problem.rule])).toEqual([
-      ["client/src/ui/utils.ts", "M8"],
-      ["server/src/helpers", "M8"],
+      ["client/src/ui/utils.ts", "MOD-8"],
+      ["server/src/helpers", "MOD-8"],
     ]);
   });
 });

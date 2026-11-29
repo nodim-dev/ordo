@@ -1,10 +1,9 @@
 /**
- * Rule IDs come in two forms: a single letter and a number (`L1`, `S2`), or an
- * extension prefix, a hyphen and a number (`RS-9`, `TAURI-2`). A token only counts
- * as a reference when its prefix is used by a real rule in the same form, so
- * `P-256` or `D1` are never mistaken for rule IDs.
+ * A rule ID is a prefix, a hyphen and a number (`LAYER-1`, `RS-9`, `TAURI-2`).
+ * A token only counts as a reference when a real rule uses its prefix, so
+ * `P-256` or `SHA-256` are never mistaken for rule IDs.
  */
-const TOKEN_PATTERN = /\b(?:[A-Z]+-\d+|[A-Z]\d+)\b|§\d+/g;
+const TOKEN_PATTERN = /\b[A-Z]+-\d+\b|§\d+/g;
 
 export interface ReferenceToken {
   text: string;
@@ -13,20 +12,11 @@ export interface ReferenceToken {
   kind: "rule" | "section";
 }
 
-export interface ReferencePrefixes {
-  plain: Set<string>;
-  hyphenated: Set<string>;
-}
+/** The prefixes real rules use (`LAYER`, `RS`). */
+export type ReferencePrefixes = ReadonlySet<string>;
 
 export function getReferencePrefixes(ruleIds: Iterable<string>): ReferencePrefixes {
-  const plain = new Set<string>();
-  const hyphenated = new Set<string>();
-  for (const id of ruleIds) {
-    const prefix = getPrefix(id);
-    if (id.includes("-")) hyphenated.add(prefix);
-    else plain.add(prefix);
-  }
-  return { plain, hyphenated };
+  return new Set(Array.from(ruleIds, (id) => id.replace(/-\d+$/, "")));
 }
 
 export function findReferenceTokens(text: string, prefixes: ReferencePrefixes): ReferenceToken[] {
@@ -35,19 +25,10 @@ export function findReferenceTokens(text: string, prefixes: ReferencePrefixes): 
     const token = match[0];
     const start = match.index;
     const end = start + token.length;
-    if (token.startsWith("§")) {
-      tokens.push({ text: token, start, end, kind: "section" });
-      continue;
+    if (token.startsWith("§")) tokens.push({ text: token, start, end, kind: "section" });
+    else if (prefixes.has(token.replace(/-\d+$/, ""))) {
+      tokens.push({ text: token, start, end, kind: "rule" });
     }
-    const prefix = getPrefix(token);
-    const known = token.includes("-")
-      ? prefixes.hyphenated.has(prefix)
-      : prefixes.plain.has(prefix);
-    if (known) tokens.push({ text: token, start, end, kind: "rule" });
   }
   return tokens;
-}
-
-function getPrefix(id: string): string {
-  return id.replace(/-?\d+$/, "");
 }

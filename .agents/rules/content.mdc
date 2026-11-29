@@ -5,11 +5,11 @@ alwaysApply: false
 ---
 # Writing ZSORG content
 
-- **Plain Markdown only** (C7). No site-only syntax, no components, no HTML. Agents
-  read these files raw.
+- **Plain Markdown only** (CORE-7). No site-only syntax, no components, no HTML.
+  Agents read these files raw.
 - **Keep it project-agnostic.** No references to concrete projects.
-- **Rules start with a bold label**: `**L1.**` or `**L2. Title.**`, at the start of
-  a paragraph. The parser finds rules this way.
+- **Rules start with a bold label**: `**LAYER-1.**` or `**LAYER-2. Title.**`, at the
+  start of a paragraph. The parser finds rules this way.
 - **Every rule says how it's checked** with `*Checked by: lint, review.*` at the
   end of its first paragraph, or right after the label when the paragraph leads
   into a list. Values: `lint`, `type`, `check`, `test`, `review` (see the table
@@ -18,10 +18,13 @@ alwaysApply: false
 - **Template files are checked too:** rule IDs and `§N` cited in `templates/`
   (rule files, configs, scripts) must exist.
 - **Opinions** are blockquotes starting with `**Opinion: title.**` or
-  `**Opinion (P6): title.**`.
+  `**Opinion (PRIN-6): title.**`.
 - **Extension headers** are the paragraph after the title:
   `**Version …** · Kind: … · Requires: … · Works with …`, with links to required
   extensions.
+- **Rule IDs are `<PREFIX>-<n>`.** The prefix names the section in core
+  (`LAYER`, `SERV`, …, listed in core's intro) and the extension otherwise. A
+  new core section gets its own prefix.
 - **Rule IDs are stable.** Don't renumber or reuse an ID. A removed rule leaves a
   gap.
 - Writing style: short sentences, plain words, one idea per bullet.

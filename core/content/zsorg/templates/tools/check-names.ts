@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 /**
- * M4: paths and names mirror the concept. This checks the exports agents most
+ * MOD-4: paths and names mirror the concept. This checks the exports agents most
  * often name by feel:
  *
  * - components: every export starts with the path, `components/auth/sign-in/form.tsx` → `AuthSignInForm…`
@@ -10,7 +10,7 @@ import { join, relative } from "node:path";
  * - services and repos: the factory is `create<Path>Service` / `create<Path>Repo`
  * - libs: factories start with `create<Path>`, `lib/ai-agent/gate.ts` → `createAiAgentGate…`
  *
- * M8: no grab-bag file or folder names (`utils`, `helpers`, `common`, `misc`).
+ * MOD-8: no grab-bag file or folder names (`utils`, `helpers`, `common`, `misc`).
  *
  * Tests, `test/` folders and generated code are skipped. Run: `bun tools/check-names.ts`.
  */
@@ -25,7 +25,7 @@ export interface NameProblem {
   path: string;
   name: string;
   expected: string;
-  rule: "M4" | "M8";
+  rule: "MOD-4" | "MOD-8";
 }
 
 const GRAB_BAG_NAMES = new Set(["utils", "util", "helpers", "helper", "common", "misc"]);
@@ -41,13 +41,13 @@ export function checkNames(files: SourceFile[]): NameProblem[] {
       const path = segments.slice(0, index + 1).join("/");
       if (!GRAB_BAG_NAMES.has(name) || grabBags.has(path)) continue;
       grabBags.add(path);
-      problems.push({ path, name, expected: "a noun for what it holds", rule: "M8" });
+      problems.push({ path, name, expected: "a noun for what it holds", rule: "MOD-8" });
     }
     const check = getNameCheck(file.path);
     if (!check) continue;
     for (const name of getExportNames(file.text)) {
       const expected = check(name);
-      if (expected) problems.push({ path: file.path, name, expected, rule: "M4" });
+      if (expected) problems.push({ path: file.path, name, expected, rule: "MOD-4" });
     }
   }
   return problems;

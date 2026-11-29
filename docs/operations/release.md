@@ -1,7 +1,7 @@
 # Release checklist
 
-Followed for every release of ZSORG and its site (R5). Deploying needs the
-operator's explicit approval for each run (A6).
+Followed for every release of ZSORG and its site (REPO-5). Deploying needs the
+operator's explicit approval for each run (AGENT-6).
 
 Version: <x.y.z> · Date: <YYYY-MM-DD>
 
@@ -15,7 +15,7 @@ Version: <x.y.z> · Date: <YYYY-MM-DD>
 ## Release
 
 - [ ] `bun run build`, then deploy `dist/` to the static host (operator approval).
-      `client/public/_headers` and `_redirects` set the security headers (H4) and
+      `client/public/_headers` and `_redirects` set the security headers (SEC-4) and
       the SPA fallback.
 - [ ] Smoke check: the introduction, a core section, an extension, a rule link
       with its preview, search, and a template file.

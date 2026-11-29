@@ -6,11 +6,11 @@ alwaysApply: true
 
 This project follows **ZSORG <version> + <extensions>**. The rules are in
 `docs/zsorg/` (core in `ZSORG.md`, extensions in `ext/`). Rule IDs in these files
-(`L1`, `S2`, `TS-4`) refer to them.
+(`LAYER-1`, `SERV-2`, `TS-4`) refer to them.
 
 - **Look rules up, don't read the whole file.** Before changing a layer, read its
   section: find it with `grep -n "^## 6\." docs/zsorg/ZSORG.md` and read up to
-  the next `## `. Find one rule with `grep -n "^\*\*S2\." docs/zsorg/`.
+  the next `## `. Find one rule with `grep -n "^\*\*SERV-2\." docs/zsorg/`.
   "Where does it go?" (§14) answers most placement questions.
 - **Skip the Opinion callouts** (`> **Opinion …`) unless you're about to break
   the rule they explain. They give the reasons, not the rules.
@@ -22,5 +22,5 @@ This project follows **ZSORG <version> + <extensions>**. The rules are in
   list it yourself before you finish, for the layers you touched.
 - Project facts in `AGENTS.md` (paths, invariants, commands) are specific; ZSORG
   is general. If they conflict, say so instead of picking one silently.
-- Code, comments, names and agent docs are in English (M7). Only `core/copy/` and
-  `core/content/` are in other languages.
+- Code, comments, names and agent docs are in English (MOD-7). Only `core/copy/`
+  and `core/content/` are in other languages.

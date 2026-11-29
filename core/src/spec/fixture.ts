@@ -21,15 +21,15 @@ Intro text.
 1. **Dependencies point inward.** The domain never depends on edges.
 2. **Each concept lives in one place.** Defined once.
 
-> **Opinion (P2): one place is enough.** Copies drift.
+> **Opinion (PRIN-2): one place is enough.** Copies drift.
 
 ---
 
 ## 2. Layers
 
-**L1.** Imports **must** follow the table. See P1 and §1. *Checked by: lint.*
+**LAYER-1.** Imports **must** follow the table. See PRIN-1 and §1. *Checked by: lint.*
 
-**L2. Edges are thin.** Handlers delegate (L1). P-256 and D1 are not rules.
+**LAYER-2. Edges are thin.** Handlers delegate (LAYER-1). P-256 and D1 are not rules.
 *Checked by: review.*
 
 - a list item
@@ -48,7 +48,7 @@ Works with [\`beta\`](beta.md)
 
 ## Basics
 
-**ALPHA-1. Alpha binds L1.** Follow L2 too. *Checked by: lint, review.*
+**ALPHA-1. Alpha binds LAYER-1.** Follow LAYER-2 too. *Checked by: lint, review.*
 `,
     "ext/beta.md": `# ZSORG extension: \`beta\`
 
@@ -61,7 +61,7 @@ Works with [\`beta\`](beta.md)
     "templates/README.md": "# Templates\n\nCopy [AGENTS.md](AGENTS.md).\n",
     "templates/AGENTS.md": "# AGENTS.md\n\n<placeholder>\n",
     "templates/.agents/rules/layers.mdc":
-      "---\ndescription: Layers\n---\n# Layers\n\nFollow L1 (§2).\n",
+      "---\ndescription: Layers\n---\n# Layers\n\nFollow LAYER-1 (§2).\n",
     ...overrides,
   };
   return Object.entries(files).map(([path, text]) => ({ path, text }));

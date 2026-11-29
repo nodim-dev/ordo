@@ -1,4 +1,4 @@
-// Biome for this repo (K7). The plugins are ZSORG's own templates, so the repo
+// Biome for this repo (STACK-7). The plugins are ZSORG's own templates, so the repo
 // that ships them also runs them. Content under core/content is Markdown and
 // template files, and isn't linted here.
 {
@@ -8,29 +8,29 @@
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
   "css": { "parser": { "tailwindDirectives": true } },
   "plugins": [
-    // M1, K5: factories, no classes.
+    // MOD-1, STACK-5: factories, no classes.
     "./core/content/zsorg/templates/tools/biome/no-class.grit",
-    // K6: module-level functions are declarations.
+    // STACK-6: module-level functions are declarations.
     "./core/content/zsorg/templates/tools/biome/function-declarations.grit",
-    // L3: this repo has no server, so nothing reads env.
+    // LAYER-3: this repo has no server, so nothing reads env.
     "./core/content/zsorg/templates/tools/biome/env.grit"
   ],
   "linter": {
     "rules": {
       "preset": "recommended",
       "style": {
-        // M4: named exports only.
+        // MOD-4: named exports only.
         "noDefaultExport": "error",
-        // L3: no env in a client-only project.
+        // LAYER-3: no env in a client-only project.
         "noProcessEnv": "error"
       },
       "performance": {
-        // M3: no barrel files.
+        // MOD-3: no barrel files.
         "noBarrelFile": "error",
         "noReExportAll": "error"
       },
       "nursery": {
-        // K7: still in the nursery group, so enabled explicitly.
+        // STACK-7: still in the nursery group, so enabled explicitly.
         "useTailwindSortedClasses": "error"
       }
     }
@@ -58,7 +58,7 @@
         }
       }
     },
-    // C1: core is pure. Its clock and randomness come from outside.
+    // CORE-1: core is pure. Its clock and randomness come from outside.
     {
       "includes": ["core/src/**"],
       "linter": {
@@ -74,7 +74,7 @@
                   },
                   {
                     "group": ["node:*", "react", "react/**"],
-                    "message": "core is pure: no I/O, no framework (C1)."
+                    "message": "core is pure: no I/O, no framework (CORE-1)."
                   }
                 ]
               }
@@ -105,7 +105,7 @@
         }
       }
     },
-    // U3: ui is domain-free.
+    // CLNT-3: ui is domain-free.
     {
       "includes": ["client/src/ui/**"],
       "linter": {
@@ -122,7 +122,7 @@
                       "@/client/components/**",
                       "@/client/views/**"
                     ],
-                    "message": "ui is domain-free (U3)."
+                    "message": "ui is domain-free (CLNT-3)."
                   }
                 ]
               }

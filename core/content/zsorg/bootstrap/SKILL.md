@@ -28,9 +28,9 @@ extension file once you know which ones the project declares.
 - **Evidence, not guesses.** Every path you write must exist. Every invariant must
   point to the constraint, trigger or service that enforces it. If you can't find
   something, ask or leave it on the open-questions list. Don't invent it.
-- A6 applies: no deploys, no applied migrations, no destructive commands. Don't
+- AGENT-6 applies: no deploys, no applied migrations, no destructive commands. Don't
   commit unless asked.
-- Everything you write is in English (M7).
+- Everything you write is in English (MOD-7).
 
 ## 1. Find out what kind of project it is
 
@@ -59,7 +59,7 @@ Work out, from what you found, and ask only about what you couldn't:
 4. Does a server run on customers' local networks? (`lan`)
 5. Other extensions in `ext/` that fit (for example `riposte`).
 6. Runtime and hosting, the database, environments.
-7. Domains: the main concepts (`user`, `billing`, …), in English (M7).
+7. Domains: the main concepts (`user`, `billing`, …), in English (MOD-7).
 8. Locales for user-facing copy, and the default one.
 
 Then show the user the declaration, for example "ZSORG 0.1 + rust + lan + tauri",
@@ -69,7 +69,7 @@ anything.
 ## 3. Vendor ZSORG
 
 Copy `ZSORG.md` and the declared extensions only into the target's `docs/zsorg/`
-(`docs/zsorg/ZSORG.md`, `docs/zsorg/ext/<name>.md`) (A1).
+(`docs/zsorg/ZSORG.md`, `docs/zsorg/ext/<name>.md`) (AGENT-1).
 
 ## 4. Write the agent docs
 
@@ -103,7 +103,7 @@ From `templates/`:
 - **`docs/operations/release.md`:** fill in the real commands, environments and
   version file. Delete the desktop section unless `tauri` or `lan` is declared.
 - **`docs/glossary.md`:** only if there are official non-English domain terms
-  (M7).
+  (MOD-7).
 - **`patches/RATIONALE.md`:** only if `patches/` exists. Fill in one entry per
   patch from what the code and history show, and mark anything unknown.
 
@@ -129,7 +129,7 @@ difference as a checkbox item.
   5. **Tests and tooling**
   6. one group per declared extension
 - **End with an "Open questions for ZSORG" section.** It's empty at first. Gaps
-  that agents report later go there (A7).
+  that agents report later go there (AGENT-7).
 - Order the work the way §16 does, and say which items can ship on their own.
 
 ## 6b. New project: scaffold it
@@ -141,21 +141,21 @@ features, just enough to prove the wiring works end to end:
   workspace from RS-1, `desktop/` from TAURI-1, and so on).
 - **Domain:** one example domain that goes through every layer: a `core` entity,
   a repo, a service, an endpoint, a fetcher and a view, with a test at each layer
-  (T2). Name it after a real domain of the product, not `example`.
-- **Tooling:** install current versions with Bun (K3). Don't copy version numbers
-  from ZSORG or from memory.
+  (TEST-2). Name it after a real domain of the product, not `example`.
+- **Tooling:** install current versions with Bun (STACK-3). Don't copy version
+  numbers from ZSORG or from memory.
   - `package.json` scripts: `dev`, `build`, `check` (format, lint, types, tests),
     `test` and `gen`
   - `tsconfig.json`: strict, with the path aliases
   - `biome.jsonc`, `tools/biome/` and `tools/check-names.ts` from the templates
-    (K7), with `bun tools/check-names.ts` in the `check` script. For a Rust
+    (STACK-7), with `bun tools/check-names.ts` in the `check` script. For a Rust
     server, the workspace lints from `templates/Cargo.toml` and
     `templates/clippy.toml` (RS-12)
   - Vite with the `/api` proxy, and Vitest with a plain project and a happy-dom
-    project (K4)
+    project (STACK-4)
 - **Config:** `client/src/config.ts` with public config, and the server's one env
-  reader with `.env.example` (L3). Copy, if the domain has any, goes in
-  `core/copy/` with the generated accessors (U5).
+  reader with `.env.example` (LAYER-3). Copy, if the domain has any, goes in
+  `core/copy/` with the generated accessors (CLNT-5).
 - **Run it:** run `bun run check` and the dev server, and fix whatever fails.
 
 ## 7. Check your work
@@ -166,7 +166,7 @@ features, just enough to prove the wiring works end to end:
 - **Every path in `AGENTS.md` and the rule globs exists.**
 - **Every rule ID you cite exists** in the vendored `docs/zsorg/`.
 - **The always-on rule files are short.** They point to ZSORG sections instead of
-  repeating them (A2).
+  repeating them (AGENT-2).
 - **New project:** `bun run check` passes, and the example flow works in the
   browser or the app.
 

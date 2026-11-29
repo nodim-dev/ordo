@@ -4,12 +4,13 @@ alwaysApply: true
 ---
 # Agent workflow
 
-- Smallest change that solves the task (A4).
-- Verify with `bun run check` (A5). Parser changes come with tests (T1).
+- Smallest change that solves the task (AGENT-4).
+- Verify with `bun run check` (AGENT-5). Parser changes come with tests (TEST-1).
 - Update `AGENTS.md` and `CHANGELOG.md` in the same change when behavior or
-  content changes (A3, R4).
-- Deploying is an operator action (A6).
-- End with the report (A7): verified, sync note, deciding rules, deviations, gaps.
+  content changes (AGENT-3, REPO-4).
+- Deploying is an operator action (AGENT-6).
+- End with the report (AGENT-7): verified, sync note, deciding rules, deviations,
+  gaps.
 - Changing an enforcement template (`templates/biome.jsonc`, `tools/`,
   `clippy.toml`, `Cargo.toml`) means running it against a scratch project with
   one violation per rule, and checking the "Checked by" labels still hold.

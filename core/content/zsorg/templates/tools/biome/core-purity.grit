@@ -1,11 +1,11 @@
-// C1: core is pure. Clock and randomness are passed in (`now`, an ID source), so
-// core runs the same everywhere and tests stay deterministic (T5). The other
+// CORE-1: core is pure. Clock and randomness are passed in (`now`, an ID source), so
+// core runs the same everywhere and tests stay deterministic (TEST-5). The other
 // globals (Date, fetch, timers, storage) are denied in biome.jsonc.
 language js
 
 or { `Math.random()`, `Temporal.Now.$method($args)` } as $call where {
   register_diagnostic(
     span=$call,
-    message="core is pure: pass the clock or the random source in, don't read it here (C1)."
+    message="core is pure: pass the clock or the random source in, don't read it here (CORE-1)."
   )
 }

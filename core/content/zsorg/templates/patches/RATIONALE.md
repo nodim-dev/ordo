@@ -1,7 +1,7 @@
 # Dependency patches
 
-Every file in `patches/` is listed here (R2). Check the removal criterion every
-time the patched package is updated. Never drop a patch without checking it.
+Every file in `patches/` is listed here (REPO-2). Check the removal criterion
+every time the patched package is updated. Never drop a patch without checking it.
 
 ## <package>@<version>
 

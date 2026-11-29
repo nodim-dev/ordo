@@ -9,7 +9,7 @@ const alias = {
   "@/tools": resolve(import.meta.dirname, "tools"),
 };
 
-// Plain environment by default; only UI tests get a DOM (K4).
+// Plain environment by default; only UI tests get a DOM (STACK-4).
 export default defineConfig({
   resolve: { alias },
   test: {

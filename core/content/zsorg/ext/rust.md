@@ -17,13 +17,13 @@ server/
   Cargo.toml                # [workspace]
   rust-toolchain.toml       # pinned toolchain
   crates/
-    core/                   # <app>-core: entities, pure logic, contracts (C1–C4)
-    config/                 # <app>-config: the only reader of env / CLI / config file (L3)
+    core/                   # <app>-core: entities, pure logic, contracts (CORE-1 to CORE-4)
+    config/                 # <app>-config: the only reader of env / CLI / config file (LAYER-3)
     db/                     # <app>-db: pool, embedded migrations, low-level helpers
     repos/                  # <app>-repos: repo traits + implementations
-    services/               # <app>-services: services + the root (S1)
+    services/               # <app>-services: services + the root (SERV-1)
     api/                    # <app>-api: axum Router, handlers, error mapping
-    lib/<name>/             # portable libs, one crate each (B1)
+    lib/<name>/             # portable libs, one crate each (LIB-1)
     contracts-gen/          # dev tool: exports TS contracts for the client (RS-6, `tools/` in §2)
   bins/
     server/                 # main.rs: config → services → api → serve
@@ -33,7 +33,7 @@ server/
   `api` depends on `services` and `core`, never on `repos` or `db`.
 - `services` doesn't re-export repo or DB types, so `api` can't reach them through
   it.
-- Lib crates depend only on other lib crates and on external crates (B1).
+- Lib crates depend only on other lib crates and on external crates (LIB-1).
 
 > **Opinion: let the compiler enforce the layers.** In Rust, a crate can only use
 > what its `Cargo.toml` declares. With one crate per layer, the §3 table stops
@@ -43,8 +43,9 @@ server/
 
 ## Module shape
 
-**RS-2. M1 in Rust:** a struct with private fields and a `new(deps)` constructor.
-It holds its dependencies and exposes capabilities as methods. _Checked by: review._
+**RS-2. MOD-1 in Rust:** a struct with private fields and a `new(deps)`
+constructor. It holds its dependencies and exposes capabilities as methods.
+_Checked by: review._
 
 ```rust
 pub struct FeaturePlansService {
@@ -60,14 +61,14 @@ impl FeaturePlansService {
 ```
 
 - Traits are for contracts that have more than one implementation: adapters,
-  repos and fakes (T4). There are no trait hierarchies for sharing behavior.
+  repos and fakes (TEST-4). There are no trait hierarchies for sharing behavior.
 - Dependencies are `Arc<dyn Trait>` by default. Use generics only when they carry a
-  type that callers would otherwise lose (M6).
+  type that callers would otherwise lose (MOD-6).
 - Async trait methods behind `dyn` use `async-trait` until the language supports
   that natively.
 
-**RS-3. M4 in Rust: follow Rust's naming conventions.** The module path is part of
-the name, so the concept is spelled by **path + item** together.
+**RS-3. MOD-4 in Rust: follow Rust's naming conventions.** The module path is
+part of the name, so the concept is spelled by **path + item** together.
 _Checked by: review._
 
 - Files and modules are `snake_case` and mirror the concept, like the TS paths do
@@ -80,12 +81,13 @@ _Checked by: review._
 - Clippy's pedantic `module_name_repetitions` lint stays off, because
   `user::UserRepo` is fine.
 
-**RS-4. M3 in Rust: the crate root is the manifest.** `lib.rs` declares the modules
-and is the only place where `pub use` shapes the crate's public API. Nested
+**RS-4. MOD-3 in Rust: the crate root is the manifest.** `lib.rs` declares the
+modules and is the only place where `pub use` shapes the crate's public API. Nested
 modules don't re-export as hubs, and there are no glob re-exports (`pub use x::*`).
 Internals are `pub(crate)` by default. _Checked by: review._
 
-**RS-5. Errors carry stable codes (S2, U5).** _Checked by: lint, review._
+**RS-5. Errors carry stable codes (SERV-2, CLNT-5).**
+_Checked by: lint, review._
 
 - Each lib or service crate defines its own error enums with `thiserror`.
 - Every variant has a stable code (`fn code(&self) -> &'static str`) and never
@@ -97,14 +99,14 @@ Internals are `pub(crate)` by default. _Checked by: review._
 
 ## Contracts and domain types
 
-**RS-6. C3 in Rust: Rust types are the source.** _Checked by: type, check._
+**RS-6. CORE-3 in Rust: Rust types are the source.** _Checked by: type, check._
 
 - Wire types live in `core` and derive `serde::{Serialize, Deserialize}` and
   `specta::Type`.
 - `contracts-gen` exports them, along with the error-code unions, as TS into
   `core/src/generated/` on the client side. That output is committed, and CI
   regenerates it and fails on any diff.
-- Client-side Zod schemas (forms, K2) are written against the generated types
+- Client-side Zod schemas (forms, STACK-2) are written against the generated types
   (`z.ZodType<CreateSubscriptionRequest>`), so any drift fails to compile.
 - Request validation at the edge: serde deserializes into typed requests, and a
   derive validator (`garde`) checks constraints.
@@ -114,13 +116,14 @@ Internals are `pub(crate)` by default. _Checked by: review._
 > client in sync without maintaining a third definition. _Cost:_ the client only
 > sees contract changes after regeneration, which is why CI checks for drift.
 
-**RS-7. C4 in Rust:** _Checked by: review._
+**RS-7. CORE-4 in Rust:** _Checked by: review._
 
 - **Time:** `jiff` (`Timestamp`, `civil::Date`, `Zoned`). It's modelled on
   Temporal, so types match the client one to one.
 - **Money:** `rust_decimal`, or `i64` minor units.
 - **IDs:** newtypes (`struct SubscriptionId(Uuid)` with `#[serde(transparent)]`).
-- **Enums (C2):** Rust enums with serde renames, which get exported through specta.
+- **Enums (CORE-2):** Rust enums with serde renames, which get exported through
+  specta.
 
 ## Server
 
@@ -128,14 +131,14 @@ Internals are `pub(crate)` by default. _Checked by: review._
 
 - A handler is: an auth extractor (the `withAuth` binding, which yields the
   principal), a validated input, access checks, service calls, then a response
-  (S2, L2).
-- **S1 binding:** services reach handlers as axum router state
+  (SERV-2, LAYER-2).
+- **SERV-1 binding:** services reach handlers as axum router state
   (`State<Arc<Services>>`). There's no global locator (`static` / `OnceLock`).
-- Every server reachable over a network sets explicit limits (H1) with `tower-http`:
-  request body size, concurrent requests, request and header-read timeouts, and
-  open connections.
+- Every server reachable over a network sets explicit limits (SEC-1) with
+  `tower-http`: request body size, concurrent requests, request and header-read
+  timeouts, and open connections.
 
-**RS-9. DB: S5's SQL-first path, with sqlx for SQLite and Postgres.**
+**RS-9. DB: SERV-5's SQL-first path, with sqlx for SQLite and Postgres.**
 _Checked by: type, check._
 
 - Migrations are ordered SQL files in `crates/db/migrations/` (`sqlx migrate add`),
@@ -158,8 +161,8 @@ _Checked by: type, check._
 - **One writer.** Writes go through a pool with a single connection, and reads
   through a separate pool. Write transactions start with `BEGIN IMMEDIATE`, so
   they take the write lock up front instead of failing halfway through.
-- **Tables are `STRICT`** (S6). Calendar dates are `YYYY-MM-DD` text with a
-  `CHECK`, and instants are UTC ISO-8601 text (C4).
+- **Tables are `STRICT`** (SERV-6). Calendar dates are `YYYY-MM-DD` text with a
+  `CHECK`, and instants are UTC ISO-8601 text (CORE-4).
 - **Back up before migrating:** `VACUUM INTO '<db>.pre-<version>.bak'` runs before
   the migrator.
 - **Table rebuilds** (SQLite's way to change a column) need `foreign_keys = OFF`,
@@ -168,15 +171,15 @@ _Checked by: type, check._
   `PRAGMA foreign_key_check`.
 - **Tests:** `#[sqlx::test]` gives every test a fresh, migrated database.
 
-> **Opinion: when there's no good generator, check queries at compile time.**
-> Schema generators in Rust are weaker than Drizzle's. SQL-first migrations, plus
-> queries checked against them at build time, give the same guarantee S5 is after:
-> the schema and the code can't drift apart. sqlx does this for both SQLite and
-> Postgres, and it's async, so it fits axum without a blocking thread pool.
-> _Cost:_ migrations are written by hand, so expand/contract (S5) needs more
+> **Opinion: when there's no good generator, check queries at compile time.** Schema
+> generators in Rust are weaker than Drizzle's. SQL-first migrations, plus queries
+> checked against them at build time, give the same guarantee SERV-5 is after: the
+> schema and the code can't drift apart. sqlx does this for both SQLite and
+> Postgres, and it's async, so it fits axum without a blocking thread pool. _Cost:_
+> migrations are written by hand, so expand/contract (SERV-5) needs more
 > discipline in review.
 
-**RS-10. Config (L3):** the `config` crate is the only reader of env vars, CLI
+**RS-10. Config (LAYER-3):** the `config` crate is the only reader of env vars, CLI
 arguments (`clap`) and config files. It returns a typed `AppConfig`. Secrets never
 appear in logs or `Debug` output; wrap them (for example with `secrecy`).
 _Checked by: lint, type._
@@ -185,15 +188,16 @@ _Checked by: lint, type._
 
 **RS-11. §10 in Rust:** _Checked by: review._
 
-- **Unit tests** go in `#[cfg(test)] mod tests` in the same file (T6). **Integration
-  tests** go in the crate's `tests/` folder.
+- **Unit tests** go in `#[cfg(test)] mod tests` in the same file (TEST-6).
+  **Integration tests** go in the crate's `tests/` folder.
 - **Fakes and fixtures** live in the crate that owns the contract, behind a
   `test-support` feature, and other crates enable that feature as a
   dev-dependency. Naming: `FakeSubscriptionRepo`, `build_subscription()`.
 - **DB tests** use `#[sqlx::test]`, which gives each test a fresh database, or
   in-memory SQLite.
 - **API tests** call the `Router` directly with `tower::ServiceExt::oneshot`.
-- **Clock and randomness** are injected through traits (`Clock`, `IdSource`) (T5).
+- **Clock and randomness** are injected through traits (`Clock`, `IdSource`)
+  (TEST-5).
 
 **RS-12. Tooling:** _Checked by: lint._
 
@@ -207,14 +211,14 @@ _Checked by: lint, type._
 
 ## Libs
 
-**RS-13. B3 in Rust:** a product lib is one `Lib::new(config)` constructor. It
+**RS-13. LIB-3 in Rust:** a product lib is one `Lib::new(config)` constructor. It
 exposes its routes as `fn router(&self) -> axum::Router`, which the app nests under
 its base path. Adapters are traits, callbacks are `Arc<dyn Fn ...>` or small
-traits, and the lib owns no app concepts (B4). _Checked by: review._
+traits, and the lib owns no app concepts (LIB-4). _Checked by: review._
 
 ## Copy
 
-**RS-14. U5 in Rust:** _Checked by: test._
+**RS-14. CLNT-5 in Rust:** _Checked by: test._
 
 - Server-originated text (email, push, PDFs) is rendered with `fluent-bundle`
   from the same `core/copy/<locale>/<domain>.ftl` files the client uses. They're
@@ -228,9 +232,9 @@ traits, and the lib owns no app concepts (B4). _Checked by: review._
 **RS-15. A headless server is a plain binary, no Tauri.** `bins/server` builds
 without GUI dependencies. _Checked by: review._
 
-- **CLI (S8):** `clap` subcommands. `serve` runs the server. Admin tasks (pairing,
-  devices, backups, settings) are subcommands that build the same services as
-  `serve` and call their methods (L2). No admin logic lives in the CLI code.
+- **CLI (SERV-8):** `clap` subcommands. `serve` runs the server. Admin tasks
+  (pairing, devices, backups, settings) are subcommands that build the same services
+  as `serve` and call their methods (LAYER-2). No admin logic lives in the CLI code.
 - **OS service:** it runs under systemd and launchd as a normal foreground
   process, and as a Windows service through a small adapter (`windows-service`).
   Logs go to stdout/stderr or the OS log, never only to a file next to the binary.
@@ -243,7 +247,7 @@ without GUI dependencies. _Checked by: review._
 
 - **TLS:** `rustls`, with the self-signed certificate generated by `rcgen`
   (LAN-4).
-- **`crates/lib/lan-pairing/`:** one lib crate with both halves (B5): pairing
+- **`crates/lib/lan-pairing/`:** one lib crate with both halves (LIB-5): pairing
   (`spake2`), request signing and verification (`hmac`, `sha2`, constant-time
   compare with `subtle`), the nonce cache, and a `rustls` certificate verifier
   that pins a fingerprint for clients. Servers and native clients (a Tauri client
@@ -262,6 +266,6 @@ without GUI dependencies. _Checked by: review._
 ## Logging
 
 **RS-17. Logging (§11):** `tracing` with a JSON `tracing-subscriber` in
-production. `tower-http`'s request-ID layers create and return the ID (O2), and a
+production. `tower-http`'s request-ID layers create and return the ID (LOG-2), and a
 span per request carries it, with the principal's ID added by the auth extractor.
 Never `println!` outside the CLI's own output. _Checked by: lint, review._

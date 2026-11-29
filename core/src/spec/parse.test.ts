@@ -32,17 +32,17 @@ describe("parseSpec", () => {
 
   it("finds rules, principles included, with routes to their anchors", () => {
     expect(spec.rules.map((rule) => rule.id)).toEqual([
-      "P1",
-      "P2",
-      "L1",
-      "L2",
+      "PRIN-1",
+      "PRIN-2",
+      "LAYER-1",
+      "LAYER-2",
       "ALPHA-1",
       "BETA-1",
     ]);
-    const l2 = spec.rules.find((rule) => rule.id === "L2");
+    const l2 = spec.rules.find((rule) => rule.id === "LAYER-2");
     expect(l2).toMatchObject({
       title: "Edges are thin",
-      route: "/core/layers#l2",
+      route: "/core/layers#layer-2",
       documentId: "core",
     });
     expect(l2?.preview).toContain("Handlers delegate");
@@ -50,23 +50,23 @@ describe("parseSpec", () => {
   });
 
   it("titles a rule with a bare label by its first sentence", () => {
-    expect(spec.rules.find((rule) => rule.id === "L1")?.title).toBe(
+    expect(spec.rules.find((rule) => rule.id === "LAYER-1")?.title).toBe(
       "Imports must follow the table",
     );
   });
 
   it("reads how each rule is checked, and leaves the marker out of titles and previews", () => {
     expect(spec.rules.map((rule) => [rule.id, rule.checks])).toEqual([
-      ["P1", []],
-      ["P2", []],
-      ["L1", ["lint"]],
-      ["L2", ["review"]],
+      ["PRIN-1", []],
+      ["PRIN-2", []],
+      ["LAYER-1", ["lint"]],
+      ["LAYER-2", ["review"]],
       ["ALPHA-1", ["lint", "review"]],
       ["BETA-1", ["review"]],
     ]);
-    const l1 = spec.rules.find((rule) => rule.id === "L1");
+    const l1 = spec.rules.find((rule) => rule.id === "LAYER-1");
     expect(l1?.preview).not.toContain("Checked by");
-    expect(spec.rules.find((rule) => rule.id === "L2")?.preview).not.toContain("Checked by");
+    expect(spec.rules.find((rule) => rule.id === "LAYER-2")?.preview).not.toContain("Checked by");
     const markers = findInHast(core?.sections[1]?.body, (node) => node.tagName === "span").map(
       (node) => (node.properties as Record<string, string>).dataCheck,
     );
@@ -75,8 +75,8 @@ describe("parseSpec", () => {
 
   it("finds opinions and the rule each one explains", () => {
     expect(spec.opinions.map((opinion) => [opinion.ruleId, opinion.title])).toEqual([
-      ["P2", "One place is enough"],
-      ["L2", "Thin edges are testable"],
+      ["PRIN-2", "One place is enough"],
+      ["LAYER-2", "Thin edges are testable"],
     ]);
   });
 
@@ -99,10 +99,10 @@ describe("parseSpec", () => {
       (node.properties as Record<string, string>).href,
       (node.properties as Record<string, string>).dataRef,
     ]);
-    expect(refs).toContainEqual(["/core/principles#p1", "P1"]);
+    expect(refs).toContainEqual(["/core/principles#prin-1", "PRIN-1"]);
     expect(refs).toContainEqual(["/core/principles", ""]);
-    expect(refs).toContainEqual(["/core/layers#l1", "L1"]);
-    expect(refs.filter(([, id]) => id === "L2")).toEqual([]);
+    expect(refs).toContainEqual(["/core/layers#layer-1", "LAYER-1"]);
+    expect(refs.filter(([, id]) => id === "LAYER-2")).toEqual([]);
   });
 
   it("rewrites links between files to site routes", () => {
@@ -134,7 +134,7 @@ describe("parseSpec", () => {
     const broken = parseSpec(
       buildContentFiles({
         "ext/beta.md":
-          "# ZSORG extension: `beta`\n\n**BETA-1.** See L9, §9, [x](nope.md), [y](alpha.md#nope). *Checked by: review.*\n\n**BETA-1.** Again. *Checked by: review.*\n",
+          "# ZSORG extension: `beta`\n\n**BETA-1.** See LAYER-9, §9, [x](nope.md), [y](alpha.md#nope). *Checked by: review.*\n\n**BETA-1.** Again. *Checked by: review.*\n",
       }),
     );
     expect(broken.problems.map((problem) => problem.kind).sort()).toEqual([
@@ -177,14 +177,14 @@ describe("parseSpec", () => {
     const stale = parseSpec(
       buildContentFiles({
         "templates/.agents/rules/layers.mdc":
-          "# Layers\n\nFollow L1 and L7 (§2, §8). P-256 is fine.\n",
+          "# Layers\n\nFollow LAYER-1 and LAYER-7 (§2, §8). P-256 is fine.\n",
       }),
     );
     expect(stale.problems).toEqual([
       {
         kind: "unknown-reference",
         path: "templates/.agents/rules/layers.mdc",
-        message: "L7 doesn't exist.",
+        message: "LAYER-7 doesn't exist.",
       },
       {
         kind: "unknown-reference",

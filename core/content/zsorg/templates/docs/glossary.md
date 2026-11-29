@@ -1,7 +1,7 @@
 # Glossary
 
-Official domain terms that stay in their original language in code (M7), because
-they have no real English equivalent. Each term is written in ASCII in code.
+Official domain terms that stay in their original language in code (MOD-7),
+because they have no real English equivalent. Each term is written in ASCII in code.
 
 | Term in code | Original | Meaning | Where it's used |
 |---|---|---|---|

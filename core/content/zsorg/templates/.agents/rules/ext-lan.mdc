@@ -9,6 +9,6 @@ alwaysApply: false
   pairing or signing (LAN-4 to LAN-6) comes with negative-case tests.
 - The admin API is never on the LAN listener (LAN-2). Browser admin is
   loopback-only, with `Host` and `Origin` checks and its own login (LAN-10).
-- Pairing codes and device keys are never logged (LAN-5, O3).
+- Pairing codes and device keys are never logged (LAN-5, LOG-3).
 - A protocol change bumps `proto`, and servers keep accepting the previous one
   (LAN-7).

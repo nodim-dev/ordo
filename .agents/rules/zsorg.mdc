@@ -10,4 +10,4 @@ before changing it.
 
 - **Must** rules are hard boundaries. Other rules are defaults: break one only
   with a reason written down.
-- Code, comments and names are in English (M7).
+- Code, comments and names are in English (MOD-7).

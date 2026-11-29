@@ -79,7 +79,7 @@ export interface Rule {
 
 export interface Opinion {
   title: string;
-  /** The rule it explains: named in the title (`Opinion (P6)`), or the rule before it. */
+  /** The rule it explains: named in the title (`Opinion (PRIN-6)`), or the rule before it. */
   ruleId: string | null;
   documentId: string;
   anchor: string;

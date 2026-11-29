@@ -4,8 +4,8 @@ alwaysApply: true
 ---
 # Layers
 
-- `core/src/` is pure (C1): no `node:*`, no React. It parses and checks content.
+- `core/src/` is pure (CORE-1): no `node:*`, no React. It parses and checks content.
 - `tools/` imports only `core` (§3). It does the file I/O.
-- Client layers follow §3; `client/src/ui/` is domain-free (U3).
-- Biome enforces these with `overrides` (K7). A violation means the code is in the
-  wrong layer.
+- Client layers follow §3; `client/src/ui/` is domain-free (CLNT-3).
+- Biome enforces these with `overrides` (STACK-7). A violation means the code is in
+  the wrong layer.

@@ -1,23 +1,23 @@
 ---
-description: Module shape, naming and function style (ZSORG §8, K5, K6)
+description: Module shape, naming and function style (ZSORG §8, STACK-5, STACK-6)
 globs: "**/*.ts,**/*.tsx"
 alwaysApply: false
 ---
 # Module shape
 
-- Constructors, not inheritance (M1): `createX(deps)` returns an object of
-  capabilities. Its type is `ReturnType<typeof createX>` (K5).
-- No barrel files (M3): import from the real path. A folder's `index.*` is its
+- Constructors, not inheritance (MOD-1): `createX(deps)` returns an object of
+  capabilities. Its type is `ReturnType<typeof createX>` (STACK-5).
+- No barrel files (MOD-3): import from the real path. A folder's `index.*` is its
   module's entry point, not a re-export hub.
-- Names and paths both mirror the concept (M4):
+- Names and paths both mirror the concept (MOD-4):
   `components/subscription/drawer/header.tsx` → `SubscriptionDrawerHeader`.
   Named exports only.
 - Files and folders are nouns for what they are, never `utils` or `helpers`
-  (M8): `parser.ts` exports `parseInvoice`.
+  (MOD-8): `parser.ts` exports `parseInvoice`.
 - A file with several sub-concerns becomes a folder with an `index.*` entry
-  point and one file per sub-concern (M9). Past ~300 lines, look for them.
-- A generic utility with one caller is inline (M10). A second caller moves it to
-  the narrowest `lib/`.
-- `function` declarations at module level, arrows inside (K6).
-- Enums are `as const` arrays with a derived union (C2). Schema types are
+  point and one file per sub-concern (MOD-9). Past ~300 lines, look for them.
+- A generic utility with one caller is inline (MOD-10). A second caller moves it
+  to the narrowest `lib/`.
+- `function` declarations at module level, arrows inside (STACK-6).
+- Enums are `as const` arrays with a derived union (CORE-2). Schema types are
   `z.infer`, never restated.

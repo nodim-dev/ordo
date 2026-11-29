@@ -3,7 +3,7 @@
 This repository holds ZSORG itself, and the site that presents it. It follows
 **ZSORG 0.1** as a content site (§2 "Project shapes": client-only, no server).
 The rules are the content of this repo: `core/content/zsorg/ZSORG.md`. Rule IDs
-(`L1`, `C7`, `K7`) refer to it.
+(`LAYER-1`, `CORE-7`, `STACK-7`) refer to it.
 
 ## Goal
 
@@ -16,7 +16,7 @@ and is built from the same Markdown that agents read, so the two can't drift apa
 | Layer         | Path                                       | Notes                                                                                |
 | ------------- | ------------------------------------------ | ------------------------------------------------------------------------------------ |
 | Content       | `core/content/zsorg/`                      | **the product**: `ZSORG.md`, `ext/`, `templates/`, `bootstrap/`                      |
-| Core          | `core/src/spec/`                           | the parser (Markdown → spec), the checks, routes; pure (C1)                          |
+| Core          | `core/src/spec/`                           | the parser (Markdown → spec), the checks, routes; pure (CORE-1)                      |
 | Views         | `client/src/views/`                        | route tree in `client/src/app.tsx`                                                   |
 | Components    | `client/src/components/{spec,nav,search}/` |                                                                                      |
 | State         | `client/src/state/{spec,settings,search}/` | the spec is a build-time virtual module                                              |
@@ -38,7 +38,7 @@ editing any content file reloads the page.
 | Tests              | `bun run test`                                       |
 | Build              | `bun run build` (fails if the content check fails)   |
 
-**Operator only** (A6): deploying the site (`docs/operations/release.md`).
+**Operator only** (AGENT-6): deploying the site (`docs/operations/release.md`).
 
 ## Project-specific rules
 

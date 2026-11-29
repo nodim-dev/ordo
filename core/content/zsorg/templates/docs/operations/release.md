@@ -1,28 +1,29 @@
 # Release checklist
 
-Followed for every production release (R5). An agent may prepare the release,
-but deploying and applying migrations need the operator's explicit approval for
-each run (A6).
+Followed for every production release (REPO-5). An agent may prepare the
+release, but deploying and applying migrations need the operator's explicit approval
+for each run (AGENT-6).
 
 Artifact: <name> · Version: <x.y.z> · Date: <YYYY-MM-DD> · Operator: <name>
 
 ## Prepare
 
-- [ ] The version is bumped in its one place (R3): <file>
+- [ ] The version is bumped in its one place (REPO-3): <file>
 - [ ] Major, minor or patch matches what changed. Major means users or operators
       have to act.
 - [ ] `CHANGELOG.md`: `Unreleased` is moved to the new version, and reads well for
-      users and operators (R4).
+      users and operators (REPO-4).
 - [ ] The full check passes on the release commit: format, lint, types, tests.
 
 ## Data and config
 
 - [ ] Migrations in this release are listed and reviewed:
-  - [ ] each one is expand or contract (S5), and contract steps only remove what
+  - [ ] each one is expand or contract (SERV-5), and contract steps only remove
+    what
         no deployed version still uses
   - [ ] the slow or locking ones are known, with an estimate
 - [ ] Config and env changes are listed and already set in the target
-      environment (L3).
+      environment (LAYER-3).
 - [ ] A backup of production data is taken, or confirmed recent: <where>
 - [ ] Rollback plan: <how to go back, and what happens to data written in between>
 

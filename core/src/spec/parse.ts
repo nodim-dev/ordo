@@ -44,7 +44,7 @@ import {
   getSourceRoute,
 } from "./route";
 
-const RULE_ID_PATTERN = /^([A-Z]+-\d+|[A-Z]\d+)\.(?:\s+|$)/;
+const RULE_ID_PATTERN = /^([A-Z]+-\d+)\.(?:\s+|$)/;
 const CHECK_PATTERN = /^Checked by: (.+)\.$/;
 const PREVIEW_LENGTH = 420;
 
@@ -300,7 +300,7 @@ function collectRulesAndOpinions(
       const anchor = getRuleAnchor(id);
       setProperties(node, { id: anchor, dataRule: id });
       const label = node.type === "paragraph" ? node.children[0] : undefined;
-      // The rule's own `**L1.**` label must not become a link to itself.
+      // The rule's own `**LAYER-1.**` label must not become a link to itself.
       if (label) markRuleLabel(label);
       draft.anchors.add(anchor);
       if (block.section) draft.sectionOfAnchor.set(anchor, block.section.section.anchor);
@@ -374,7 +374,7 @@ function collectPrinciples(
     const strong = paragraph.children[0];
     const title = strong?.type === "strong" ? cleanTitle(toPlainText(strong)) : "";
     const preview = truncate(toBlockText({ ...paragraph, children: paragraph.children.slice(1) }));
-    addRule(`P${index + 1}`, title, preview, item as unknown as RootContent, []);
+    addRule(`PRIN-${index + 1}`, title, preview, item as unknown as RootContent, []);
   });
 }
 
@@ -522,7 +522,7 @@ function resolveLink(fromPath: string, url: string, context: LinkContext): strin
   return hash === entry.section.anchor ? entry.section.route : `${entry.section.route}#${hash}`;
 }
 
-/** Replaces rule IDs (`L1`, `RS-9`) and `§3` in text with links. */
+/** Replaces rule IDs (`LAYER-1`, `RS-9`) and `§3` in text with links. */
 function insertReferences(tree: Root, path: string, context: LinkContext): void {
   const roots: { children: RootContent[] }[] = [tree];
   if (path === "ZSORG.md") {

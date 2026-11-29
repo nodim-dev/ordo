@@ -2,7 +2,7 @@
 
 All notable changes to <artifact> are listed here, for users and operators.
 The format follows [Keep a Changelog](https://keepachangelog.com), and versions
-follow [semver](https://semver.org) (R3).
+follow [semver](https://semver.org) (REPO-3).
 
 ## [Unreleased]
 
