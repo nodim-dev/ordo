@@ -4,6 +4,10 @@ Starting points for a project that follows Ordo. Copy them into the project root
 and fill in the `<placeholders>`. Delete every section and rule file that doesn't
 apply.
 
+They're yours once copied: the templates are under
+[MIT-0](https://github.com/nodim-dev/ordo/blob/main/LICENSE-TEMPLATES), so they
+need no copyright notice or attribution.
+
 | File                         | For                                                                                                |
 | ---------------------------- | -------------------------------------------------------------------------------------------------- |
 | `AGENTS.md`                  | the agent entry point (AGENT-1)                                                                    |

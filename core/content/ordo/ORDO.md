@@ -1,6 +1,7 @@
 # Ordo: Zsolt’s Grimoire of Code
 
-**Version 0.1 (draft)**
+**Version 0.1 (draft)** · © 2026 Zsolt Nagy ·
+[MIT License](https://github.com/nodim-dev/ordo/blob/main/LICENSE)
 
 An opinionated layout and rule set for apps with a web-technology UI (browser, or
 a desktop/mobile webview), usually with a server in any language. Projects

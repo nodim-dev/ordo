@@ -39,3 +39,8 @@ bun run check    # lint, types, content check, tests
 Deploying (`bun run deploy`, to a Cloudflare Worker) follows
 [`docs/operations/release.md`](docs/operations/release.md). Agents start at
 [`AGENTS.md`](AGENTS.md); changes are in [`CHANGELOG.md`](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE). Projects that vendor Ordo keep the notice at the top of `ORDO.md`.
+The templates are under [MIT-0](LICENSE-TEMPLATES): copy them without attribution.

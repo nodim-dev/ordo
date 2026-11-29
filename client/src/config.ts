@@ -2,4 +2,5 @@
 export const config = {
   siteName: "Ordo",
   tagline: "Zsolt’s Grimoire of Code",
+  repositoryUrl: "https://github.com/nodim-dev/ordo",
 } as const;

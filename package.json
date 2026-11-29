@@ -2,6 +2,7 @@
   "name": "ordo",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT AND MIT-0",
   "type": "module",
   "scripts": {
     "dev": "bun --bun vite",

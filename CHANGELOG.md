@@ -8,6 +8,9 @@ All notable changes to Ordo and its site. The format follows
 
 ### Added
 
+- MIT license. `ORDO.md` carries the notice in its header, so vendored copies
+  keep it. The templates are under MIT-0, so they can be copied without a
+  notice. The site links to the repository.
 - The site: core sections as pages, extensions, rule anchors and references with
   previews, opinion callouts that can be collapsed, all rules and all opinions,
   templates as source, search, dark mode.
