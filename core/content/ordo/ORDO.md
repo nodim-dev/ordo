@@ -1,4 +1,4 @@
-# Ordo: how Zsolt orders code
+# Ordo: Zsolt’s Grimoire of Code
 
 **Version 0.1 (draft)**
 
