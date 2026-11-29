@@ -19,6 +19,6 @@ Version: <x.y.z> · Date: <YYYY-MM-DD>
       `client/public/_headers` sets the security headers (SEC-4); the Worker
       serves `index.html` for unknown paths. A bad deploy is undone with
       `wrangler rollback`.
-- [ ] Smoke check: the introduction, a core section, an extension, a rule link
+- [ ] Smoke check on https://ordo.nodim.hu: the introduction, a core section, an extension, a rule link
       with its preview, search, and a template file.
 - [ ] Tagged: `v<x.y.z>`.
