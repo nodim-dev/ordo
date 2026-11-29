@@ -6,6 +6,8 @@ All notable changes to Ordo and its site. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-30
+
 ### Added
 
 - MIT license. `ORDO.md` carries the notice in its header, so vendored copies
