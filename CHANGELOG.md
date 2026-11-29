@@ -24,6 +24,9 @@ All notable changes to ZSORG and its site. The format follows
   style, env, core's clock and randomness); `tools/check-names.ts` for M4; and,
   for Rust, `clippy.toml` and a workspace `Cargo.toml` with lints.
 - The content check also checks rule IDs and `§N` cited in template files.
+- **M8–M10:** modules are named for what they are (nouns, no `utils` or
+  `helpers`); a module that outgrows one concern becomes a folder; no
+  single-use utilities. `tools/check-names.ts` flags grab-bag names.
 
 ### Changed
 

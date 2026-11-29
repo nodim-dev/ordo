@@ -10,6 +10,8 @@ import { join, relative } from "node:path";
  * - services and repos: the factory is `create<Path>Service` / `create<Path>Repo`
  * - libs: factories start with `create<Path>`, `lib/ai-agent/gate.ts` → `createAiAgentGate…`
  *
+ * M8: no grab-bag file or folder names (`utils`, `helpers`, `common`, `misc`).
+ *
  * Tests, `test/` folders and generated code are skipped. Run: `bun tools/check-names.ts`.
  */
 
@@ -23,17 +25,29 @@ export interface NameProblem {
   path: string;
   name: string;
   expected: string;
+  rule: "M4" | "M8";
 }
+
+const GRAB_BAG_NAMES = new Set(["utils", "util", "helpers", "helper", "common", "misc"]);
 
 export function checkNames(files: SourceFile[]): NameProblem[] {
   const problems: NameProblem[] = [];
+  const grabBags = new Set<string>();
   for (const file of files) {
     if (isSkipped(file.path)) continue;
+    const segments = file.path.split("/");
+    for (const [index, segment] of segments.entries()) {
+      const name = segment.replace(/\.[^/]*$/, "");
+      const path = segments.slice(0, index + 1).join("/");
+      if (!GRAB_BAG_NAMES.has(name) || grabBags.has(path)) continue;
+      grabBags.add(path);
+      problems.push({ path, name, expected: "a noun for what it holds", rule: "M8" });
+    }
     const check = getNameCheck(file.path);
     if (!check) continue;
     for (const name of getExportNames(file.text)) {
       const expected = check(name);
-      if (expected) problems.push({ path: file.path, name, expected });
+      if (expected) problems.push({ path: file.path, name, expected, rule: "M4" });
     }
   }
   return problems;
@@ -148,7 +162,7 @@ function readSourceFiles(root: string): SourceFile[] {
 if (import.meta.main) {
   const problems = checkNames(readSourceFiles(process.cwd()));
   for (const problem of problems) {
-    console.error(`${problem.path}: ${problem.name} should be named ${problem.expected} (M4)`);
+    console.error(`${problem.path}: ${problem.name} should be named ${problem.expected} (${problem.rule})`);
   }
   console.log(`check-names: ${problems.length} problems.`);
   process.exit(problems.length > 0 ? 1 : 0);

@@ -12,6 +12,12 @@ alwaysApply: false
 - Names and paths both mirror the concept (M4):
   `components/subscription/drawer/header.tsx` → `SubscriptionDrawerHeader`.
   Named exports only.
+- Files and folders are nouns for what they are, never `utils` or `helpers`
+  (M8): `parser.ts` exports `parseInvoice`.
+- A file with several sub-concerns becomes a folder with an `index.*` entry
+  point and one file per sub-concern (M9). Past ~300 lines, look for them.
+- A generic utility with one caller is inline (M10). A second caller moves it to
+  the narrowest `lib/`.
 - `function` declarations at module level, arrows inside (K6).
 - Enums are `as const` arrays with a derived union (C2). Schema types are
   `z.infer`, never restated.

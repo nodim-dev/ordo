@@ -39,7 +39,7 @@ describe("checkNames", () => {
       file("client/src/state/user/dialog.ts", "export function useDialog() {}\n"),
       file("server/src/services/billing/index.ts", "export async function createBilling() {}\n"),
       file("server/src/repos/subscription.ts", "export const createSubscriptionsRepo = 1;\n"),
-      file("server/src/lib/ndjson/parse.ts", "export function createParser() {}\n"),
+      file("server/src/lib/ndjson/parser.ts", "export function createParser() {}\n"),
     ]);
     expect(problems.map((problem) => [problem.name, problem.expected])).toEqual([
       ["SignInForm", "AuthSignInForm…"],
@@ -47,7 +47,20 @@ describe("checkNames", () => {
       ["useDialog", "useUserDialog…"],
       ["createBilling", "createBillingService"],
       ["createSubscriptionsRepo", "createSubscriptionRepo"],
-      ["createParser", "createNdjsonParse…"],
+      ["createParser", "createNdjsonParser…"],
+    ]);
+  });
+
+  it("reports grab-bag file and folder names once", () => {
+    const problems = checkNames([
+      file("client/src/ui/utils.ts", "export function cn() {}\n"),
+      file("server/src/helpers/date.ts", "export function toDay() {}\n"),
+      file("server/src/helpers/money.ts", "export function toCents() {}\n"),
+      file("core/src/invoice/commonplace.ts", "export function x() {}\n"),
+    ]);
+    expect(problems.map((problem) => [problem.path, problem.rule])).toEqual([
+      ["client/src/ui/utils.ts", "M8"],
+      ["server/src/helpers", "M8"],
     ]);
   });
 });

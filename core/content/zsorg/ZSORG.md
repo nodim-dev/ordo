@@ -102,7 +102,8 @@ when you have a reason, and you write that reason down.
 > exports you then have to trace. A helper that stays unexported in the one file
 > that uses it visibly has no other callers. If it breaks, you know the damage stays
 > in that file. _Cost:_ files get longer. Split when a second caller appears, or
-> when a file holds clearly separate concepts.
+> when a file holds clearly separate concepts (M9). Generic utilities are the
+> exception: one caller means inline (M10).
 
 > **Opinion (P9): SPAs are fine, and they're fast.** Meta-frameworks like Next.js
 > add a lot of weight and moving parts. They blur the line between server and
@@ -746,6 +747,45 @@ languages the product supports. _Checked by: review._
 > touches the code. _Cost:_ domain experts read the code in their second language,
 > which is what the glossary is for.
 
+**M8. Modules are named for what they are, not what they do.** A file or folder
+name is a noun: the thing, or the role it plays (`parser`, `pricing`, `entity`,
+`router`). Its exports say what it does (`core/src/invoice/parser.ts` exports
+`parseInvoice`). _Checked by: check, review._
+
+- A verb names an activity, and an activity has no edges: `parse.ts` collects
+  everything that has anything to do with parsing.
+- No grab-bag names: `utils`, `helpers`, `common`, `misc`. They say where code was
+  put, not what it is (P8). `tools/check-names.ts` flags them.
+
+**M9. A module that outgrows one concern becomes a folder.** When a file holds
+several sub-concerns (a parser that also resolves links and builds previews), it
+becomes a folder with the same name. _Checked by: review._
+
+- `index.*` is the entry point and keeps the module's public exports (M3). Code
+  outside the folder imports only from it.
+- Each sub-concern gets its own file, named for what it is (M8):
+  `parser/index.ts`, `parser/links.ts`, `parser/rules.ts`.
+- Length is the signal, not the reason. Past about 300 lines, look for the
+  sub-concerns. A long file with one concern stays one file.
+
+**M10. No single-use utilities.** A generic utility (string, path, collection or
+date handling that isn't about the module's concept) with one caller is written
+inline where it's used. _Checked by: review._
+
+- Before writing one, check the language, the platform and the dependencies you
+  already have.
+- When a second caller appears, it moves to the narrowest `lib/` that fits (§14),
+  named for what it is (M8). Never to a `utils` file.
+- Unexported helpers that name a step of the module's own job (`readChecks`,
+  `splitSections`) are fine (P6). They are about the concept, not generic.
+
+> **Opinion: a one-caller utility is indirection without reuse.** `capitalize()`
+> or `joinPath()` at the bottom of a file makes the reader jump away to read
+> two lines, and hides that nothing else uses them. Nobody finds them later
+> either, so the next caller writes a second, slightly different copy (P2).
+> Written inline, the code says exactly what it does where it does it.
+> _Cost:_ some call sites get a few lines longer.
+
 ---
 
 ## 9. Stack and TypeScript
@@ -1088,7 +1128,7 @@ It lives in `docs/operations/release.md` (A6) and covers:
 | User-facing text                                         | `core/copy/<locale>/<domain>.ftl`                                                                      |
 | A document users read as a page (docs, help, legal text) | `core/content/<collection>/<slug>.md`                                                                  |
 | A public client setting                                  | `client/src/config.ts` (never env)                                                                     |
-| A generic helper                                         | the narrowest `lib/` that fits, as a utility lib                                                       |
+| A generic helper                                         | inline if it has one caller; otherwise the narrowest `lib/` that fits, as a utility lib (M10)          |
 | An operator command on product data                      | `server/src/cli/<command>.ts` → a service method (S8)                                                  |
 | A codegen step, check or scaffolding script              | `tools/`                                                                                               |
 
