@@ -24,6 +24,7 @@ describe("core section page", () => {
   it("renders the section with an anchor for each of its rules", () => {
     renderAt(section.route);
     expect(screen.getByRole("heading", { level: 1, name: section.title })).toBeTruthy();
+    expect(screen.queryByRole("heading", { level: 2, name: new RegExp(section.title) })).toBeNull();
     for (const id of section.ruleIds) {
       expect(document.querySelector(`[data-rule="${id}"]`)?.id).toBe(id.toLowerCase());
     }

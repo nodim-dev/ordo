@@ -612,7 +612,8 @@ function finishDocument(draft: Draft, coreSections: CoreSection[]): SpecDocument
     draft.document.kind === "core"
       ? coreSections.map((entry) => ({
           ...entry.section,
-          body: toHastRoot({ type: "root", children: entry.nodes }),
+          // The page shows the title itself, so the body starts after the `##` heading.
+          body: toHastRoot({ type: "root", children: entry.nodes.slice(1) }),
         }))
       : draft.document.headings
           .filter((heading) => heading.depth === 2)
