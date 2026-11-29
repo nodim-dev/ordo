@@ -56,7 +56,10 @@ export function Rules() {
             <ul className="divide-border border-border divide-y rounded-lg border">
               {items.map((rule) => (
                 <li key={rule.id}>
-                  <Link to={rule.route} className="hover:bg-muted flex gap-4 px-4 py-2.5">
+                  <Link
+                    to={rule.route}
+                    className="hover:bg-muted flex items-baseline gap-4 px-4 py-2.5"
+                  >
                     <span className="text-primary w-20 shrink-0 font-mono text-sm">{rule.id}</span>
                     <span className="flex-1 text-sm">{rule.title}</span>
                     {rule.checks.length > 0 && <SpecRuleChecks checks={rule.checks} />}

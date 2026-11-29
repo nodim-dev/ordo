@@ -4,7 +4,7 @@ import { cn } from "@/client/ui/utils";
 
 function linkClass({ isActive }: { isActive: boolean }) {
   return cn(
-    "flex gap-2 rounded-md px-2 py-1 text-sm transition-colors",
+    "flex items-baseline gap-2 rounded-md px-2 py-1 text-sm transition-colors",
     isActive ? "bg-muted text-primary font-medium" : "text-muted-foreground hover:text-foreground",
   );
 }

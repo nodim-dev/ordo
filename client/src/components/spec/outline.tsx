@@ -30,7 +30,7 @@ export function SpecOutline({ sections, rules }: { sections: Section[]; rules: R
               <li key={rule.id}>
                 <a
                   href={`#${rule.anchor}`}
-                  className="text-muted-foreground hover:text-foreground flex gap-2"
+                  className="text-muted-foreground hover:text-foreground flex items-baseline gap-2"
                 >
                   <span className="w-14 shrink-0 font-mono text-xs leading-5">{rule.id}</span>
                   <span className="line-clamp-2">{rule.title}</span>

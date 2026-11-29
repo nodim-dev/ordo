@@ -3,14 +3,14 @@ import type { ExtensionMeta } from "@/core/spec/entity";
 
 export function SpecExtensionBadges({ extension }: { extension: ExtensionMeta }) {
   return (
-    <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-      <div className="flex gap-2">
+    <dl className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-sm">
+      <div className="flex items-baseline gap-2">
         <dt className="text-muted-foreground">Kind</dt>
         <dd className="font-medium">{extension.kind}</dd>
       </div>
-      <div className="flex gap-2">
+      <div className="flex items-baseline gap-2">
         <dt className="text-muted-foreground">Requires</dt>
-        <dd className="flex gap-1.5">
+        <dd className="flex items-baseline gap-1.5">
           <span className="font-medium">core</span>
           {extension.requires.map((name) => (
             <Link key={name} to={`/ext/${name}`} className="text-primary font-mono font-medium">
@@ -20,9 +20,9 @@ export function SpecExtensionBadges({ extension }: { extension: ExtensionMeta })
         </dd>
       </div>
       {extension.worksWith.length > 0 && (
-        <div className="flex gap-2">
+        <div className="flex items-baseline gap-2">
           <dt className="text-muted-foreground">Works with</dt>
-          <dd className="flex gap-1.5">
+          <dd className="flex items-baseline gap-1.5">
             {extension.worksWith.map((name) => (
               <Link key={name} to={`/ext/${name}`} className="text-primary font-mono font-medium">
                 {name}

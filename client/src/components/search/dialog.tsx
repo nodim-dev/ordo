@@ -55,7 +55,7 @@ export function SearchDialog({
                   index === active && "bg-muted",
                 )}
               >
-                <span className="flex gap-2 text-sm">
+                <span className="flex items-baseline gap-2 text-sm">
                   <span className="text-primary shrink-0 font-mono">{result.label}</span>
                   <span className="font-medium">{result.title}</span>
                 </span>
