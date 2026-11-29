@@ -8,6 +8,7 @@ export const THEMES = ["system", "light", "dark"] as const;
 export type Theme = (typeof THEMES)[number];
 
 export const $opinionMode = persistentAtom<OpinionMode>("ordo:opinions", "shown");
+// client/public/theme.js reads this key before the first paint; keep them in sync.
 export const $theme = persistentAtom<Theme>("ordo:theme", "system");
 
 export function useOpinionMode(): OpinionMode {

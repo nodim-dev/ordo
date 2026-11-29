@@ -6,6 +6,7 @@
    lavender glow and gold headings; light is pale lavender-grey with violet
    headings. Opinions take the other accent: lavender in dark, gold in light. */
 :root {
+  color-scheme: light;
   --background: oklch(0.965 0.01 300);
   --foreground: oklch(0.22 0.04 290);
   --muted: oklch(0.93 0.016 300);
@@ -22,6 +23,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.17 0.04 290);
   --foreground: oklch(0.92 0.02 300);
   --muted: oklch(0.23 0.05 290);
