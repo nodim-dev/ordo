@@ -14,9 +14,11 @@ Version: <x.y.z> · Date: <YYYY-MM-DD>
 
 ## Release
 
-- [ ] `bun run build`, then deploy `dist/` to the static host (operator approval).
-      `client/public/_headers` and `_redirects` set the security headers (SEC-4) and
-      the SPA fallback.
+- [ ] `bun run deploy` (operator approval): builds, then uploads `dist/` to the
+      `ordo` Cloudflare Worker (`wrangler.jsonc`). Needs `wrangler login` once.
+      `client/public/_headers` sets the security headers (SEC-4); the Worker
+      serves `index.html` for unknown paths. A bad deploy is undone with
+      `wrangler rollback`.
 - [ ] Smoke check: the introduction, a core section, an extension, a rule link
       with its preview, search, and a template file.
 - [ ] Tagged: `v<x.y.z>`.

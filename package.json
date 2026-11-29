@@ -7,6 +7,8 @@
     "dev": "bun --bun vite",
     "build": "bun run check:content && bun --bun vite build",
     "preview": "bun --bun vite preview",
+    "preview:worker": "bun run build && wrangler dev",
+    "deploy": "bun run build && wrangler deploy",
     "check:content": "bun tools/check.ts",
     "lint": "biome ci .",
     "format": "biome check --write .",
@@ -56,6 +58,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.1"
   }
 }

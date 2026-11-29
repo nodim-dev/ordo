@@ -13,6 +13,8 @@ All notable changes to Ordo and its site. The format follows
   templates as source, search, dark mode.
 - The content check (`bun run check:content`): broken links, unknown rule
   references, duplicate rules, extension consistency.
+- Deploys to Cloudflare as a static-assets Worker (`bun run deploy`), with the
+  security headers from `_headers`.
 
 - **Checked by** labels on every rule (`lint`, `type`, `check`, `test`,
   `review`), explained in core's intro. The site shows them, and the rules page

@@ -29,16 +29,18 @@ editing any content file reloads the page.
 
 ## Commands
 
-| What               | Command                                              |
-| ------------------ | ---------------------------------------------------- |
-| Install            | `bun install`                                        |
-| Dev server         | `bun run dev` (http://localhost:9301)                |
-| Check everything   | `bun run check` (Biome, types, content check, tests) |
-| Content check only | `bun run check:content`                              |
-| Tests              | `bun run test`                                       |
-| Build              | `bun run build` (fails if the content check fails)   |
+| What               | Command                                                 |
+| ------------------ | ------------------------------------------------------- |
+| Install            | `bun install`                                           |
+| Dev server         | `bun run dev` (http://localhost:9301)                   |
+| Check everything   | `bun run check` (Biome, types, content check, tests)    |
+| Content check only | `bun run check:content`                                 |
+| Tests              | `bun run test`                                          |
+| Build              | `bun run build` (fails if the content check fails)      |
+| Built site locally | `bun run preview:worker` (the Worker, with its headers) |
 
-**Operator only** (AGENT-6): deploying the site (`docs/operations/release.md`).
+**Operator only** (AGENT-6): deploying the site with `bun run deploy`, to the
+`ordo` Cloudflare Worker (`docs/operations/release.md`).
 
 ## Project-specific rules
 
