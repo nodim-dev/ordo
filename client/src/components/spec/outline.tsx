@@ -7,9 +7,7 @@ export function SpecOutline({ sections, rules }: { sections: Section[]; rules: R
     <nav aria-label="On this page" className="space-y-4 text-sm">
       {sections.length > 0 && (
         <div>
-          <p className="text-muted-foreground ordo-display mb-2 text-xs font-semibold tracking-[0.14em] uppercase">
-            Sections
-          </p>
+          <p className="text-muted-foreground ordo-label mb-2 text-xs">Sections</p>
           <ul className="space-y-1">
             {sections.map((section) => (
               <li key={section.anchor}>
@@ -26,9 +24,7 @@ export function SpecOutline({ sections, rules }: { sections: Section[]; rules: R
       )}
       {rules.length > 0 && (
         <div>
-          <p className="text-muted-foreground ordo-display mb-2 text-xs font-semibold tracking-[0.14em] uppercase">
-            Rules
-          </p>
+          <p className="text-muted-foreground ordo-label mb-2 text-xs">Rules</p>
           <ul className="space-y-1">
             {rules.map((rule) => (
               <li key={rule.id}>

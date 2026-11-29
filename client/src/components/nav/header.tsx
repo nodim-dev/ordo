@@ -24,9 +24,7 @@ export function NavHeader({ onMenu, onSearch }: { onMenu: () => void; onSearch: 
         </Button>
         <Link to="/" className="flex items-center gap-2.5">
           <NavSigil className="text-primary size-7" />
-          <span className="ordo-display text-xl font-bold tracking-[0.18em] uppercase">
-            {config.siteName}
-          </span>
+          <span className="ordo-display text-primary text-2xl leading-none">{config.siteName}</span>
           {spec.version && (
             <span className="text-muted-foreground self-end pb-0.5 text-xs">v{spec.version}</span>
           )}

@@ -25,12 +25,8 @@ export function SpecDocumentPage({
   return (
     <div className="flex gap-10">
       <article className="max-w-3xl min-w-0 flex-1">
-        {eyebrow && (
-          <p className="text-muted-foreground ordo-display mb-3 text-xs tracking-[0.14em] uppercase">
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="ordo-display text-3xl leading-tight font-semibold md:text-4xl">{title}</h1>
+        {eyebrow && <p className="text-muted-foreground ordo-label mb-3 text-xs">{eyebrow}</p>}
+        <h1 className="ordo-display text-3xl leading-tight md:text-4xl">{title}</h1>
         <p className="ordo-flourish mt-4 text-sm" aria-hidden="true">
           ✦
         </p>

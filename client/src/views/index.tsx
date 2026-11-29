@@ -17,9 +17,7 @@ export function Home() {
                 to={section.route}
                 className="border-border hover:bg-muted hover:border-ornament flex gap-3 rounded-sm border p-3 transition-colors"
               >
-                <span className="text-primary ordo-display w-5 text-right font-semibold">
-                  {section.number}
-                </span>
+                <span className="text-primary ordo-display w-5 text-right">{section.number}</span>
                 <span className="font-medium">{section.title}</span>
                 {section.ruleIds.length > 0 && (
                   <span className="text-muted-foreground ml-auto text-xs leading-6">

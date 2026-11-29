@@ -49,14 +49,15 @@
   --color-opinion: var(--opinion);
   --color-opinion-surface: var(--opinion-surface);
   --color-ornament: var(--ornament);
-  --font-sans: "EB Garamond Variable", Garamond, Georgia, serif;
-  --font-serif: "EB Garamond Variable", Garamond, Georgia, serif;
-  --font-display: "Cinzel Variable", "Trajan Pro", Georgia, serif;
+  --font-sans: "Alegreya Variable", Georgia, serif;
+  --font-serif: "Alegreya Variable", Georgia, serif;
+  --font-display: "Almendra SC", "Alegreya Variable", Georgia, serif;
+  --font-label: "Almendra SC", "Alegreya Variable", Georgia, serif;
 }
 
 html {
   scroll-padding-top: 5rem;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 body {
@@ -81,10 +82,18 @@ body {
   );
 }
 
-/* Headings in Roman capitals, and a fleuron rule between parts. */
+/* Headings and labels in Almendra's calligraphic small capitals. It has one
+   weight, so it's never bolded. A fleuron rule goes between parts. */
 .ordo-display {
   font-family: var(--font-display);
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.ordo-label {
+  font-family: var(--font-label);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 .ordo-flourish {
   display: flex;
@@ -116,9 +125,9 @@ body {
 .spec-prose h2 {
   margin-top: 3rem;
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   color: var(--primary);
 }
 .spec-prose h2::after {
@@ -131,9 +140,9 @@ body {
 .spec-prose h3 {
   margin-top: 2rem;
   font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 /* An illuminated initial on a page's first paragraph. */
 .spec-prose > p:first-child:not(.spec-rule)::first-letter {
@@ -141,7 +150,7 @@ body {
   margin: 0.08em 0.12em 0 0;
   font-family: var(--font-display);
   font-size: 3.4em;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 0.8;
   color: var(--primary);
 }
@@ -207,9 +216,9 @@ body {
   vertical-align: top;
 }
 .spec-prose th {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 400;
   letter-spacing: 0.06em;
   border-bottom-color: var(--ornament);
 }
@@ -293,8 +302,7 @@ li.spec-rule > .spec-rule-anchor {
   margin-right: 0.35rem;
   color: var(--opinion);
   font-family: var(--font-display);
-  font-size: 0.85em;
+  font-size: 1em;
   font-style: normal;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 400;
 }

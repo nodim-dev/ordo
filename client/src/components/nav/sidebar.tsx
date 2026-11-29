@@ -12,7 +12,7 @@ function linkClass({ isActive }: { isActive: boolean }) {
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="ordo-flourish ordo-display mb-2 px-2 text-xs font-semibold tracking-[0.14em] uppercase">
+      <p className="ordo-flourish ordo-label mb-2 px-2 text-xs">
         <span className="text-muted-foreground">{title}</span>
       </p>
       <ul className="space-y-0.5">{children}</ul>
