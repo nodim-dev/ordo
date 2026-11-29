@@ -15,7 +15,7 @@ export function HoverCardContent({
       <HoverCardPrimitive.Content
         sideOffset={sideOffset}
         className={cn(
-          "border-border bg-popover text-popover-foreground z-50 w-96 max-w-[90vw] rounded-lg border p-4 shadow-lg outline-none",
+          "border-border bg-popover text-popover-foreground z-50 w-96 max-w-[90vw] rounded-md border p-4 shadow-lg outline-none",
           className,
         )}
         {...props}

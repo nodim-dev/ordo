@@ -33,6 +33,10 @@ All notable changes to Ordo and its site. The format follows
 - Renamed from ZSORG to **Ordo**: the core is `ORDO.md`, content lives in
   `core/content/ordo/`, and projects vendor it into `docs/ordo/` with
   `docs/ordo-adoption.md` as the adoption list.
+- The site looks like an arcane grimoire: deep indigo with a lavender glow and
+  gold headings in dark mode, pale lavender-grey with violet headings in light
+  mode, Cinzel headings over EB Garamond text (self-hosted), illuminated
+  initials, and the Ordo sigil as mark and favicon.
 - Core rule IDs name their section, like extension IDs do: `L1` is now
   `LAYER-1`, `S2` is `SERV-2`, `P6` is `PRIN-6`, and so on. Rule anchors
   on the site change with them. §13 is now "Repository", to match `REPO`.

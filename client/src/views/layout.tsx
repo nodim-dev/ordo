@@ -51,12 +51,12 @@ export function Layout() {
   }, []);
 
   return (
-    <div className="bg-background text-foreground min-h-screen">
+    <div className="bg-background text-foreground ordo-page min-h-screen">
       <NavHeader onMenu={() => setMenuOpen((open) => !open)} onSearch={() => setSearchOpen(true)} />
       <div className="mx-auto flex max-w-screen-2xl gap-8 px-4">
         <aside
           className={cn(
-            "bg-background fixed inset-x-0 top-14 bottom-0 z-30 overflow-y-auto px-4 py-6 lg:sticky lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)] lg:w-64 lg:shrink-0 lg:px-0",
+            "bg-background fixed inset-x-0 top-14 bottom-0 z-30 overflow-y-auto px-4 py-6 lg:sticky lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)] lg:w-64 lg:shrink-0 lg:bg-transparent lg:px-0",
             menuOpen ? "block" : "hidden",
           )}
         >

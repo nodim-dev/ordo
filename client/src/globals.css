@@ -2,32 +2,37 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Ordo's look: an arcane grimoire read at midnight. Dark is deep indigo with a
+   lavender glow and gold headings; light is pale lavender-grey with violet
+   headings. Opinions take the other accent: lavender in dark, gold in light. */
 :root {
-  --background: oklch(0.99 0.003 250);
-  --foreground: oklch(0.22 0.02 260);
-  --muted: oklch(0.955 0.006 250);
-  --muted-foreground: oklch(0.52 0.02 260);
-  --border: oklch(0.9 0.008 250);
-  --primary: oklch(0.5 0.17 262);
-  --primary-foreground: oklch(0.98 0 0);
-  --popover: oklch(1 0 0);
+  --background: oklch(0.965 0.01 300);
+  --foreground: oklch(0.22 0.04 290);
+  --muted: oklch(0.93 0.016 300);
+  --muted-foreground: oklch(0.48 0.04 295);
+  --border: oklch(0.87 0.02 300);
+  --primary: oklch(0.45 0.17 295);
+  --primary-foreground: oklch(0.97 0.008 300);
+  --popover: oklch(0.98 0.008 300);
   --popover-foreground: var(--foreground);
   --ring: var(--primary);
-  --opinion: oklch(0.58 0.13 65);
-  --opinion-surface: oklch(0.97 0.03 80);
+  --opinion: oklch(0.5 0.1 75);
+  --opinion-surface: oklch(0.945 0.015 300);
+  --ornament: oklch(0.72 0.08 300);
 }
 
 .dark {
-  --background: oklch(0.17 0.012 260);
-  --foreground: oklch(0.93 0.008 250);
-  --muted: oklch(0.24 0.014 260);
-  --muted-foreground: oklch(0.68 0.015 260);
-  --border: oklch(0.3 0.015 260);
-  --primary: oklch(0.72 0.13 262);
-  --primary-foreground: oklch(0.17 0.012 260);
-  --popover: oklch(0.21 0.014 260);
-  --opinion: oklch(0.78 0.12 75);
-  --opinion-surface: oklch(0.24 0.03 70);
+  --background: oklch(0.17 0.04 290);
+  --foreground: oklch(0.92 0.02 300);
+  --muted: oklch(0.23 0.05 290);
+  --muted-foreground: oklch(0.72 0.04 295);
+  --border: oklch(0.32 0.06 290);
+  --primary: oklch(0.82 0.11 85);
+  --primary-foreground: oklch(0.17 0.04 290);
+  --popover: oklch(0.21 0.05 290);
+  --opinion: oklch(0.78 0.12 305);
+  --opinion-surface: oklch(0.23 0.06 295);
+  --ornament: oklch(0.6 0.1 300);
 }
 
 @theme inline {
@@ -43,33 +48,102 @@
   --color-ring: var(--ring);
   --color-opinion: var(--opinion);
   --color-opinion-surface: var(--opinion-surface);
+  --color-ornament: var(--ornament);
+  --font-sans: "EB Garamond Variable", Garamond, Georgia, serif;
+  --font-serif: "EB Garamond Variable", Garamond, Georgia, serif;
+  --font-display: "Cinzel Variable", "Trajan Pro", Georgia, serif;
 }
 
 html {
   scroll-padding-top: 5rem;
+  font-size: 17px;
 }
 
 body {
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "kern", "liga", "onum";
+}
+
+/* A faint glow, as if the page were lit by a spell. */
+.ordo-page {
+  background-image: radial-gradient(
+    ellipse at 50% 20%,
+    transparent 40%,
+    color-mix(in oklch, var(--primary) 7%, transparent) 100%
+  );
+  background-attachment: fixed;
+}
+.dark .ordo-page {
+  background-image: radial-gradient(
+    ellipse at 50% 0%,
+    color-mix(in oklch, var(--ornament) 22%, transparent) 0%,
+    transparent 60%
+  );
+}
+
+/* Headings in Roman capitals, and a fleuron rule between parts. */
+.ordo-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+.ordo-flourish {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ornament);
+}
+.ordo-flourish::before,
+.ordo-flourish::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+.ordo-flourish::before {
+  background: linear-gradient(to left, var(--ornament), transparent);
+}
+.ordo-flourish::after {
+  background: linear-gradient(to right, var(--ornament), transparent);
 }
 
 /* Rendered spec content. */
 .spec-prose {
-  line-height: 1.7;
+  font-size: 1.08rem;
+  line-height: 1.65;
 }
 .spec-prose > * + * {
   margin-top: 1rem;
 }
 .spec-prose h2 {
-  margin-top: 2.5rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  margin-top: 3rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+}
+.spec-prose h2::after {
+  content: "";
+  display: block;
+  margin-top: 0.4rem;
+  height: 1px;
+  background: linear-gradient(to right, var(--ornament), transparent 70%);
 }
 .spec-prose h3 {
   margin-top: 2rem;
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
   font-weight: 600;
+  letter-spacing: 0.03em;
+}
+/* An illuminated initial on a page's first paragraph. */
+.spec-prose > p:first-child:not(.spec-rule)::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.4em;
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--primary);
 }
 .spec-prose a {
   color: var(--primary);
@@ -92,10 +166,10 @@ body {
   margin-top: 0.35rem;
 }
 .spec-prose code {
-  border-radius: 0.3rem;
+  border-radius: 0.25rem;
   background: var(--muted);
   padding: 0.1rem 0.3rem;
-  font-size: 0.875em;
+  font-size: 0.8em;
 }
 .spec-prose pre {
   overflow-x: auto;
@@ -113,6 +187,10 @@ body {
 .spec-prose strong {
   font-weight: 600;
 }
+/* A rule's ID and label, in rubric red. */
+.spec-rule > strong:first-of-type {
+  color: var(--primary);
+}
 .spec-table {
   overflow-x: auto;
 }
@@ -129,7 +207,11 @@ body {
   vertical-align: top;
 }
 .spec-prose th {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  border-bottom-color: var(--ornament);
 }
 
 /* A rule: anchor link in the margin, highlight when linked to. */
@@ -184,10 +266,14 @@ li.spec-rule > .spec-rule-anchor {
 
 /* Opinion callouts. */
 .spec-opinion {
-  border-left: 3px solid var(--opinion);
-  border-radius: 0 0.5rem 0.5rem 0;
+  border-left: 3px double var(--opinion);
+  border-radius: 0 0.25rem 0.25rem 0;
   background: var(--opinion-surface);
   padding: 0.9rem 1.1rem;
+  font-style: italic;
+}
+.spec-prose .spec-opinion :is(code, strong) {
+  font-style: normal;
 }
 .spec-opinion > * + * {
   margin-top: 0.6rem;
@@ -206,5 +292,9 @@ li.spec-rule > .spec-rule-anchor {
 .spec-opinion-label {
   margin-right: 0.35rem;
   color: var(--opinion);
+  font-family: var(--font-display);
+  font-size: 0.85em;
+  font-style: normal;
   font-weight: 600;
+  letter-spacing: 0.06em;
 }

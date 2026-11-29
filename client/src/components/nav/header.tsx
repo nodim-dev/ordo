@@ -4,6 +4,7 @@ import { config } from "@/client/config";
 import { cycleTheme, toggleOpinionMode, useOpinionMode, useTheme } from "@/client/state/settings";
 import { spec } from "@/client/state/spec";
 import { Button } from "@/client/ui/button";
+import { NavSigil } from "./sigil";
 
 export function NavHeader({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void }) {
   const theme = useTheme();
@@ -21,11 +22,16 @@ export function NavHeader({ onMenu, onSearch }: { onMenu: () => void; onSearch: 
         >
           <Menu />
         </Button>
-        <Link to="/" className="flex items-baseline gap-2">
-          <span className="font-bold tracking-tight">{config.siteName}</span>
-          {spec.version && <span className="text-muted-foreground text-xs">v{spec.version}</span>}
+        <Link to="/" className="flex items-center gap-2.5">
+          <NavSigil className="text-primary size-7" />
+          <span className="ordo-display text-xl font-bold tracking-[0.18em] uppercase">
+            {config.siteName}
+          </span>
+          {spec.version && (
+            <span className="text-muted-foreground self-end pb-0.5 text-xs">v{spec.version}</span>
+          )}
         </Link>
-        <span className="text-muted-foreground hidden text-sm md:inline">{config.tagline}</span>
+        <span className="text-muted-foreground hidden italic md:inline">{config.tagline}</span>
         <div className="ml-auto flex items-center gap-1">
           <Button
             variant="outline"
@@ -35,7 +41,9 @@ export function NavHeader({ onMenu, onSearch }: { onMenu: () => void; onSearch: 
           >
             <Search />
             <span>Search</span>
-            <kbd className="border-border ml-auto rounded border px-1 font-mono text-[10px]">/</kbd>
+            <kbd className="border-border ml-auto rounded border px-1 font-mono text-[10px] not-italic">
+              /
+            </kbd>
           </Button>
           <Button
             variant="ghost"

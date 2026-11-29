@@ -5,17 +5,15 @@ import { cn } from "@/client/ui/utils";
 function linkClass({ isActive }: { isActive: boolean }) {
   return cn(
     "flex gap-2 rounded-md px-2 py-1 text-sm transition-colors",
-    isActive
-      ? "bg-muted text-foreground font-medium"
-      : "text-muted-foreground hover:text-foreground",
+    isActive ? "bg-muted text-primary font-medium" : "text-muted-foreground hover:text-foreground",
   );
 }
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="text-muted-foreground mb-1 px-2 text-xs font-medium tracking-wide uppercase">
-        {title}
+      <p className="ordo-flourish ordo-display mb-2 px-2 text-xs font-semibold tracking-[0.14em] uppercase">
+        <span className="text-muted-foreground">{title}</span>
       </p>
       <ul className="space-y-0.5">{children}</ul>
     </div>
