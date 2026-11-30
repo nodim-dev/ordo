@@ -1,4 +1,4 @@
-# Ordo: Zsolt’s Grimoire of Code
+# Ordo: Zsolt’s Grimoire of Coding
 
 **Version 0.1 (draft)** · © 2026 Zsolt Nagy ·
 [MIT License](https://github.com/nodim-dev/ordo/blob/main/LICENSE)

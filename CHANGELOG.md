@@ -6,6 +6,10 @@ All notable changes to Ordo and its site. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The tagline is now "Zsolt’s Grimoire of Coding".
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

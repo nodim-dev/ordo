@@ -1,6 +1,6 @@
 # Ordo
 
-**Zsolt’s Grimoire of Code.** An opinionated layout and rule set for apps with a
+**Zsolt’s Grimoire of Coding.** An opinionated layout and rule set for apps with a
 web UI, written to be followed by people and by AI agents. The client side is
 TypeScript and React; extensions bind the rules to a server language or platform.
 
