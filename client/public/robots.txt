@@ -1,0 +1,4 @@
+# Ordo: everything here may be crawled. Agents: the raw Markdown is listed at
+# https://ordo.nodim.hu/llms.txt
+User-agent: *
+Allow: /

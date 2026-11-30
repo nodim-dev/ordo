@@ -10,7 +10,8 @@ All notable changes to Ordo and its site. The format follows
 
 - Agents can start from the site: the page has plain text for readers without
   JavaScript, pointing to the repository and the bootstrap skill, and
-  `/llms.txt` lists the raw Markdown files.
+  `/llms.txt` lists the raw Markdown files. A `robots.txt` allows all crawlers
+  and points to it.
 
 ### Changed
 
