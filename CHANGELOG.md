@@ -6,6 +6,8 @@ All notable changes to Ordo and its site. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-30
+
 ### Added
 
 - Agents can start from the site: the page has plain text for readers without
