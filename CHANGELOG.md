@@ -6,8 +6,16 @@ All notable changes to Ordo and its site. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Agents can start from the site: the page has plain text for readers without
+  JavaScript, pointing to the repository and the bootstrap skill, and
+  `/llms.txt` lists the raw Markdown files.
+
 ### Changed
 
+- The bootstrap skill clones the Ordo repository when it isn't given a local
+  path, so "bootstrap Ordo from ordo.nodim.hu" works.
 - The tagline is now "Zsolt’s Grimoire of Coding".
 
 ## [0.1.0] - 2026-11-30

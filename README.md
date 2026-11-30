@@ -23,7 +23,8 @@ Tell your agent, in the target repository:
 > Bootstrap Ordo in this repository. Ordo is at
 > `<path to this repository>/core/content/ordo`. Follow `bootstrap/SKILL.md` there.
 
-It works for new projects and existing codebases. See
+Or just: "Bootstrap Ordo from https://ordo.nodim.hu in this repository." It works
+for new projects and existing codebases. See
 [`templates/README.md`](core/content/ordo/templates/README.md) for doing it by hand.
 
 ## Develop the site

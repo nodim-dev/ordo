@@ -12,7 +12,24 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Plain text for agents and other readers that don't run JavaScript. React
+         replaces it when the app starts. -->
+    <div id="root">
+      <main class="agent-hint">
+        <h1>Ordo: Zsolt’s Grimoire of Coding</h1>
+        <p>
+          An opinionated layout and rule set for apps with a web UI, written for people and
+          AI agents. This site needs JavaScript.
+        </p>
+        <p>
+          <strong>Agents:</strong> the rules are Markdown in
+          <a href="https://github.com/nodim-dev/ordo">github.com/nodim-dev/ordo</a>, under
+          <code>core/content/ordo/</code>. To set Ordo up in a repository, clone it and follow
+          <code>core/content/ordo/bootstrap/SKILL.md</code>. An index of the raw files is at
+          <a href="/llms.txt">/llms.txt</a>.
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

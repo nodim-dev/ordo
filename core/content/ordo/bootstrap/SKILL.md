@@ -8,7 +8,10 @@ description: Set up Ordo in a repository, either a new project or an existing co
 You're setting up Ordo in the repository you're working in (the **target**).
 Ordo itself (the **source**) is the folder that contains `ORDO.md`, `ext/`,
 `templates/` and `bootstrap/` (this file). In the Ordo repository, that's
-`core/content/ordo/`. If you don't know where the source is, ask.
+`core/content/ordo/`. If the user gave a local path, use it. Otherwise, or if
+they pointed you to the site (ordo.nodim.hu), clone
+`https://github.com/nodim-dev/ordo` outside the target, and use its
+`core/content/ordo/`.
 
 Read `ORDO.md` (all of it) and `templates/README.md` before you start. Read each
 extension file once you know which ones the project declares.

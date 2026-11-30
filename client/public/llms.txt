@@ -1,0 +1,32 @@
+# Ordo
+
+> Zsolt’s Grimoire of Coding: an opinionated layout and rule set for apps with a
+> web UI, written to be followed by people and AI agents. The rules are Markdown;
+> this site (ordo.nodim.hu) renders them with JavaScript. The links below are the
+> raw files.
+
+To set Ordo up in a repository, clone https://github.com/nodim-dev/ordo outside
+the target and follow `core/content/ordo/bootstrap/SKILL.md`. It works for new
+projects and existing codebases.
+
+Rule IDs like `LAYER-1` or `SERV-2` name the section by their prefix. To read
+one rule, search `ORDO.md` (or the extension) for `**SERV-2.`.
+
+## Start here
+
+- [Bootstrap skill](https://raw.githubusercontent.com/nodim-dev/ordo/main/core/content/ordo/bootstrap/SKILL.md): sets Ordo up in a repository
+- [Core rules](https://raw.githubusercontent.com/nodim-dev/ordo/main/core/content/ordo/ORDO.md): ORDO.md, every section and rule
+- [Templates](https://raw.githubusercontent.com/nodim-dev/ordo/main/core/content/ordo/templates/README.md): starter files to copy, and what each is for
+
+## Extensions
+
+- [ts](https://raw.githubusercontent.com/nodim-dev/ordo/main/core/content/ordo/ext/ts.md): TypeScript server
+- [rust](https://raw.githubusercontent.com/nodim-dev/ordo/main/core/content/ordo/ext/rust.md): Rust server
+- [tauri](https://raw.githubusercontent.com/nodim-dev/ordo/main/core/content/ordo/ext/tauri.md): Tauri 2 desktop apps
+- [lan](https://raw.githubusercontent.com/nodim-dev/ordo/main/core/content/ordo/ext/lan.md): servers on a local network
+- [riposte](https://raw.githubusercontent.com/nodim-dev/ordo/main/core/content/ordo/ext/riposte.md): the Riposte API client
+
+## Optional
+
+- [Repository](https://github.com/nodim-dev/ordo): the source of the rules and this site
+- [Changelog](https://raw.githubusercontent.com/nodim-dev/ordo/main/CHANGELOG.md)

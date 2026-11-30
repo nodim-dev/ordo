@@ -57,6 +57,18 @@
   --font-label: "Almendra SC", "Alegreya Variable", Georgia, serif;
 }
 
+/* The no-JavaScript text in index.html: shown for a moment before React starts. */
+.agent-hint {
+  max-width: 40rem;
+  margin: 20vh auto 0;
+  padding: 0 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+.agent-hint > * + * {
+  margin-top: 0.75rem;
+}
+
 html {
   scroll-padding-top: 5rem;
   font-size: 18px;
