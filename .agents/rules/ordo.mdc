@@ -4,7 +4,7 @@ alwaysApply: true
 ---
 # Ordo
 
-This repo follows **`ordo@0.2`** as a content site. The rules are
+This repo follows **`ordo@0.3`** as a content site. The rules are
 `core/content/ordo/ORDO.md`; rule IDs refer to it. Read the section for a layer
 before changing it.
 

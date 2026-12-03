@@ -1,6 +1,6 @@
 # Ordo extension: `lan` (servers on a local network)
 
-**Version 0.2 (draft), for Ordo 0.2** · Kind: capability ·
+**Version 0.3 (draft), for Ordo 0.3** · Kind: capability ·
 Works with any server language extension, and with [`tauri`](tauri.md)
 
 For products whose server runs on a machine in the customer's own network (an

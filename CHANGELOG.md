@@ -6,6 +6,17 @@ All notable changes to Ordo and its site. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-03
+
+Ordo 0.3 renames core rule IDs again, so the IDs are final before the site
+serves them. To move a project to 0.3:
+
+- **From 0.2:** change the declaration to `ordo@0.3+…`, and replace the core
+  rule IDs as in the table below, in rule files, comments and `ordo-ignore`
+  comments.
+- **From 0.1:** do the same, and also follow the steps under 0.2.0, which
+  covers `RUST-<n>` and `RIPOSTE-<n>`.
+
 ### Changed
 
 - **Core rule IDs use whole words.** Four section prefixes are now the folder or
@@ -31,6 +42,8 @@ All notable changes to Ordo and its site. The format follows
   extension, and the site shows them the same way.
 
 ## [0.2.0] - 2026-12-03
+
+0.3.0 replaced this version on the same day, before the site served it.
 
 Ordo 0.2 changes rules that projects on 0.1 follow. To move a project to 0.2:
 

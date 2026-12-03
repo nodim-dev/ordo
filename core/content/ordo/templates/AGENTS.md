@@ -1,7 +1,7 @@
 # AGENTS.md
 
 <project> follows **`ordo@<version>+<extension>…`** (for example
-`ordo@0.2+riposte+ts`; extensions in alphabetical order). The rules are vendored
+`ordo@0.3+riposte+ts`; extensions in alphabetical order). The rules are vendored
 in `docs/ordo/`: read `docs/ordo/ORDO.md` and the declared extensions in
 `docs/ordo/ext/` before changing code in a layer you haven't worked in yet. Rule IDs (`LAYER-1`, `SERVER-2`,
 `TS-4`) refer to those files.

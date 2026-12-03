@@ -1,6 +1,6 @@
 # Ordo extension: `tauri` (Tauri 2 desktop apps)
 
-**Version 0.2 (draft), for Ordo 0.2** · Kind: platform · Requires: [`rust`](rust.md) ·
+**Version 0.3 (draft), for Ordo 0.3** · Kind: platform · Requires: [`rust`](rust.md) ·
 Works with [`lan`](lan.md) (required for client apps that talk to a LAN server, and for server apps)
 
 A Tauri app is an Ordo app whose client runs in a webview and whose backend is

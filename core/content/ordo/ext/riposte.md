@@ -1,6 +1,6 @@
 # Ordo extension: `riposte`
 
-**Version 0.2 (draft), for Ordo 0.2** · Kind: library ·
+**Version 0.3 (draft), for Ordo 0.3** · Kind: library ·
 Works with any server language extension (the server half needs [`ts`](ts.md)),
 and with [`tauri`](tauri.md)
 

@@ -1,6 +1,6 @@
 # Ordo adoption
 
-This repo follows `ordo@0.2` as a content site (see `AGENTS.md`). This list holds
+This repo follows `ordo@0.3` as a content site (see `AGENTS.md`). This list holds
 the differences that are still to be fixed. Permanent, intentional differences
 are under "Deviations from Ordo" in `AGENTS.md`. Each item ships on its own.
 

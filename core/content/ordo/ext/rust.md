@@ -1,6 +1,6 @@
 # Ordo extension: `rust` (Rust server)
 
-**Version 0.2 (draft), for Ordo 0.2** · Kind: server language
+**Version 0.3 (draft), for Ordo 0.3** · Kind: server language
 
 Binds the core server rules to Rust. The client is still TypeScript (core §9). This
 extension covers the server, how contracts get from Rust to the client, and Rust

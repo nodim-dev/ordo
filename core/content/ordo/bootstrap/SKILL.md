@@ -65,7 +65,7 @@ Work out, from what you found, and ask only about what you couldn't:
 7. Domains: the main concepts (`user`, `billing`, …), in English (MODULE-7).
 8. Locales for user-facing copy, and the default one.
 
-Then show the user the declaration, for example `ordo@0.2+lan+rust+tauri`
+Then show the user the declaration, for example `ordo@0.3+lan+rust+tauri`
 (extensions in alphabetical order), with one line per extension saying why it
 applies. Wait for a yes before writing
 anything.

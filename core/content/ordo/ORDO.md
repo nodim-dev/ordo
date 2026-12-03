@@ -1,6 +1,6 @@
 # Ordo: Zsolt’s Grimoire of Coding
 
-**Version 0.2 (draft)** · © 2026 Zsolt Nagy ·
+**Version 0.3 (draft)** · © 2026 Zsolt Nagy ·
 [MIT License](https://github.com/nodim-dev/ordo/blob/main/LICENSE)
 
 An opinionated layout and rule set for apps with a web-technology UI (browser, or
@@ -64,8 +64,8 @@ when you have a reason, and you write that reason down.
 
 - A project declares what it follows in `AGENTS.md`, as one token with no
   spaces: `ordo@<major.minor>`, then `+<extension>` for each extension, in
-  alphabetical order. For example `ordo@0.2+riposte+ts` or
-  `ordo@0.2+lan+rust+tauri`. Agents load exactly those files. Extensions share
+  alphabetical order. For example `ordo@0.3+riposte+ts` or
+  `ordo@0.3+lan+rust+tauri`. Agents load exactly those files. Extensions share
   core's version, so the one version covers them all.
 - An extension's name is its file name (`ext/rust.md` is `rust`): one lowercase
   word, letters only, and not one of core's prefixes. Its rules use the name in
@@ -77,7 +77,7 @@ when you have a reason, and you write that reason down.
 - An extension lists what it requires. Opinion callouts work the same way as here.
 - When an extension grows a sub-topic large enough to stand alone (for example
   a client library), that sub-topic becomes its own extension.
-- **Clients are online.** Ordo 0.2 doesn't cover offline use: no local copy of
+- **Clients are online.** Ordo 0.3 doesn't cover offline use: no local copy of
   server data, no outgoing queue, no conflict handling. Every write goes to the
   server when the user makes it, and fails visibly when the server can't be
   reached.
