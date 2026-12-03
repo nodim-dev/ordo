@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { useOpinionMode } from "@/client/state/settings";
+import { useSettings } from "@/client/state/settings";
 import { spec } from "@/client/state/spec";
 
 /** An `Opinion` blockquote: why Ordo makes a choice. Collapsible site-wide. */
@@ -9,7 +9,7 @@ export function SpecOpinionCallout({
   "data-opinion": _ruleId,
   ...props
 }: ComponentProps<"aside"> & { "data-opinion"?: string }) {
-  const mode = useOpinionMode();
+  const mode = useSettings().opinions;
   const opinion = spec.opinions.find((item) => item.anchor === id);
   if (mode === "collapsed") {
     return (

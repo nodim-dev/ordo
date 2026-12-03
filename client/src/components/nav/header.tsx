@@ -1,7 +1,7 @@
 import { Menu, MessageSquareQuote, Monitor, Moon, Search, Sun } from "lucide-react";
 import { Link } from "react-router";
 import { config } from "@/client/config";
-import { cycleTheme, toggleOpinionMode, useOpinionMode, useTheme } from "@/client/state/settings";
+import { cycleTheme, toggleOpinionMode, useSettings } from "@/client/state/settings";
 import { spec } from "@/client/state/spec";
 import { Button } from "@/client/ui/button";
 import { NavSigil } from "./sigil";
@@ -16,8 +16,7 @@ function GitHubMark() {
 }
 
 export function NavHeader({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void }) {
-  const theme = useTheme();
-  const opinionMode = useOpinionMode();
+  const { theme, opinions: opinionMode } = useSettings();
   const ThemeIcon = theme === "dark" ? Moon : theme === "light" ? Sun : Monitor;
   return (
     <header className="border-border bg-background/90 sticky top-0 z-40 border-b backdrop-blur">

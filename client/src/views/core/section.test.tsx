@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import { routes } from "@/client/app";
-import { $opinionMode } from "@/client/state/settings";
+import { $settings } from "@/client/state/settings";
 import { getCore, getOpinionOfRule, spec } from "@/client/state/spec";
 
 function renderAt(path: string) {
@@ -14,7 +14,7 @@ function renderAt(path: string) {
 
 afterEach(() => {
   cleanup();
-  $opinionMode.set("shown");
+  $settings.setKey("opinions", "shown");
 });
 
 describe("core section page", () => {

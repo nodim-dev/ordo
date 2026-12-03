@@ -3,14 +3,14 @@ import { Outlet, useLocation } from "react-router";
 import { NavHeader } from "@/client/components/nav/header";
 import { NavSidebar } from "@/client/components/nav/sidebar";
 import { SearchDialog } from "@/client/components/search/dialog";
-import { useTheme } from "@/client/state/settings";
+import { useSettings } from "@/client/state/settings";
 import { cn } from "@/client/ui/utils";
 
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
-  const theme = useTheme();
+  const { theme } = useSettings();
 
   useEffect(() => {
     const dark =

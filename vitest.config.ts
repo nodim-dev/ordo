@@ -19,7 +19,7 @@ export default defineConfig({
         test: {
           name: "plain",
           environment: "node",
-          include: ["core/**/*.test.ts", "tools/**/*.test.ts"],
+          include: ["core/**/*.test.ts", "tools/**/*.test.ts", "client/**/*.test.ts"],
         },
       },
       {

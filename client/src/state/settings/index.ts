@@ -1,29 +1,32 @@
-import { persistentAtom } from "@nanostores/persistent";
+import { persistentMap } from "@nanostores/persistent";
 import { useStore } from "@nanostores/react";
-
-export const OPINION_MODES = ["shown", "collapsed"] as const;
-export type OpinionMode = (typeof OPINION_MODES)[number];
 
 export const THEMES = ["system", "light", "dark"] as const;
 export type Theme = (typeof THEMES)[number];
 
-export const $opinionMode = persistentAtom<OpinionMode>("ordo:opinions", "shown");
-// client/public/theme.js reads this key before the first paint; keep them in sync.
-export const $theme = persistentAtom<Theme>("ordo:theme", "system");
+export const OPINION_MODES = ["shown", "collapsed"] as const;
+export type OpinionMode = (typeof OPINION_MODES)[number];
 
-export function useOpinionMode(): OpinionMode {
-  return useStore($opinionMode);
-}
+// A type, not an interface: persistentMap needs an index signature.
+export type Settings = {
+  theme: Theme;
+  opinions: OpinionMode;
+};
 
-export function useTheme(): Theme {
-  return useStore($theme);
-}
+// Each key is stored as `ordo:<key>`, and the map loads every `ordo:` key, so
+// all of the site's stored values belong here. client/public/theme.js reads
+// `ordo:theme` before the first paint; keep them in sync.
+export const $settings = persistentMap<Settings>("ordo:", { theme: "system", opinions: "shown" });
 
-export function toggleOpinionMode(): void {
-  $opinionMode.set($opinionMode.get() === "shown" ? "collapsed" : "shown");
+export function useSettings(): Settings {
+  return useStore($settings);
 }
 
 export function cycleTheme(): void {
-  const next = THEMES[(THEMES.indexOf($theme.get()) + 1) % THEMES.length] ?? "system";
-  $theme.set(next);
+  const theme = $settings.get().theme;
+  $settings.setKey("theme", THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length] ?? "system");
+}
+
+export function toggleOpinionMode(): void {
+  $settings.setKey("opinions", $settings.get().opinions === "shown" ? "collapsed" : "shown");
 }
