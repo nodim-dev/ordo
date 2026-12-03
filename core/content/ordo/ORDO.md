@@ -54,13 +54,13 @@ when you have a reason, and you write that reason down.
 
 **Extensions**
 
-| Extension                   | Kind            | Requires                         | Covers                                                                  |
-| --------------------------- | --------------- | -------------------------------- | ----------------------------------------------------------------------- |
-| [`ts`](ext/ts.md)           | server language | —                                | TypeScript servers: Hono, runtimes, direct `core` sharing               |
-| [`rust`](ext/rust.md)       | server language | —                                | Rust servers: crates per layer, traits, contract generation             |
-| [`tauri`](ext/tauri.md)     | platform        | `rust`                           | Tauri 2 desktop apps: client, server and standalone apps                |
-| [`lan`](ext/lan.md)         | capability      | —                                | servers on a local network: pinned TLS, pairing, signed requests, admin |
-| [`riposte`](ext/riposte.md) | library         | client; `ts` for the server half | the Riposte API client and server helpers                               |
+| Extension                   | Kind            | Requires | Covers                                                                  |
+| --------------------------- | --------------- | -------- | ----------------------------------------------------------------------- |
+| [`ts`](ext/ts.md)           | server language | —        | TypeScript servers: Hono, runtimes, direct `core` sharing               |
+| [`rust`](ext/rust.md)       | server language | —        | Rust servers: crates per layer, traits, contract generation             |
+| [`tauri`](ext/tauri.md)     | platform        | `rust`   | Tauri 2 desktop apps: client, server and standalone apps                |
+| [`lan`](ext/lan.md)         | capability      | —        | servers on a local network: pinned TLS, pairing, signed requests, admin |
+| [`riposte`](ext/riposte.md) | library         | —        | the Riposte API client, and server helpers for `ts`                     |
 
 - A project declares what it follows in `AGENTS.md`, as one token with no
   spaces: `ordo@<major.minor>`, then `+<extension>` for each extension, in

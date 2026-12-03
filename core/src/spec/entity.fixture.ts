@@ -41,7 +41,7 @@ See [the alpha extension](ext/alpha.md#alpha-1) and [principles](#1-principles).
 `,
     "ext/alpha.md": `# Ordo extension: \`alpha\`
 
-**Version 0.1 (draft), for Ordo 0.1** · Kind: language · Requires: Ordo core ·
+**Version 0.1 (draft), for Ordo 0.1** · Kind: language ·
 Works with [\`beta\`](beta.md)
 
 ---
@@ -52,7 +52,7 @@ Works with [\`beta\`](beta.md)
 `,
     "ext/beta.md": `# Ordo extension: \`beta\`
 
-**Version 0.1 (draft), for Ordo 0.1** · Kind: platform · Requires: Ordo core + [\`alpha\`](alpha.md)
+**Version 0.1 (draft), for Ordo 0.1** · Kind: platform · Requires: [\`alpha\`](alpha.md)
 
 ## Use
 

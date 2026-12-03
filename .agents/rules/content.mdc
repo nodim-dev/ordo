@@ -20,8 +20,9 @@ alwaysApply: false
 - **Opinions** are blockquotes starting with `**Opinion: title.**` or
   `**Opinion (ORDO-6): title.**`.
 - **Extension headers** are the paragraph after the title:
-  `**Version …** · Kind: … · Requires: … · Works with …`, with links to required
-  extensions.
+  `**Version …** · Kind: … · Requires: … · Works with …`, with links to the
+  extensions named. `Requires` and `Works with` are left out when there's
+  nothing to list; core is always required, so it isn't named.
 - **Rule IDs are `<PREFIX>-<n>`.** The prefix names the section in core
   (`LAYER`, `SERVER`, …, listed in core's intro). An extension's prefix is its
   file name in uppercase (`ext/rust.md` → `RUST-1`), and the name is one

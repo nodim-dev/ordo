@@ -91,7 +91,7 @@ function getDocumentKind(path: string): DocumentKind {
   return "page";
 }
 
-/** `Kind: platform · Requires: Ordo core + [rust](rust.md) · Works with [lan](lan.md)` */
+/** `Kind: platform · Requires: [rust](rust.md) · Works with [lan](lan.md)` */
 function parseExtensionHeader(path: string, header: Paragraph): ExtensionMeta {
   const name = /^ext\/(.+)\.md$/.exec(path)?.[1] ?? path;
   const segments: PhrasingContent[][] = [[]];

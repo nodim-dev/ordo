@@ -1,7 +1,8 @@
 # Ordo extension: `riposte`
 
-**Version 0.2 (draft), for Ordo 0.2** · Kind: library · Requires: Ordo core (client half);
-[`ts`](ts.md) for the server half
+**Version 0.2 (draft), for Ordo 0.2** · Kind: library ·
+Works with any server language extension (the server half needs [`ts`](ts.md)),
+and with [`tauri`](tauri.md)
 
 Riposte is the API client and fetch/cache layer that CLIENT-4 asks for, plus server
 helpers for the SERVER-2 handler contract. The client half works against **any**
@@ -47,7 +48,10 @@ response schema is `returns`. Codecs (Zod `z.codec`) turn wire JSON into app typ
 such as `Temporal.PlainDate`. Schemas live in `core/src/<domain>/`, not under
 `server/api`. *Checked by: type.*
 
-## Server (requires `ts`)
+## Server (with `ts`)
+
+These rules apply when the server is TypeScript. A server in another language
+follows RIPOSTE-6's wire format instead.
 
 **RIPOSTE-5. Handlers use the helpers** from one server wiring module that calls
 `createRiposte<ApiErrorCode>()`. *Checked by: type, review.*

@@ -22,6 +22,13 @@ All notable changes to Ordo and its site. The format follows
 
   Rule anchors on the site change with them (`#serv-2` is now `#server-2`), and
   `ordo-ignore` comments name the new IDs (`// ordo-ignore MODULE-8: …`).
+- Riposte no longer requires `ts`: it works with any server language
+  extension, since its client half talks to any server that follows
+  RIPOSTE-6's wire format, and with `tauri` (RIPOSTE-1's `fetch` bridge). Its
+  server rules apply only to a TS server.
+- Extension headers no longer say "Requires: Ordo core", since every extension
+  requires core. `Requires` and `Works with` appear only when they name another
+  extension, and the site shows them the same way.
 
 ## [0.2.0] - 2026-12-03
 
