@@ -1,6 +1,6 @@
 # Ordo extension: `riposte`
 
-**Version 0.1 (draft), for Ordo 0.1** · Kind: library · Requires: Ordo core (client half);
+**Version 0.2 (draft), for Ordo 0.2** · Kind: library · Requires: Ordo core (client half);
 [`ts`](ts.md) for the server half
 
 Riposte is the API client and fetch/cache layer that CLNT-4 asks for, plus server

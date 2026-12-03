@@ -1,6 +1,6 @@
 # Ordo extension: `ts` (TypeScript server)
 
-**Version 0.1 (draft), for Ordo 0.1** · Kind: server language · Requires: Ordo core
+**Version 0.2 (draft), for Ordo 0.2** · Kind: server language · Requires: Ordo core
 
 Binds the core server rules to a TypeScript server. The TypeScript rules that apply
 everywhere (stack, tooling, idioms) are in core §9 and apply here too. This

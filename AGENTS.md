@@ -1,7 +1,7 @@
 # AGENTS.md
 
 This repository holds Ordo itself, and the site that presents it. It follows
-**Ordo 0.1** as a content site (§2 "Project shapes": client-only, no server).
+**`ordo@0.2`** as a content site (§2 "Project shapes": client-only, no server).
 The rules are the content of this repo: `core/content/ordo/ORDO.md`. Rule IDs
 (`LAYER-1`, `CORE-7`, `STACK-7`) refer to it.
 

@@ -6,6 +6,23 @@ All notable changes to Ordo and its site. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-03
+
+Ordo 0.2 changes rules that projects on 0.1 follow. To move a project to 0.2:
+
+- Change the declaration to the new form, for example `ordo@0.2+riposte+ts`,
+  and replace `RS-<n>` with `RUST-<n>` and `RP-<n>` with `RIPOSTE-<n>` in rule
+  files and comments.
+- Rename fakes and fixtures from `test/` folders to `<file>.fake.*` and
+  `<file>.fixture.*` (TEST-6).
+- Replace symlinked tool rule folders with `CLAUDE.md` imports or stubs
+  (AGENT-2).
+- Take the new `biome.jsonc` and `tools/` from the templates, add
+  `allowImportingTsExtensions` and `erasableSyntaxOnly` to `tsconfig.json`, and
+  run `biome check --write` to add import extensions and turn interfaces into
+  types. Enums need converting by hand (STACK-5).
+- List version overrides in `patches/RATIONALE.md` (REPO-2).
+
 ### Added
 
 - Deviations from Ordo's check scripts are recorded in code with an
