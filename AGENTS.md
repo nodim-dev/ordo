@@ -33,7 +33,7 @@ editing any content file reloads the page.
 | ------------------ | ------------------------------------------------------- |
 | Install            | `bun install`                                           |
 | Dev server         | `bun run dev` (http://localhost:9301)                   |
-| Check everything   | `bun run check` (Biome, types, content check, tests)    |
+| Check everything   | `bun run check` (Biome, types, content, names, tests)   |
 | Content check only | `bun run check:content`                                 |
 | Tests              | `bun run test`                                          |
 | Build              | `bun run build` (fails if the content check fails)      |
@@ -53,7 +53,10 @@ editing any content file reloads the page.
 - **Enforcement templates are code.** `templates/biome.jsonc`, `templates/tools/`
   (GritQL plugins, `check-names.ts` with its test), `templates/Cargo.toml` and
   `templates/clippy.toml` back the `lint` and `check` labels. This repo's own
-  `biome.jsonc` loads the plugins from there.
+  `biome.jsonc` loads the plugins from there, and `bun run check` runs
+  `check-names.ts` from there.
+- **Open refactoring and Ordo gaps** are in `docs/ordo-adoption.md`. Gaps from
+  the end-of-task report (AGENT-7) go to its open questions.
 
 ## Deviations from Ordo
 
@@ -61,3 +64,11 @@ editing any content file reloads the page.
   `templates/`, `bootstrap/`), because agents vendor it as one folder.
 - Templates under `core/content/ordo/templates/` are files to copy, not content
   pages. The site shows them as source (`/source/...`), except the README.
+- AGENT-1: Ordo isn't vendored in `docs/ordo/`, because this repo is its source.
+  Rule IDs refer to `core/content/ordo/ORDO.md`.
+- CLNT-5: the site's UI text (labels, `aria-label`s) is written in the
+  components, not in `core/copy/`. The site is English only and has a few dozen
+  short labels; Fluent with generated accessors would cost more than it saves.
+  The pages themselves are content (CORE-7).
+- MOD-8: `client/src/ui/utils.ts` keeps shadcn's name for `cn()`, so shadcn's
+  CLI and docs still match. It carries an `ordo-ignore` comment.

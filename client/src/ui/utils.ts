@@ -1,3 +1,4 @@
+// ordo-ignore MOD-8: shadcn generates this file as utils.ts with cn(), and its docs and CLI expect that path.
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 

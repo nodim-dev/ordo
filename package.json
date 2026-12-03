@@ -11,11 +11,12 @@
     "preview:worker": "bun run build && wrangler dev",
     "deploy": "bun run build && wrangler deploy",
     "check:content": "bun tools/check.ts",
+    "check:names": "bun core/content/ordo/templates/tools/check-names.ts",
     "lint": "biome ci .",
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",
     "test": "bun --bun vitest run",
-    "check": "bun run lint && bun run typecheck && bun run check:content && bun run test"
+    "check": "bun run lint && bun run typecheck && bun run check:content && bun run check:names && bun run test"
   },
   "dependencies": {
     "@fontsource-variable/alegreya": "^5.3.0",
