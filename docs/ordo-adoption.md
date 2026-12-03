@@ -29,8 +29,8 @@ are under "Deviations from Ordo" in `AGENTS.md`. Each item ships on its own.
 
 ## Tests and tooling
 
-- [ ] `core/src/spec/fixture.ts` lives next to the code, not in the module's
-      `test/` folder (TEST-6). Fix: move it to `core/src/spec/test/fixture.ts`.
+- [x] `core/src/spec/fixture.ts` doesn't name what it builds (TEST-6). Fix: it
+      builds `ContentFile`s, so it's `core/src/spec/entity.fixture.ts`.
 - [ ] No vulnerability audit runs (REPO-1). Fix: an `audit` script running
       `bun audit`, listed in `docs/operations/release.md`. It needs the network,
       so it stays out of `bun run check`.

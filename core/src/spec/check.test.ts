@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkSpec } from "./check";
-import { buildContentFiles } from "./fixture";
+import { buildContentFiles } from "./entity.fixture";
 import { parseSpec } from "./parse";
 
 describe("checkSpec", () => {

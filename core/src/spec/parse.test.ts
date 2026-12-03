@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildContentFiles } from "./fixture";
+import { buildContentFiles } from "./entity.fixture";
 import { parseSpec } from "./parse";
 
 function findInHast(
