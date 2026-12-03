@@ -32,7 +32,8 @@ export function SpecOutline({ sections, rules }: { sections: Section[]; rules: R
                   href={`#${rule.anchor}`}
                   className="text-muted-foreground hover:text-foreground flex items-baseline gap-2"
                 >
-                  <span className="w-14 shrink-0 font-mono text-xs leading-5">{rule.id}</span>
+                  {/* Fits the longest ID the content check allows (MAX_PREFIX_LENGTH + "-12"). */}
+                  <span className="w-[11ch] shrink-0 font-mono text-xs leading-5">{rule.id}</span>
                   <span className="line-clamp-2">{rule.title}</span>
                 </a>
               </li>

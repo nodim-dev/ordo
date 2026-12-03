@@ -27,6 +27,10 @@ alwaysApply: false
   file name in uppercase (`ext/rust.md` → `RUST-1`), and the name is one
   lowercase word that isn't a core prefix. A new core section gets its own
   prefix. The content check enforces all of this.
+- **Prefixes are at most 8 letters** (a site limit, not an Ordo rule): the ID
+  columns in the outline and on the rules page are sized for `SECURITY-12`. To
+  allow longer ones, change `MAX_PREFIX_LENGTH` in `core/src/spec/checker.ts`
+  and the `w-[11ch]` columns together.
 - **Rule IDs are stable.** Don't renumber or reuse an ID. A removed rule leaves a
   gap.
 - Writing style: short sentences, plain words, one idea per bullet.

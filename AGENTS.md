@@ -66,6 +66,8 @@ Always-on rules (`ordo.mdc`, `agent-workflow.mdc`, `layers.mdc`) load through
   `templates/clippy.toml` back the `lint` and `check` labels. This repo's own
   `biome.jsonc` loads the plugins from there, and `bun run check` runs
   `check-names.ts` from there.
+- **Rule prefixes are at most 8 letters.** This is the site's layout limit, not
+  an Ordo rule; the content check enforces it (`.agents/rules/content.mdc`).
 - **Open refactoring and Ordo gaps** are in `docs/ordo-adoption.md`. Gaps from
   the end-of-task report (AGENT-7) go to its open questions.
 

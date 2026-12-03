@@ -54,10 +54,12 @@ describe("checkSpec", () => {
         text: "# Ordo extension: `layer`\n\n**LAYER-9.** X. *Checked by: review.*\n",
       },
       { path: "ext/b2.md", text: "# Ordo extension: `b2`\n" },
+      { path: "ext/longnamed.md", text: "# Ordo extension: `longnamed`\n" },
     );
     expect(messagesOf(parseSpec(files), "extension-name")).toEqual([
       'Extension "layer" collides with core\'s LAYER prefix.',
       'Extension "b2" must be named with one lowercase word, letters only.',
+      'Extension "longnamed" is longer than 8 letters, the longest rule prefix.',
     ]);
   });
 
@@ -72,6 +74,18 @@ describe("checkSpec", () => {
       'Section "Layers" mixes rule prefixes: LAYER, PRIN.',
       'Sections "Principles" and "Layers" both use the prefix PRIN.',
     ]);
+  });
+
+  it("reports core prefixes longer than the site lays out", () => {
+    const core = buildContentFiles().find((file) => file.path === "ORDO.md")?.text ?? "";
+    const spec = parseSpec(
+      buildContentFiles({
+        "ORDO.md": core
+          .replace("**LAYER-1.**", "**LAYERINGS-1.**")
+          .replace("**LAYER-2. Edges are thin.**", "**LAYERINGS-2. Edges are thin.**"),
+      }),
+    );
+    expect(messagesOf(spec, "rule-prefix")).toEqual(["Prefix LAYERINGS is longer than 8 letters."]);
   });
 });
 

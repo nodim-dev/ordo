@@ -1,6 +1,13 @@
 import type { Problem, Spec } from "./entity.ts";
 
 /**
+ * The longest rule prefix this site lays out without wrapping: the ID columns in
+ * the outline and on the rules page are 11ch wide, for `SECURITY-12`. A site
+ * limit, not an Ordo rule.
+ */
+const MAX_PREFIX_LENGTH = 8;
+
+/**
  * Every problem in the spec: the ones found while parsing (broken links, unknown
  * references, duplicate rules), plus checks across documents.
  */
@@ -57,6 +64,14 @@ function checkRulePrefixes(spec: Spec): Problem[] {
   for (const document of spec.documents.filter((item) => item.kind === "core")) {
     for (const section of document.sections) {
       const prefixes = new Set(section.ruleIds.map(prefixOf));
+      for (const prefix of prefixes) {
+        if (prefix.length <= MAX_PREFIX_LENGTH) continue;
+        problems.push({
+          kind: "rule-prefix",
+          path: document.path,
+          message: `Prefix ${prefix} is longer than ${MAX_PREFIX_LENGTH} letters.`,
+        });
+      }
       if (prefixes.size > 1) {
         problems.push({
           kind: "rule-prefix",
@@ -88,6 +103,12 @@ function checkRulePrefixes(spec: Spec): Problem[] {
         kind: "extension-name",
         path: document.path,
         message: `Extension "${name}" must be named with one lowercase word, letters only.`,
+      });
+    } else if (prefix.length > MAX_PREFIX_LENGTH) {
+      problems.push({
+        kind: "extension-name",
+        path: document.path,
+        message: `Extension "${name}" is longer than ${MAX_PREFIX_LENGTH} letters, the longest rule prefix.`,
       });
     } else if (sectionOfPrefix.has(prefix)) {
       problems.push({

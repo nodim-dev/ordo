@@ -60,7 +60,10 @@ export function Rules() {
                     to={rule.route}
                     className="hover:bg-muted flex items-baseline gap-4 px-4 py-2.5"
                   >
-                    <span className="text-primary w-20 shrink-0 font-mono text-sm">{rule.id}</span>
+                    {/* Fits the longest ID the content check allows (MAX_PREFIX_LENGTH + "-12"). */}
+                    <span className="text-primary w-[11ch] shrink-0 font-mono text-sm">
+                      {rule.id}
+                    </span>
                     <span className="flex-1 text-sm">{rule.title}</span>
                     {rule.checks.length > 0 && <SpecRuleChecks checks={rule.checks} />}
                     {getOpinionOfRule(rule.id) && (
