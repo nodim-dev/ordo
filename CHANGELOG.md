@@ -18,6 +18,11 @@ All notable changes to Ordo and its site. The format follows
 
 ### Changed
 
+- STACK-5: imports name the file with its extension (`./entity.ts`,
+  `@/core/user/entity.ts`), as plain ESM and Vite's coming native config loader
+  need. `templates/biome.jsonc` turns on Biome's `useImportExtensions`, whose fix
+  adds them, and its layer patterns also match imports that end in `.ts`. The
+  bootstrap skill sets `allowImportingTsExtensions` in `tsconfig.json`.
 - REPO-2: version overrides (`overrides` in `package.json`, `[patch]` in
   `Cargo.toml`) count as patches, so each one is listed in
   `patches/RATIONALE.md` with when it can be removed. The template shows an

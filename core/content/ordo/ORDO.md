@@ -846,6 +846,12 @@ developer machines and in CI. _Checked by: review._
 - **Schema types:** `z.infer<typeof Schema>`, inferred next to the schema, never
   restated.
 - **Named exports only** (MOD-4).
+- **Imports name the file, with its extension** (MOD-3): `./entity.ts`,
+  `@/core/user/entity.ts`, `@/client/state/user/index.ts`. Plain ESM, Bun and
+  Vite's native config loader resolve the path as written. `tsconfig.json` sets
+  `allowImportingTsExtensions`, because the project only typechecks; a lib that's
+  compiled for publishing sets `rewriteRelativeImportExtensions` instead. Biome's
+  `useImportExtensions` enforces it and adds missing extensions.
 
 > **Opinion: factories match the ecosystem.** The JS/TS libraries the app builds on
 > already use factories: `drizzle(...)`, `betterAuth(...)`, `createStore`,

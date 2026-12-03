@@ -24,6 +24,11 @@
   "linter": {
     "rules": {
       "preset": "recommended",
+      "correctness": {
+        // STACK-5: imports name the file, extension included (`./entity.ts`,
+        // `@/core/user/entity.ts`). The fix adds them.
+        "useImportExtensions": { "level": "error", "fix": "safe" }
+      },
       "style": {
         // MOD-4: named exports only, so a name is the same at every import site.
         "noDefaultExport": "error",
@@ -185,7 +190,7 @@
                     "message": "ui is domain-free: packages, lib and other ui only (CLNT-3, §3)."
                   },
                   {
-                    "group": ["@/core/lib/*/server", "@/core/lib/*/server/**"],
+                    "group": ["@/core/lib/*/server", "@/core/lib/*/server.*", "@/core/lib/*/server/**"],
                     "message": "The client imports only a lib's client half (LIB-5)."
                   }
                 ]
@@ -217,7 +222,7 @@
                     "message": "Wiring modules import lib and core only (§3)."
                   },
                   {
-                    "group": ["@/core/lib/*/server", "@/core/lib/*/server/**"],
+                    "group": ["@/core/lib/*/server", "@/core/lib/*/server.*", "@/core/lib/*/server/**"],
                     "message": "The client imports only a lib's client half (LIB-5)."
                   }
                 ]
@@ -249,7 +254,7 @@
                     "message": "state doesn't import components, views or ui (§3)."
                   },
                   {
-                    "group": ["@/core/lib/*/server", "@/core/lib/*/server/**"],
+                    "group": ["@/core/lib/*/server", "@/core/lib/*/server.*", "@/core/lib/*/server/**"],
                     "message": "The client imports only a lib's client half (LIB-5)."
                   }
                 ]
@@ -274,7 +279,7 @@
                     "message": "components don't import views (§3)."
                   },
                   {
-                    "group": ["@/core/lib/*/server", "@/core/lib/*/server/**"],
+                    "group": ["@/core/lib/*/server", "@/core/lib/*/server.*", "@/core/lib/*/server/**"],
                     "message": "The client imports only a lib's client half (LIB-5)."
                   }
                 ]
@@ -295,7 +300,7 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["@/core/lib/*/server", "@/core/lib/*/server/**"],
+                    "group": ["@/core/lib/*/server", "@/core/lib/*/server.*", "@/core/lib/*/server/**"],
                     "message": "The client imports only a lib's client half (LIB-5)."
                   }
                 ]
@@ -359,7 +364,7 @@
                     "message": "db doesn't import repos, services or api (§3)."
                   },
                   {
-                    "group": ["@/core/lib/*/client", "@/core/lib/*/client/**"],
+                    "group": ["@/core/lib/*/client", "@/core/lib/*/client.*", "@/core/lib/*/client/**"],
                     "message": "The server imports only a lib's server half (LIB-5)."
                   }
                 ]
@@ -389,7 +394,7 @@
                     "message": "repos don't import services or api (§3)."
                   },
                   {
-                    "group": ["@/core/lib/*/client", "@/core/lib/*/client/**"],
+                    "group": ["@/core/lib/*/client", "@/core/lib/*/client.*", "@/core/lib/*/client/**"],
                     "message": "The server imports only a lib's server half (LIB-5)."
                   }
                 ]
@@ -418,7 +423,7 @@
                     "message": "Queries are built in repos (SERV-4, TS-7)."
                   },
                   {
-                    "group": ["@/core/lib/*/client", "@/core/lib/*/client/**"],
+                    "group": ["@/core/lib/*/client", "@/core/lib/*/client.*", "@/core/lib/*/client/**"],
                     "message": "The server imports only a lib's server half (LIB-5)."
                   }
                 ]
@@ -443,9 +448,11 @@
                       "@/server/repos/**",
                       "@/server/db/**",
                       "@/server/config",
+                      "@/server/config.*",
                       "../**/repos/**",
                       "../**/db/**",
-                      "../**/config"
+                      "../**/config",
+                      "../**/config.*"
                     ],
                     "message": "api uses the services accessor, core and lib only (§3)."
                   },
@@ -454,7 +461,7 @@
                     "message": "Queries are built in repos (SERV-4, TS-7)."
                   },
                   {
-                    "group": ["@/core/lib/*/client", "@/core/lib/*/client/**"],
+                    "group": ["@/core/lib/*/client", "@/core/lib/*/client.*", "@/core/lib/*/client/**"],
                     "message": "The server imports only a lib's server half (LIB-5)."
                   }
                 ]
