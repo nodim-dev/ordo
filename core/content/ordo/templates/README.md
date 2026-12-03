@@ -8,20 +8,20 @@ They're yours once copied: the templates are under
 [MIT-0](https://github.com/nodim-dev/ordo/blob/main/LICENSE-TEMPLATES), so they
 need no copyright notice or attribution.
 
-| File                         | For                                                                                                |
-| ---------------------------- | -------------------------------------------------------------------------------------------------- |
-| `AGENTS.md`                  | the agent entry point (AGENT-1)                                                                    |
-| `CLAUDE.md`                  | a one-line pointer to `AGENTS.md`, for tools that look for it                                      |
-| `.agents/rules/*.mdc`        | the starter rule set (AGENT-2)                                                                     |
-| `docs/operations/release.md` | the release checklist (REPO-5)                                                                     |
-| `docs/glossary.md`           | official domain terms kept in their own language (MOD-7)                                           |
-| `CHANGELOG.md`               | the changelog (REPO-4)                                                                             |
-| `patches/RATIONALE.md`       | why each dependency patch exists (REPO-2)                                                          |
-| `biome.jsonc`                | Biome with the §3 layer table, core purity and module shape (STACK-7)                              |
-| `tools/biome/*.grit`         | Biome plugins for what Biome has no rule for: classes, function style, env, core's clock (STACK-7) |
-| `tools/check-names.ts`       | the MOD-4 name check, with its test; add `bun tools/check-names.ts` to `check`                     |
-| `Cargo.toml`                 | Rust server: the workspace with its lints (RS-1, RS-12)                                            |
-| `clippy.toml`                | Rust server: env, printing and panics (RS-5, RS-10, RS-17)                                         |
+| File                         | For                                                                                                                                          |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AGENTS.md`                  | the agent entry point (AGENT-1)                                                                                                              |
+| `CLAUDE.md`                  | a one-line pointer to `AGENTS.md`, for tools that look for it                                                                                |
+| `.agents/rules/*.mdc`        | the starter rule set (AGENT-2)                                                                                                               |
+| `docs/operations/release.md` | the release checklist (REPO-5)                                                                                                               |
+| `docs/glossary.md`           | official domain terms kept in their own language (MOD-7)                                                                                     |
+| `CHANGELOG.md`               | the changelog (REPO-4)                                                                                                                       |
+| `patches/RATIONALE.md`       | why each dependency patch exists (REPO-2)                                                                                                    |
+| `biome.jsonc`                | Biome with the §3 layer table, core purity and module shape (STACK-7)                                                                        |
+| `tools/biome/*.grit`         | Biome plugins for what Biome has no rule for: classes, function style, env, core's clock, fakes and fixtures only in tests (STACK-7, TEST-6) |
+| `tools/check-names.ts`       | the MOD-4, MOD-8 and TEST-6 name check, with its test; add `bun tools/check-names.ts` to `check`                                             |
+| `Cargo.toml`                 | Rust server: the workspace with its lints (RS-1, RS-12)                                                                                      |
+| `clippy.toml`                | Rust server: env, printing and panics (RS-5, RS-10, RS-17)                                                                                   |
 
 ## With an agent
 

@@ -53,6 +53,13 @@
       "plugins": ["./tools/biome/env.grit"]
     },
     {
+      // TEST-6: fakes and fixtures are imported only by tests, fakes and fixtures.
+      // A plugin, not noRestrictedImports: the layer overrides below set that rule's
+      // options, and a later override replaces them instead of adding to them.
+      "includes": ["**", "!**/*.test.*", "!**/*.fake.*", "!**/*.fixture.*"],
+      "plugins": ["./tools/biome/test-support.grit"]
+    },
+    {
       // LAYER-3: the one reader of env.
       "includes": ["server/src/config.ts"],
       "linter": { "rules": { "style": { "noProcessEnv": "off" } } }

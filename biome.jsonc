@@ -58,6 +58,12 @@
         }
       }
     },
+    // TEST-6: fakes and fixtures are imported only by tests, fakes and fixtures. A plugin,
+    // because the layer overrides below replace noRestrictedImports' options.
+    {
+      "includes": ["**", "!**/*.test.*", "!**/*.fake.*", "!**/*.fixture.*"],
+      "plugins": ["./core/content/ordo/templates/tools/biome/test-support.grit"]
+    },
     // CORE-1: core is pure. Its clock and randomness come from outside.
     {
       "includes": ["core/src/**"],

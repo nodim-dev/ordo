@@ -12,12 +12,14 @@ import { join, relative } from "node:path";
  *
  * MOD-8: no grab-bag file or folder names (`utils`, `helpers`, `common`, `misc`).
  *
+ * TEST-6: fakes (`*.fake.ts`) export `createFake…`, fixtures (`*.fixture.ts`) export `build…`.
+ *
  * A deviation is an `ordo-ignore` comment in the file that names the rule and the
  * reason, like `// ordo-ignore MOD-8: shadcn's generated cn() helper`. It covers
  * that file's own name and its exports, not its folders. Without a reason it
  * doesn't count. Comments for other rules are left to their own checks.
  *
- * Tests, `test/` folders and generated code are skipped. Run: `bun tools/check-names.ts`.
+ * Tests and generated code are skipped. Run: `bun tools/check-names.ts`.
  */
 
 export interface SourceFile {
@@ -30,7 +32,7 @@ export interface NameProblem {
   path: string;
   name: string;
   expected: string;
-  rule: "MOD-4" | "MOD-8";
+  rule: "MOD-4" | "MOD-8" | "TEST-6";
 }
 
 const GRAB_BAG_NAMES = new Set(["utils", "util", "helpers", "helper", "common", "misc"]);
@@ -50,6 +52,16 @@ export function checkNames(files: SourceFile[]): NameProblem[] {
       grabBags.add(path);
       problems.push({ path, name, expected: "a noun for what it holds", rule: "MOD-8" });
     }
+    const role = getTestSupportPrefix(file.path);
+    if (role) {
+      if (ignored.has("TEST-6")) continue;
+      for (const name of getExportNames(file.text)) {
+        if (!name.startsWith(role)) {
+          problems.push({ path: file.path, name, expected: `${role}…`, rule: "TEST-6" });
+        }
+      }
+      continue;
+    }
     const check = getNameCheck(file.path);
     if (!check || ignored.has("MOD-4")) continue;
     for (const name of getExportNames(file.text)) {
@@ -63,9 +75,18 @@ export function checkNames(files: SourceFile[]): NameProblem[] {
 function getIgnoredRules(text: string): Set<NameProblem["rule"]> {
   const ignored = new Set<NameProblem["rule"]>();
   for (const match of text.matchAll(/^\s*\/\/\s*ordo-ignore\s+([A-Z]+-\d+):[ \t]*\S/gm)) {
-    if (match[1] === "MOD-4" || match[1] === "MOD-8") ignored.add(match[1]);
+    if (match[1] === "MOD-4" || match[1] === "MOD-8" || match[1] === "TEST-6") {
+      ignored.add(match[1]);
+    }
   }
   return ignored;
+}
+
+/** Fakes and fixtures name their role, not their path (TEST-6). */
+function getTestSupportPrefix(path: string): string | null {
+  if (/\.fake\.tsx?$/.test(path)) return "createFake";
+  if (/\.fixture\.tsx?$/.test(path)) return "build";
+  return null;
 }
 
 /** Returns what the name should look like, or null when it's fine or not checked. */
@@ -119,7 +140,7 @@ function isSkipped(path: string): boolean {
   return (
     /\.test\.tsx?$/.test(path) ||
     /\.d\.ts$/.test(path) ||
-    path.split("/").some((part) => part === "test" || part === "generated")
+    path.split("/").includes("generated")
   );
 }
 

@@ -1,0 +1,15 @@
+// TEST-6: fakes (`*.fake.*`) and fixtures (`*.fixture.*`) are for tests. biome.jsonc
+// applies this to every file except tests, fakes and fixtures, so production code
+// can't import them, statically or with `import()`.
+language js
+
+or {
+  JsModuleSource(),
+  `import($specifier)` where { $specifier <: JsStringLiteralExpression() }
+} as $source where {
+  $source <: contains r"^[\"'].*\.(?:fake|fixture)(?:\.[cm]?[jt]sx?)?[\"']$",
+  register_diagnostic(
+    span=$source,
+    message="Fakes and fixtures are for tests: import them only from *.test.*, *.fake.* or *.fixture.* files (TEST-6)."
+  )
+}

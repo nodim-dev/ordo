@@ -882,10 +882,11 @@ turned off can say why). ESLint and Prettier aren't used. _Checked by: lint._
   `@/server`), and an `overrides` entry per layer with `noRestrictedImports` for
   what that layer must not import. Cross-layer imports use the aliases.
 - **What Biome has no rule for is a GritQL plugin** in `tools/biome/`: no classes
-  (MOD-1), module-level function declarations (STACK-6), env access (LAYER-3) and
-  core's clock and randomness (CORE-1).
+  (MOD-1), module-level function declarations (STACK-6), env access (LAYER-3),
+  core's clock and randomness (CORE-1), and fakes and fixtures only in tests
+  (TEST-6).
 - A boundary neither can express gets a small check script that runs in CI, such
-  as `tools/check-names.ts` for MOD-4.
+  as `tools/check-names.ts` for MOD-4 and TEST-6.
 - Start from `templates/biome.jsonc` and `templates/tools/`.
 - Tailwind classes are sorted by Biome's `useTailwindSortedClasses` (still in the
   nursery group, so enable it explicitly).
@@ -960,15 +961,33 @@ _Checked by: review._
 Browser end-to-end tests, if you have any, are a separate, small suite that runs in
 CI or before releases.
 
-**TEST-6. Tests live next to the code** as `<file>.test.*`
-(`core/src/user/logic.test.ts`). Fakes and fixtures live with the contract they
-implement, in that module's `test/` folder. A lib ships fakes for its own adapters
-(`<lib>/test/fake-database.ts`), `core/src/<domain>/test/` holds entity fixture
-builders, and `server/src/repos/test/` holds in-memory repos. Other modules import
-them from there. Don't copy them into the module that uses them. Name them by role:
-`createFake<Thing>` for fakes and `build<Entity>` for fixtures
-(`createFakeSubscriptionRepo`, `buildSubscription`). Test names describe behavior
-(`"skips cancelled subscriptions"`). _Checked by: review._
+**TEST-6. Tests, fakes and fixtures live next to the code they belong to**,
+and a suffix names their role: `<file>.test.*`, `<file>.fake.*` and
+`<file>.fixture.*`. There are no test folders. _Checked by: lint, check, review._
+
+- **Tests** sit next to the code they test: `core/src/user/logic.test.ts`. Test
+  names describe behavior (`"skips cancelled subscriptions"`).
+- **Fakes** sit next to the contract they implement and export
+  `createFake<Thing>`: `server/src/repos/subscription.fake.ts` is the in-memory
+  `createFakeSubscriptionRepo`. A lib ships fakes for its own adapters
+  (`<lib>/database.fake.ts`).
+- **Fixtures** sit next to the entity they build and export `build<Entity>`:
+  `core/src/subscription/entity.fixture.ts` exports `buildSubscription`.
+- Other modules import fakes and fixtures from there. Don't copy them into the
+  module that uses them. Only tests, fakes and fixtures import them, so they never
+  reach production code: `tools/biome/test-support.grit` checks the imports, and
+  `tools/check-names.ts` checks the `createFake` and `build` prefixes.
+- Editors can fold these files under the one they belong to, for example with
+  VS Code's file nesting:
+  `"*.ts": "${capture}.test.ts, ${capture}.fake.ts, ${capture}.fixture.ts"`.
+
+> **Opinion: a suffix, not a folder.** A test folder (`test/`, `__tests__/`)
+> puts the test away from its code, so a rename has to move two files in two
+> places, and small modules grow a folder for one file. With a suffix, the path
+> says what a file is for and the suffix says its role, the way MOD-4 names
+> things: the fake for `subscription.ts` is `subscription.fake.ts`. _Cost:_ a
+> folder holds more files, which editors can fold, and keeping fakes out of
+> production code takes a lint rule instead of a folder boundary.
 
 **TEST-7. Coverage follows risk, not a number.** Aim for complete coverage of
 `core`, lib contracts and authz checks. Elsewhere, test the behavior that matters

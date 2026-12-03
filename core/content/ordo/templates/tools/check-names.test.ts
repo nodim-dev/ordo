@@ -26,7 +26,9 @@ describe("checkNames", () => {
       file("server/src/services/index.ts", "export function createServices() {}\n"),
       file("server/src/repos/subscription.ts", "export function createSubscriptionRepo() {}\n"),
       file("core/src/lib/ai-agent/gate.ts", "export function createAiAgentGate() {}\n"),
-      file("server/src/repos/test/subscription.ts", "export function createFakeThing() {}\n"),
+      file("server/src/repos/subscription.fake.ts", "export function createFakeSubscriptionRepo() {}\n"),
+      file("core/src/subscription/entity.fixture.ts", "export function buildSubscription() {}\n"),
+      file("client/src/components/user/card.fixture.tsx", "export function buildUserCardProps() {}\n"),
       file("client/src/components/user/card.test.tsx", "export function whatever() {}\n"),
     ]);
     expect(problems).toEqual([]);
@@ -78,6 +80,20 @@ describe("checkNames", () => {
       ["client/src/helpers", "helpers", "MOD-8"],
       ["client/src/state/user/index.ts", "$me", "MOD-4"],
       ["client/src/state/team/index.ts", "$crew", "MOD-4"],
+    ]);
+  });
+
+  it("reports fakes and fixtures without their role prefix", () => {
+    const problems = checkNames([
+      file("server/src/repos/subscription.fake.ts", "export function createSubscriptionRepo() {}\n"),
+      file("core/src/subscription/entity.fixture.ts", "export const subscription = {};\n"),
+      file("client/src/state/user/index.fake.ts", "export const $user = atom();\n"),
+      file("core/src/plan/entity.fixture.ts", "// ordo-ignore TEST-6: shared seed data\nexport const plans = [];\n"),
+    ]);
+    expect(problems.map((problem) => [problem.name, problem.expected, problem.rule])).toEqual([
+      ["createSubscriptionRepo", "createFake…", "TEST-6"],
+      ["subscription", "build…", "TEST-6"],
+      ["$user", "createFake…", "TEST-6"],
     ]);
   });
 });

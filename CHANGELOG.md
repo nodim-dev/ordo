@@ -16,6 +16,13 @@ All notable changes to Ordo and its site. The format follows
 
 ### Changed
 
+- TEST-6: fakes and fixtures sit next to the code they belong to, like tests, as
+  `<file>.fake.*` and `<file>.fixture.*`. The module `test/` folders are gone:
+  `repos/test/subscription.ts` is now `repos/subscription.fake.ts`. A new
+  Biome plugin, `tools/biome/test-support.grit`, keeps them out of production
+  code, and `tools/check-names.ts` checks their `createFake` and `build`
+  prefixes, so TEST-6 is checked by `lint` and `check` too. Projects with
+  `test/` folders move their files there.
 - Riposte (`ext/riposte.md`) closes its two declared gaps. The client takes a
   `fetch` option, so a Tauri app sends requests through its `api_request` bridge
   and tests pass a fake `fetch` (RP-1). Error bodies carry a stable `code`, with
