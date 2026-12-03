@@ -37,6 +37,7 @@ editing any content file reloads the page.
 | Content check only | `bun run check:content`                                 |
 | Tests              | `bun run test`                                          |
 | Build              | `bun run build` (fails if the content check fails)      |
+| Dependency audit   | `bun run audit` (needs the network; before releases)    |
 | Built site locally | `bun run preview:worker` (the Worker, with its headers) |
 
 **Operator only** (AGENT-6): deploying the site with `bun run deploy`, to the

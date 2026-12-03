@@ -14,6 +14,9 @@ Artifact: <name> · Version: <x.y.z> · Date: <YYYY-MM-DD> · Operator: <name>
 - [ ] `CHANGELOG.md`: `Unreleased` is moved to the new version, and reads well for
       users and operators (REPO-4).
 - [ ] The full check passes on the release commit: format, lint, types, tests.
+- [ ] The vulnerability audit is clean (`bun audit`, and `cargo audit` for a Rust
+      server), or each finding is fixed or written down with why it can wait
+      (REPO-1).
 
 ## Data and config
 

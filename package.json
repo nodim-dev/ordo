@@ -12,6 +12,7 @@
     "deploy": "bun run build && wrangler deploy",
     "check:content": "bun tools/check.ts",
     "check:names": "bun core/content/ordo/templates/tools/check-names.ts",
+    "audit": "bun audit",
     "lint": "biome ci .",
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",

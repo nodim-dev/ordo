@@ -30,7 +30,7 @@ are under "Deviations from Ordo" in `AGENTS.md`. Each item ships on its own.
 
 - [x] `core/src/spec/fixture.ts` doesn't name what it builds (TEST-6). Fix: it
       builds `ContentFile`s, so it's `core/src/spec/entity.fixture.ts`.
-- [ ] No vulnerability audit runs (REPO-1). Fix: an `audit` script running
+- [x] No vulnerability audit runs (REPO-1). Fix: an `audit` script running
       `bun audit`, listed in `docs/operations/release.md`. It needs the network,
       so it stays out of `bun run check`.
 

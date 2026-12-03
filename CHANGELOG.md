@@ -13,6 +13,8 @@ All notable changes to Ordo and its site. The format follows
   `biome-ignore` (STACK-7). `tools/check-names.ts` honors it for MOD-4 and MOD-8,
   for the file's own name and exports. A comment without a reason doesn't
   count. MOD-8 uses shadcn's `ui/utils.ts` as the example.
+- The release checklist template has a vulnerability audit step (`bun audit`,
+  and `cargo audit` for a Rust server), as REPO-1 asks.
 
 ### Changed
 

@@ -11,6 +11,8 @@ Version: <x.y.z> · Date: <YYYY-MM-DD>
       the extensions that changed).
 - [ ] `CHANGELOG.md`: `Unreleased` moved to the new version.
 - [ ] `bun run check` passes on the release commit.
+- [ ] `bun run audit` reports no vulnerabilities, or each one is fixed or written
+      down with why it can wait (REPO-1).
 
 ## Release
 
