@@ -85,3 +85,7 @@ Always-on rules (`ordo.mdc`, `agent-workflow.mdc`, `layers.mdc`) load through
   The pages themselves are content (CORE-7).
 - MODULE-8: `client/src/ui/utils.ts` keeps shadcn's name for `cn()`, so shadcn's
   CLI and docs still match. It carries an `ordo-ignore` comment.
+- REPO-5: site-only deploys, with no changes under `core/content/`, don't bump
+  the version or get a tag. The version is the one adopters declare
+  (`ordo@0.3`), so it moves only when Ordo itself changes. Their changes collect
+  under `Unreleased` in `CHANGELOG.md` and ship with the next version.

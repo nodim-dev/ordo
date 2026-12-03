@@ -24,7 +24,7 @@ export function SpecDocumentPage({
 }) {
   return (
     <div className="flex gap-10">
-      <article className="max-w-3xl min-w-0 flex-1">
+      <article className="max-w-4xl min-w-0 flex-1">
         {eyebrow && <p className="text-muted-foreground ordo-label mb-3 text-xs">{eyebrow}</p>}
         <h1 className="ordo-display text-3xl leading-tight md:text-4xl">{title}</h1>
         <p className="ordo-flourish mt-4 text-sm" aria-hidden="true">
@@ -41,7 +41,7 @@ export function SpecDocumentPage({
           </div>
         )}
       </article>
-      <aside className="sticky top-20 hidden max-h-[calc(100vh-6rem)] w-64 shrink-0 overflow-y-auto xl:block">
+      <aside className="sticky top-20 hidden max-h-[calc(100vh-6rem)] w-70 shrink-0 overflow-y-auto xl:block">
         <SpecOutline sections={sections} rules={rules} />
       </aside>
     </div>

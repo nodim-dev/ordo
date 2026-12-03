@@ -6,6 +6,11 @@ All notable changes to Ordo and its site. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Site:** wider pages and outline, and thin themed scrollbars without arrow
+  buttons.
+
 ## [0.3.0] - 2026-12-03
 
 Ordo 0.3 renames core rule IDs again, so the IDs are final before the site

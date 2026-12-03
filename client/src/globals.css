@@ -57,6 +57,40 @@
   --font-label: "Almendra SC", "Alegreya Variable", Georgia, serif;
 }
 
+/* Scrollbars: a thin lavender thumb over a clear track, no arrow buttons, in
+   every scrolling area, following the theme. Chromium and Safari get it from
+   ::-webkit-scrollbar, the only way to hide the arrows there (Chromium ignores
+   these pseudo-elements once scrollbar-color or scrollbar-width is set).
+   Firefox, which has no ::-webkit-scrollbar, uses the standard properties; its
+   thin scrollbars have no arrows. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--ornament) 55%, transparent) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  background-color: color-mix(in oklch, var(--ornament) 55%, transparent);
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ornament);
+}
+
 /* The no-JavaScript text in index.html: shown for a moment before React starts. */
 .agent-hint {
   max-width: 40rem;
