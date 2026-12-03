@@ -1,6 +1,6 @@
 // Cloudflare Worker that serves the built site as static assets. There's no
 // Worker script: `dist/` is the whole site. `client/public/_headers` sets the
-// security headers (SEC-4); unknown paths get index.html, and the router
+// security headers (SECURITY-4); unknown paths get index.html, and the router
 // shows its own not-found page.
 {
   "$schema": "node_modules/wrangler/config-schema.json",

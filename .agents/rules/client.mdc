@@ -5,10 +5,10 @@ alwaysApply: false
 ---
 # Client
 
-- Views mirror the route tree (CLNT-1); components are grouped by area; `ui/`
-  holds primitives (CLNT-3).
+- Views mirror the route tree (CLIENT-1); components are grouped by area; `ui/`
+  holds primitives (CLIENT-3).
 - Content comes only from `@/client/state/spec` (the build-time spec). Components
   never read raw files (CORE-7).
-- Module shape: named exports, `function` declarations at module level (MOD-4,
+- Module shape: named exports, `function` declarations at module level (MODULE-4,
   STACK-6).
 - UI tests run in happy-dom (STACK-4): `*.test.tsx` next to the code.

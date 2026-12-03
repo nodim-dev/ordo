@@ -21,7 +21,7 @@ server/
     config/                 # <app>-config: the only reader of env / CLI / config file (LAYER-3)
     db/                     # <app>-db: pool, embedded migrations, low-level helpers
     repos/                  # <app>-repos: repo traits + implementations
-    services/               # <app>-services: services + the root (SERV-1)
+    services/               # <app>-services: services + the root (SERVER-1)
     api/                    # <app>-api: axum Router, handlers, error mapping
     lib/<name>/             # portable libs, one crate each (LIB-1)
     contracts-gen/          # dev tool: exports TS contracts for the client (RUST-6, `tools/` in §2)
@@ -43,7 +43,7 @@ server/
 
 ## Module shape
 
-**RUST-2. MOD-1 in Rust:** a struct with private fields and a `new(deps)`
+**RUST-2. MODULE-1 in Rust:** a struct with private fields and a `new(deps)`
 constructor. It holds its dependencies and exposes capabilities as methods.
 _Checked by: review._
 
@@ -63,11 +63,11 @@ impl FeaturePlansService {
 - Traits are for contracts that have more than one implementation: adapters,
   repos and fakes (TEST-4). There are no trait hierarchies for sharing behavior.
 - Dependencies are `Arc<dyn Trait>` by default. Use generics only when they carry a
-  type that callers would otherwise lose (MOD-6).
+  type that callers would otherwise lose (MODULE-6).
 - Async trait methods behind `dyn` use `async-trait` until the language supports
   that natively.
 
-**RUST-3. MOD-4 in Rust: follow Rust's naming conventions.** The module path is
+**RUST-3. MODULE-4 in Rust: follow Rust's naming conventions.** The module path is
 part of the name, so the concept is spelled by **path + item** together.
 _Checked by: review._
 
@@ -81,12 +81,12 @@ _Checked by: review._
 - Clippy's pedantic `module_name_repetitions` lint stays off, because
   `user::UserRepo` is fine.
 
-**RUST-4. MOD-3 in Rust: the crate root is the manifest.** `lib.rs` declares the
+**RUST-4. MODULE-3 in Rust: the crate root is the manifest.** `lib.rs` declares the
 modules and is the only place where `pub use` shapes the crate's public API. Nested
 modules don't re-export as hubs, and there are no glob re-exports (`pub use x::*`).
 Internals are `pub(crate)` by default. _Checked by: review._
 
-**RUST-5. Errors carry stable codes (SERV-2, CLNT-5).**
+**RUST-5. Errors carry stable codes (SERVER-2, CLIENT-5).**
 _Checked by: lint, review._
 
 - Each lib or service crate defines its own error enums with `thiserror`.
@@ -131,14 +131,14 @@ _Checked by: lint, review._
 
 - A handler is: an auth extractor (the `withAuth` binding, which yields the
   principal), a validated input, access checks, service calls, then a response
-  (SERV-2, LAYER-2).
-- **SERV-1 binding:** services reach handlers as axum router state
+  (SERVER-2, LAYER-2).
+- **SERVER-1 binding:** services reach handlers as axum router state
   (`State<Arc<Services>>`). There's no global locator (`static` / `OnceLock`).
-- Every server reachable over a network sets explicit limits (SEC-1) with
+- Every server reachable over a network sets explicit limits (SECURITY-1) with
   `tower-http`: request body size, concurrent requests, request and header-read
   timeouts, and open connections.
 
-**RUST-9. DB: SERV-5's SQL-first path, with sqlx for SQLite and Postgres.**
+**RUST-9. DB: SERVER-5's SQL-first path, with sqlx for SQLite and Postgres.**
 _Checked by: type, check._
 
 - Migrations are ordered SQL files in `crates/db/migrations/` (`sqlx migrate add`),
@@ -161,7 +161,7 @@ _Checked by: type, check._
 - **One writer.** Writes go through a pool with a single connection, and reads
   through a separate pool. Write transactions start with `BEGIN IMMEDIATE`, so
   they take the write lock up front instead of failing halfway through.
-- **Tables are `STRICT`** (SERV-6). Calendar dates are `YYYY-MM-DD` text with a
+- **Tables are `STRICT`** (SERVER-6). Calendar dates are `YYYY-MM-DD` text with a
   `CHECK`, and instants are UTC ISO-8601 text (CORE-4).
 - **Back up before migrating:** `VACUUM INTO '<db>.pre-<version>.bak'` runs before
   the migrator.
@@ -173,10 +173,10 @@ _Checked by: type, check._
 
 > **Opinion: when there's no good generator, check queries at compile time.** Schema
 > generators in Rust are weaker than Drizzle's. SQL-first migrations, plus queries
-> checked against them at build time, give the same guarantee SERV-5 is after: the
+> checked against them at build time, give the same guarantee SERVER-5 is after: the
 > schema and the code can't drift apart. sqlx does this for both SQLite and
 > Postgres, and it's async, so it fits axum without a blocking thread pool. _Cost:_
-> migrations are written by hand, so expand/contract (SERV-5) needs more
+> migrations are written by hand, so expand/contract (SERVER-5) needs more
 > discipline in review.
 
 **RUST-10. Config (LAYER-3):** the `config` crate is the only reader of env vars, CLI
@@ -218,7 +218,7 @@ traits, and the lib owns no app concepts (LIB-4). _Checked by: review._
 
 ## Copy
 
-**RUST-14. CLNT-5 in Rust:** _Checked by: test._
+**RUST-14. CLIENT-5 in Rust:** _Checked by: test._
 
 - Server-originated text (email, push, PDFs) is rendered with `fluent-bundle`
   from the same `core/copy/<locale>/<domain>.ftl` files the client uses. They're
@@ -232,7 +232,7 @@ traits, and the lib owns no app concepts (LIB-4). _Checked by: review._
 **RUST-15. A headless server is a plain binary, no Tauri.** `bins/server` builds
 without GUI dependencies. _Checked by: review._
 
-- **CLI (SERV-8):** `clap` subcommands. `serve` runs the server. Admin tasks
+- **CLI (SERVER-8):** `clap` subcommands. `serve` runs the server. Admin tasks
   (pairing, devices, backups, settings) are subcommands that build the same services
   as `serve` and call their methods (LAYER-2). No admin logic lives in the CLI code.
 - **OS service:** it runs under systemd and launchd as a normal foreground

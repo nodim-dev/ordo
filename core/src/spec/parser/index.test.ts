@@ -32,8 +32,8 @@ describe("parseSpec", () => {
 
   it("finds rules, principles included, with routes to their anchors", () => {
     expect(spec.rules.map((rule) => rule.id)).toEqual([
-      "PRIN-1",
-      "PRIN-2",
+      "ORDO-1",
+      "ORDO-2",
       "LAYER-1",
       "LAYER-2",
       "ALPHA-1",
@@ -57,8 +57,8 @@ describe("parseSpec", () => {
 
   it("reads how each rule is checked, and leaves the marker out of titles and previews", () => {
     expect(spec.rules.map((rule) => [rule.id, rule.checks])).toEqual([
-      ["PRIN-1", []],
-      ["PRIN-2", []],
+      ["ORDO-1", []],
+      ["ORDO-2", []],
       ["LAYER-1", ["lint"]],
       ["LAYER-2", ["review"]],
       ["ALPHA-1", ["lint", "review"]],
@@ -75,7 +75,7 @@ describe("parseSpec", () => {
 
   it("finds opinions and the rule each one explains", () => {
     expect(spec.opinions.map((opinion) => [opinion.ruleId, opinion.title])).toEqual([
-      ["PRIN-2", "One place is enough"],
+      ["ORDO-2", "One place is enough"],
       ["LAYER-2", "Thin edges are testable"],
     ]);
   });
@@ -99,7 +99,7 @@ describe("parseSpec", () => {
       (node.properties as Record<string, string>).href,
       (node.properties as Record<string, string>).dataRef,
     ]);
-    expect(refs).toContainEqual(["/core/principles#prin-1", "PRIN-1"]);
+    expect(refs).toContainEqual(["/core/principles#ordo-1", "ORDO-1"]);
     expect(refs).toContainEqual(["/core/principles", ""]);
     expect(refs).toContainEqual(["/core/layers#layer-1", "LAYER-1"]);
     expect(refs.filter(([, id]) => id === "LAYER-2")).toEqual([]);

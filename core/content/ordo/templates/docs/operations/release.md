@@ -21,7 +21,7 @@ Artifact: <name> · Version: <x.y.z> · Date: <YYYY-MM-DD> · Operator: <name>
 ## Data and config
 
 - [ ] Migrations in this release are listed and reviewed:
-  - [ ] each one is expand or contract (SERV-5), and contract steps only remove
+  - [ ] each one is expand or contract (SERVER-5), and contract steps only remove
     what
         no deployed version still uses
   - [ ] the slow or locking ones are known, with an estimate

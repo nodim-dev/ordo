@@ -15,7 +15,7 @@ toolchain is Bun either way. Workers projects add Wrangler, run through
 `bun run`. _Checked by: review._
 
 **TS-2. HTTP: Hono.** Handlers take and return the web-standard `Request` and
-`Response` (SERV-2). _Checked by: review._
+`Response` (SERVER-2). _Checked by: review._
 
 - `server/src/app.ts` builds the Hono app and mounts `api/<domain>` routers.
 - Product libs are mounted with one delegating line each (LIB-3):
@@ -23,10 +23,10 @@ toolchain is Bun either way. Workers projects add Wrangler, run through
 - No business logic in route files (LAYER-2).
 
 > **Opinion: standards that run everywhere.** Hono is built on `Request`/`Response`,
-> so handlers are plain web-standard functions (SERV-2), and the same app runs on
+> so handlers are plain web-standard functions (SERVER-2), and the same app runs on
 > Bun, on edge runtimes such as Workers, and on any other standards-based runtime.
 > You can change where it runs without rewriting the API layer. It's also small, and
-> it doesn't impose a project structure of its own (PRIN-9).
+> it doesn't impose a project structure of its own (ORDO-9).
 
 ## Sharing `core`
 
@@ -50,7 +50,7 @@ code and the field errors. _Checked by: type, test._
   `AppConfig` from that. Never read env, or build anything from it, at module top
   level. Middleware does not call `initEnv` again.
 
-**TS-6. Composition root (SERV-1):** `server/src/services/index.ts` builds the
+**TS-6. Composition root (SERVER-1):** `server/src/services/index.ts` builds the
 graph with a plain function or a DI container (for example Awilix). It's built
 lazily on first use: once per process on Bun, and once per isolate after `initEnv`
 on Workers. Handlers get it through `getServices()` inside the handler.
@@ -58,7 +58,7 @@ _Checked by: review._
 
 ## Database
 
-**TS-7. Drizzle ORM, schema in code (SERV-5, preferred path).**
+**TS-7. Drizzle ORM, schema in code (SERVER-5, preferred path).**
 _Checked by: lint, check._
 
 - The schema lives in `server/src/db/schema/`, one file per table.
@@ -69,7 +69,7 @@ _Checked by: lint, check._
 
 > **Opinion: schema as typed code, migrations generated.** Drizzle's schema is
 > plain TS, its queries read like SQL, and its generator is good enough that
-> editing migrations by hand stays the exception (SERV-5). It's also built from
+> editing migrations by hand stays the exception (SERVER-5). It's also built from
 > factories (`drizzle(...)`), which fits STACK-5.
 
 ## Tests
@@ -92,7 +92,7 @@ _Checked by: lint._
 
 ## Copy
 
-**TS-10. CLNT-5 on a TS server:** server-originated text is rendered with
+**TS-10. CLIENT-5 on a TS server:** server-originated text is rendered with
 `@fluent/bundle`, using the generated accessors in `core/src/generated/` (the same
 ones the client uses), so message IDs and arguments are typechecked.
 _Checked by: type._

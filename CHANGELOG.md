@@ -6,6 +6,23 @@ All notable changes to Ordo and its site. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Core rule IDs use whole words.** Four section prefixes are now the folder or
+  section they name, and the principles use Ordo's own name. Numbers stay the
+  same:
+
+  | 0.2        | 0.3            |
+  | ---------- | -------------- |
+  | `PRIN-<n>` | `ORDO-<n>`     |
+  | `SERV-<n>` | `SERVER-<n>`   |
+  | `CLNT-<n>` | `CLIENT-<n>`   |
+  | `MOD-<n>`  | `MODULE-<n>`   |
+  | `SEC-<n>`  | `SECURITY-<n>` |
+
+  Rule anchors on the site change with them (`#serv-2` is now `#server-2`), and
+  `ordo-ignore` comments name the new IDs (`// ordo-ignore MODULE-8: …`).
+
 ## [0.2.0] - 2026-12-03
 
 Ordo 0.2 changes rules that projects on 0.1 follow. To move a project to 0.2:
@@ -26,10 +43,10 @@ Ordo 0.2 changes rules that projects on 0.1 follow. To move a project to 0.2:
 ### Added
 
 - Deviations from Ordo's check scripts are recorded in code with an
-  `ordo-ignore` comment: `// ordo-ignore MOD-8: <reason>`, the same shape as
-  `biome-ignore` (STACK-7). `tools/check-names.ts` honors it for MOD-4 and MOD-8,
+  `ordo-ignore` comment: `// ordo-ignore MODULE-8: <reason>`, the same shape as
+  `biome-ignore` (STACK-7). `tools/check-names.ts` honors it for MODULE-4 and MODULE-8,
   for the file's own name and exports. A comment without a reason doesn't
-  count. MOD-8 uses shadcn's `ui/utils.ts` as the example.
+  count. MODULE-8 uses shadcn's `ui/utils.ts` as the example.
 - The release checklist template has a vulnerability audit step (`bun audit`,
   and `cargo audit` for a Rust server), as REPO-1 asks.
 
@@ -126,10 +143,10 @@ Ordo 0.2 changes rules that projects on 0.1 follow. To move a project to 0.2:
   deviations and gaps. Gaps go on the adoption list's open questions.
 - Enforcement templates: `biome.jsonc` with the §3 layer table, core purity and
   module shape; GritQL plugins in `tools/biome/` (classes, STACK-6 function style,
-  env, core's clock and randomness); `tools/check-names.ts` for MOD-4; and, for
+  env, core's clock and randomness); `tools/check-names.ts` for MODULE-4; and, for
   Rust, `clippy.toml` and a workspace `Cargo.toml` with lints.
 - The content check also checks rule IDs and `§N` cited in template files.
-- **MOD-8 to MOD-10:** modules are named for what they are (nouns, no `utils` or
+- **MODULE-8 to MODULE-10:** modules are named for what they are (nouns, no `utils` or
   `helpers`); a module that outgrows one concern becomes a folder; no
   single-use utilities. `tools/check-names.ts` flags grab-bag names.
 
@@ -143,12 +160,12 @@ Ordo 0.2 changes rules that projects on 0.1 follow. To move a project to 0.2:
   mode, Almendra SC headings and labels over Alegreya text (self-hosted),
   illuminated initials, and the Ordo sigil as mark and favicon.
 - Core rule IDs name their section, like extension IDs do: `L1` is now
-  `LAYER-1`, `S2` is `SERV-2`, `P6` is `PRIN-6`, and so on. Rule anchors
+  `LAYER-1`, `S2` is `SERVER-2`, `P6` is `ORDO-6`, and so on. Rule anchors
   on the site change with them. §13 is now "Repository", to match `REPO`.
 - Content moved to `core/content/ordo/` (CORE-7).
 - STACK-7: the Biome config is `biome.jsonc`, so overrides and disabled rules can
   say why. The `@/lib` alias is gone; libs are imported through their layer's alias.
-- CLNT-4 and REPO-5 labels reworded so their "Checked by" label reads cleanly;
+- CLIENT-4 and REPO-5 labels reworded so their "Checked by" label reads cleanly;
   LAN-12's label is now a full sentence.
 - The template rule files say how to look up a section or rule instead of
   reading all of `ORDO.md`, and to skip Opinion callouts unless deviating.

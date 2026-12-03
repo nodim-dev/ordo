@@ -8,7 +8,7 @@
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
   "css": { "parser": { "tailwindDirectives": true } },
   "plugins": [
-    // MOD-1, STACK-5: factories, no classes.
+    // MODULE-1, STACK-5: factories, no classes.
     "./core/content/ordo/templates/tools/biome/no-class.grit",
     // STACK-6: module-level functions are declarations.
     "./core/content/ordo/templates/tools/biome/function-declarations.grit",
@@ -19,7 +19,7 @@
     "rules": {
       "preset": "recommended",
       "style": {
-        // MOD-4: named exports only.
+        // MODULE-4: named exports only.
         "noDefaultExport": "error",
         // CORE-2, STACK-5: enums are `as const` arrays with a derived union.
         "noEnum": "error",
@@ -34,7 +34,7 @@
         "useImportExtensions": { "level": "error", "fix": "safe" }
       },
       "performance": {
-        // MOD-3: no barrel files.
+        // MODULE-3: no barrel files.
         "noBarrelFile": "error",
         "noReExportAll": "error"
       },
@@ -120,7 +120,7 @@
         }
       }
     },
-    // CLNT-3: ui is domain-free.
+    // CLIENT-3: ui is domain-free.
     {
       "includes": ["client/src/ui/**"],
       "linter": {
@@ -137,7 +137,7 @@
                       "@/client/components/**",
                       "@/client/views/**"
                     ],
-                    "message": "ui is domain-free (CLNT-3)."
+                    "message": "ui is domain-free (CLIENT-3)."
                   }
                 ]
               }

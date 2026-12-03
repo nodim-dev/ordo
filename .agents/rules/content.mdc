@@ -18,12 +18,12 @@ alwaysApply: false
 - **Template files are checked too:** rule IDs and `§N` cited in `templates/`
   (rule files, configs, scripts) must exist.
 - **Opinions** are blockquotes starting with `**Opinion: title.**` or
-  `**Opinion (PRIN-6): title.**`.
+  `**Opinion (ORDO-6): title.**`.
 - **Extension headers** are the paragraph after the title:
   `**Version …** · Kind: … · Requires: … · Works with …`, with links to required
   extensions.
 - **Rule IDs are `<PREFIX>-<n>`.** The prefix names the section in core
-  (`LAYER`, `SERV`, …, listed in core's intro). An extension's prefix is its
+  (`LAYER`, `SERVER`, …, listed in core's intro). An extension's prefix is its
   file name in uppercase (`ext/rust.md` → `RUST-1`), and the name is one
   lowercase word that isn't a core prefix. A new core section gets its own
   prefix. The content check enforces all of this.

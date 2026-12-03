@@ -3,9 +3,9 @@
 **Version 0.2 (draft), for Ordo 0.2** · Kind: library · Requires: Ordo core (client half);
 [`ts`](ts.md) for the server half
 
-Riposte is the API client and fetch/cache layer that CLNT-4 asks for, plus server
-helpers for the SERV-2 handler contract. The client half works against **any**
-server that follows SERV-2's wire format, including a Rust one. The server half is
+Riposte is the API client and fetch/cache layer that CLIENT-4 asks for, plus server
+helpers for the SERVER-2 handler contract. The client half works against **any**
+server that follows SERVER-2's wire format, including a Rust one. The server half is
 TS only.
 
 Reference: the Riposte README, next to the library's source.
@@ -14,7 +14,7 @@ Reference: the Riposte README, next to the library's source.
 
 ## Client
 
-**RIPOSTE-1. One wiring module (CLNT-6).** `client/src/riposte.ts` creates the client
+**RIPOSTE-1. One wiring module (CLIENT-6).** `client/src/riposte.ts` creates the client
 with `createRiposteClient({ fetch?, onError, onUnexpectedError })` and exports
 `riposte`, `createFetcher` and `createMutator`. The rest of the app imports from
 there. *Checked by: review.*
@@ -24,18 +24,18 @@ there. *Checked by: review.*
   rejects once `init.signal` aborts, with the signal's reason. Tests pass a fake
   `fetch` here (TEST-4) instead of stubbing the global.
 - `onError` receives a `RiposteError` (`status`, `code`, `body`) for a failed
-  request with an RIPOSTE-6 error body; the UI picks its text by `code` (CLNT-5).
+  request with an RIPOSTE-6 error body; the UI picks its text by `code` (CLIENT-5).
   `onUnexpectedError` receives everything else: network failures, error
   responses without a `code`, decoding errors.
 
-**RIPOSTE-2. Fetchers and mutators live in `client/src/state/<domain>/` (CLNT-4).**
+**RIPOSTE-2. Fetchers and mutators live in `client/src/state/<domain>/` (CLIENT-4).**
 *Checked by: review.*
 - Fetchers are named as stores (`$widgets`). The cache key is the request (path +
   query). A fetcher waits while any query value is empty.
 - A mutator states its target (`"PATCH /api/widgets/:widgetId"`), which cache it
   updates (`cache`), and how: `optimistic` (rolled back on failure) and/or
   `confirmed`.
-- Revalidation is explicit (CLNT-4): on mount, after mutations, or `refetch()`.
+- Revalidation is explicit (CLIENT-4): on mount, after mutations, or `refetch()`.
 
 **RIPOSTE-3. Requests are strings:** `"METHOD /path/:param"`, or a bare path for `GET`.
 `:param` segments are filled from `input` and checked at compile time. The other
@@ -58,17 +58,17 @@ such as `Temporal.PlainDate`. Schemas live in `core/src/<domain>/`, not under
 - `checkFields(data, Schema)` returns the parsed data, or a `400` with code
   `invalid_fields` and `fields` (RIPOSTE-6). A custom check names its field code with
   `params: { code }` (for example `refine(isFree, { params: { code: "name_taken" } })`).
-- The handler shape is SERV-2: `withAuth` → `checkFields` → access check →
+- The handler shape is SERVER-2: `withAuth` → `checkFields` → access check →
   services → `success`.
 
 ## Wire format
 
-**RIPOSTE-6. SERV-2's format.** *Checked by: type, test.*
+**RIPOSTE-6. SERVER-2's format.** *Checked by: type, test.*
 - On success: the HTTP status plus the JSON resource (`204` without a body).
   There's no envelope, and the client derives success UX itself.
 - On error: a non-2xx status and `{ code, message?, fields? }`.
 - `code` (required) is stable and machine readable; the client picks the
-  user-facing text by it (CLNT-5).
+  user-facing text by it (CLIENT-5).
 - `message` (optional) is English detail for developers (logs, devtools, bug
   reports), never shown to users as is.
 - `fields` comes with `invalid_fields`: per invalid field, keyed by its dotted

@@ -61,25 +61,25 @@ describe("checkNames", () => {
       file("core/src/invoice/commonplace.ts", "export function x() {}\n"),
     ]);
     expect(problems.map((problem) => [problem.path, problem.rule])).toEqual([
-      ["client/src/ui/utils.ts", "MOD-8"],
-      ["server/src/helpers", "MOD-8"],
+      ["client/src/ui/utils.ts", "MODULE-8"],
+      ["server/src/helpers", "MODULE-8"],
     ]);
   });
 
   it("skips a rule the file deviates from, with a reason", () => {
     const problems = checkNames([
-      file("client/src/ui/utils.ts", "// ordo-ignore MOD-8: shadcn's cn()\nexport function cn() {}\n"),
-      file("client/src/state/theme/index.ts", "// ordo-ignore MOD-4: legacy\nexport const $mode = atom();\n"),
-      file("client/src/lib/helpers.ts", "// ordo-ignore MOD-8:\nexport function x() {}\n"),
-      file("client/src/helpers/date.ts", "// ordo-ignore MOD-8: dates\nexport function x() {}\n"),
-      file("client/src/state/user/index.ts", "// ordo-ignore MOD-8: wrong rule\nexport const $me = atom();\n"),
-      file("client/src/state/team/index.ts", "// ordo-ignore CLNT-5: other check\nexport const $crew = atom();\n"),
+      file("client/src/ui/utils.ts", "// ordo-ignore MODULE-8: shadcn's cn()\nexport function cn() {}\n"),
+      file("client/src/state/theme/index.ts", "// ordo-ignore MODULE-4: legacy\nexport const $mode = atom();\n"),
+      file("client/src/lib/helpers.ts", "// ordo-ignore MODULE-8:\nexport function x() {}\n"),
+      file("client/src/helpers/date.ts", "// ordo-ignore MODULE-8: dates\nexport function x() {}\n"),
+      file("client/src/state/user/index.ts", "// ordo-ignore MODULE-8: wrong rule\nexport const $me = atom();\n"),
+      file("client/src/state/team/index.ts", "// ordo-ignore CLIENT-5: other check\nexport const $crew = atom();\n"),
     ]);
     expect(problems.map((problem) => [problem.path, problem.name, problem.rule])).toEqual([
-      ["client/src/lib/helpers.ts", "helpers", "MOD-8"],
-      ["client/src/helpers", "helpers", "MOD-8"],
-      ["client/src/state/user/index.ts", "$me", "MOD-4"],
-      ["client/src/state/team/index.ts", "$crew", "MOD-4"],
+      ["client/src/lib/helpers.ts", "helpers", "MODULE-8"],
+      ["client/src/helpers", "helpers", "MODULE-8"],
+      ["client/src/state/user/index.ts", "$me", "MODULE-4"],
+      ["client/src/state/team/index.ts", "$crew", "MODULE-4"],
     ]);
   });
 

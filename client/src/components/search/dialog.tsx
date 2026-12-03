@@ -40,7 +40,7 @@ export function SearchDialog({
             const result = results[active];
             if (event.key === "Enter" && result) go(result.route);
           }}
-          placeholder="Search rules, sections and opinions (try “SERV-2” or “migrations”)"
+          placeholder="Search rules, sections and opinions (try “SERVER-2” or “migrations”)"
           className="border-border w-full border-b bg-transparent px-4 py-3 outline-none"
         />
         <ul className="max-h-[60vh] overflow-y-auto p-2">

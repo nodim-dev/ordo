@@ -9,8 +9,8 @@ To set Ordo up in a repository, clone https://github.com/nodim-dev/ordo outside
 the target and follow `core/content/ordo/bootstrap/SKILL.md`. It works for new
 projects and existing codebases.
 
-Rule IDs like `LAYER-1` or `SERV-2` name the section by their prefix. To read
-one rule, search `ORDO.md` (or the extension) for `**SERV-2.`.
+Rule IDs like `LAYER-1` or `SERVER-2` name the section by their prefix. To read
+one rule, search `ORDO.md` (or the extension) for `**SERVER-2.`.
 
 ## Start here
 

@@ -5,12 +5,12 @@ alwaysApply: false
 ---
 # Client
 
-- Views mirror the route tree, and guards are UX only (CLNT-1).
-- Components are grouped by domain; `ui/` holds domain-free primitives (CLNT-2,
-  CLNT-3).
+- Views mirror the route tree, and guards are UX only (CLIENT-1).
+- Components are grouped by domain; `ui/` holds domain-free primitives (CLIENT-2,
+  CLIENT-3).
 - Server data goes through the one fetch/cache layer, with explicit cache updates
-  and explicit refetching (CLNT-4). Don't add a parallel cache.
+  and explicit refetching (CLIENT-4). Don't add a parallel cache.
 - No prose in components: user-facing text comes from `core/copy/` through the
-  generated accessors (CLNT-5). API errors are shown by their code.
-- One wiring module per lib (CLNT-6): `client/src/<lib>.ts`.
-- Never render data as raw HTML, and check URL schemes from data (SEC-5).
+  generated accessors (CLIENT-5). API errors are shown by their code.
+- One wiring module per lib (CLIENT-6): `client/src/<lib>.ts`.
+- Never render data as raw HTML, and check URL schemes from data (SECURITY-5).

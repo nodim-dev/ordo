@@ -67,12 +67,12 @@ describe("checkSpec", () => {
     const core = buildContentFiles().find((file) => file.path === "ORDO.md")?.text ?? "";
     const spec = parseSpec(
       buildContentFiles({
-        "ORDO.md": core.replace("**LAYER-2. Edges are thin.**", "**PRIN-9. Edges are thin.**"),
+        "ORDO.md": core.replace("**LAYER-2. Edges are thin.**", "**ORDO-9. Edges are thin.**"),
       }),
     );
     expect(messagesOf(spec, "rule-prefix")).toEqual([
-      'Section "Layers" mixes rule prefixes: LAYER, PRIN.',
-      'Sections "Principles" and "Layers" both use the prefix PRIN.',
+      'Section "Layers" mixes rule prefixes: LAYER, ORDO.',
+      'Sections "Principles" and "Layers" both use the prefix ORDO.',
     ]);
   });
 

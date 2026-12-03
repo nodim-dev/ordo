@@ -5,18 +5,18 @@ alwaysApply: false
 ---
 # Module shape
 
-- Constructors, not inheritance (MOD-1): `createX(deps)` returns an object of
+- Constructors, not inheritance (MODULE-1): `createX(deps)` returns an object of
   capabilities. Its type is `ReturnType<typeof createX>` (STACK-5).
-- No barrel files (MOD-3): import from the real path. A folder's `index.*` is its
+- No barrel files (MODULE-3): import from the real path. A folder's `index.*` is its
   module's entry point, not a re-export hub.
-- Names and paths both mirror the concept (MOD-4):
+- Names and paths both mirror the concept (MODULE-4):
   `components/subscription/drawer/header.tsx` → `SubscriptionDrawerHeader`.
   Named exports only.
 - Files and folders are nouns for what they are, never `utils` or `helpers`
-  (MOD-8): `parser.ts` exports `parseInvoice`.
+  (MODULE-8): `parser.ts` exports `parseInvoice`.
 - A file with several sub-concerns becomes a folder with an `index.*` entry
-  point and one file per sub-concern (MOD-9). Past ~300 lines, look for them.
-- A generic utility with one caller is inline (MOD-10). A second caller moves it
+  point and one file per sub-concern (MODULE-9). Past ~300 lines, look for them.
+- A generic utility with one caller is inline (MODULE-10). A second caller moves it
   to the narrowest `lib/`.
 - `function` declarations at module level, arrows inside (STACK-6).
 - Enums are `as const` arrays with a derived union, never `enum` (CORE-2,

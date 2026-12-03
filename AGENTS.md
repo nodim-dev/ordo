@@ -79,9 +79,9 @@ Always-on rules (`ordo.mdc`, `agent-workflow.mdc`, `layers.mdc`) load through
   pages. The site shows them as source (`/source/...`), except the README.
 - AGENT-1: Ordo isn't vendored in `docs/ordo/`, because this repo is its source.
   Rule IDs refer to `core/content/ordo/ORDO.md`.
-- CLNT-5: the site's UI text (labels, `aria-label`s) is written in the
+- CLIENT-5: the site's UI text (labels, `aria-label`s) is written in the
   components, not in `core/copy/`. The site is English only and has a few dozen
   short labels; Fluent with generated accessors would cost more than it saves.
   The pages themselves are content (CORE-7).
-- MOD-8: `client/src/ui/utils.ts` keeps shadcn's name for `cn()`, so shadcn's
+- MODULE-8: `client/src/ui/utils.ts` keeps shadcn's name for `cn()`, so shadcn's
   CLI and docs still match. It carries an `ordo-ignore` comment.

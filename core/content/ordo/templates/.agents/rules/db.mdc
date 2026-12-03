@@ -1,16 +1,16 @@
 ---
-description: Schema, migrations and DB invariants (Ordo SERV-5, SERV-6)
+description: Schema, migrations and DB invariants (Ordo SERVER-5, SERVER-6)
 globs: "<db and migrations paths>"
 alwaysApply: false
 ---
 # Database
 
-- The schema has one source of truth (SERV-5): <the generated or SQL-first path,
+- The schema has one source of truth (SERVER-5): <the generated or SQL-first path,
   per the language extension>.
 - Migrations follow expand/contract. Never edit a migration that has been applied
   anywhere; fix forward. A hand edit to a generated migration is called out for
   review.
-- Invariants the DB can express go in the DB (SERV-6): unique, FK, check,
+- Invariants the DB can express go in the DB (SERVER-6): unique, FK, check,
   triggers. Remember `NULL` is distinct in `UNIQUE`; use a partial unique index.
 - **Applying migrations is an operator action** (AGENT-6). Prepare them, explain
   what they change and which phase they're in, and wait for explicit approval.

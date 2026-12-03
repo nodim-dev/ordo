@@ -49,7 +49,7 @@ how the server is administered:
 
 - A client device is trusted after pairing (LAN-5).
 - A user identifies on top of that, for example with a staff login or a PIN. The
-  server checks both on every request (SERV-2).
+  server checks both on every request (SERVER-2).
 - User identity travels inside TLS, and the server validates it. PIN attempts are
   rate-limited, with a lockout.
 
@@ -100,10 +100,10 @@ how the server is administered:
 returns an integer `proto` and feature flags. If the client doesn't support the
 server's protocol, it stops and says it needs updating. During a rollout, servers
 support the current and the previous `proto`. API changes follow expand/contract
-(SERV-5): add endpoints and fields first, remove them once clients have updated.
+(SERVER-5): add endpoints and fields first, remove them once clients have updated.
 _Checked by: test, review._
 
-**LAN-8. The server sets explicit limits (SEC-1):** body size, concurrent requests,
+**LAN-8. The server sets explicit limits (SECURITY-1):** body size, concurrent requests,
 open connections, header-read and request timeouts. After an authentication failure,
 the connection isn't kept open. _Checked by: review._
 

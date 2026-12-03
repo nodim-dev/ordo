@@ -14,16 +14,16 @@ are under "Deviations from Ordo" in `AGENTS.md`. Each item ships on its own.
 
 ## Structure and naming
 
-- [x] `core/src/spec/parse.ts` is named for an activity (MOD-8) and holds several
-      sub-concerns in 727 lines (MOD-9): documents and extension headers, core
+- [x] `core/src/spec/parse.ts` is named for an activity (MODULE-8) and holds several
+      sub-concerns in 727 lines (MODULE-9): documents and extension headers, core
       sections, rules, checks and opinions, link resolution, rule references, and
       the mdast-to-hast tree. Fix: a `core/src/spec/parser/` folder with
       `index.ts` exporting `parseSpec` and one file per sub-concern. Pin link and
       reference resolution with tests at `parseSpec` first.
 - [x] `capitalize`, `joinPath`, `dirname` and `firstSentence` in
-      `core/src/spec/parse.ts` are generic helpers with one caller each (MOD-10).
+      `core/src/spec/parse.ts` are generic helpers with one caller each (MODULE-10).
       Fix: write them inline, as part of the parser split.
-- [x] `core/src/spec/check.ts` is named for an activity (MOD-8). Fix: rename it
+- [x] `core/src/spec/check.ts` is named for an activity (MODULE-8). Fix: rename it
       to `checker.ts`, with `tools/check.ts` and the test following.
 
 ## Tests and tooling

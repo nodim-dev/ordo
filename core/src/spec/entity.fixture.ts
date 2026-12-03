@@ -21,13 +21,13 @@ Intro text.
 1. **Dependencies point inward.** The domain never depends on edges.
 2. **Each concept lives in one place.** Defined once.
 
-> **Opinion (PRIN-2): one place is enough.** Copies drift.
+> **Opinion (ORDO-2): one place is enough.** Copies drift.
 
 ---
 
 ## 2. Layers
 
-**LAYER-1.** Imports **must** follow the table. See PRIN-1 and §1. *Checked by: lint.*
+**LAYER-1.** Imports **must** follow the table. See ORDO-1 and §1. *Checked by: lint.*
 
 **LAYER-2. Edges are thin.** Handlers delegate (LAYER-1). P-256 and D1 are not rules.
 *Checked by: review.*

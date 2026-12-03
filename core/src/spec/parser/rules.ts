@@ -120,7 +120,7 @@ export function collectRulesAndOpinions(
   }
 }
 
-/** Core §1 is a numbered list; item N is principle PRIN-N. */
+/** Core §1 is a numbered list; item N is principle ORDO-N. */
 function collectPrinciples(list: List, addRule: AddRule): void {
   list.children.forEach((item, index) => {
     const paragraph = item.children[0];
@@ -128,7 +128,7 @@ function collectPrinciples(list: List, addRule: AddRule): void {
     const strong = paragraph.children[0];
     const title = strong?.type === "strong" ? cleanTitle(toPlainText(strong)) : "";
     const preview = truncate(toBlockText({ ...paragraph, children: paragraph.children.slice(1) }));
-    addRule(`PRIN-${index + 1}`, title, preview, item as unknown as RootContent, []);
+    addRule(`ORDO-${index + 1}`, title, preview, item as unknown as RootContent, []);
   });
 }
 

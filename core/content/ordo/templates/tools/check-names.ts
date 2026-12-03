@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 /**
- * MOD-4: paths and names mirror the concept. This checks the exports agents most
+ * MODULE-4: paths and names mirror the concept. This checks the exports agents most
  * often name by feel:
  *
  * - components: every export starts with the path, `components/auth/sign-in/form.tsx` → `AuthSignInForm…`
@@ -10,12 +10,12 @@ import { join, relative } from "node:path";
  * - services and repos: the factory is `create<Path>Service` / `create<Path>Repo`
  * - libs: factories start with `create<Path>`, `lib/ai-agent/gate.ts` → `createAiAgentGate…`
  *
- * MOD-8: no grab-bag file or folder names (`utils`, `helpers`, `common`, `misc`).
+ * MODULE-8: no grab-bag file or folder names (`utils`, `helpers`, `common`, `misc`).
  *
  * TEST-6: fakes (`*.fake.ts`) export `createFake…`, fixtures (`*.fixture.ts`) export `build…`.
  *
  * A deviation is an `ordo-ignore` comment in the file that names the rule and the
- * reason, like `// ordo-ignore MOD-8: shadcn's generated cn() helper`. It covers
+ * reason, like `// ordo-ignore MODULE-8: shadcn's generated cn() helper`. It covers
  * that file's own name and its exports, not its folders. Without a reason it
  * doesn't count. Comments for other rules are left to their own checks.
  *
@@ -32,7 +32,7 @@ export type NameProblem = {
   path: string;
   name: string;
   expected: string;
-  rule: "MOD-4" | "MOD-8" | "TEST-6";
+  rule: "MODULE-4" | "MODULE-8" | "TEST-6";
 };
 
 const GRAB_BAG_NAMES = new Set(["utils", "util", "helpers", "helper", "common", "misc"]);
@@ -48,9 +48,9 @@ export function checkNames(files: SourceFile[]): NameProblem[] {
       const name = segment.replace(/\.[^/]*$/, "");
       const path = segments.slice(0, index + 1).join("/");
       if (!GRAB_BAG_NAMES.has(name) || grabBags.has(path)) continue;
-      if (path === file.path && ignored.has("MOD-8")) continue;
+      if (path === file.path && ignored.has("MODULE-8")) continue;
       grabBags.add(path);
-      problems.push({ path, name, expected: "a noun for what it holds", rule: "MOD-8" });
+      problems.push({ path, name, expected: "a noun for what it holds", rule: "MODULE-8" });
     }
     const role = getTestSupportPrefix(file.path);
     if (role) {
@@ -63,10 +63,10 @@ export function checkNames(files: SourceFile[]): NameProblem[] {
       continue;
     }
     const check = getNameCheck(file.path);
-    if (!check || ignored.has("MOD-4")) continue;
+    if (!check || ignored.has("MODULE-4")) continue;
     for (const name of getExportNames(file.text)) {
       const expected = check(name);
-      if (expected) problems.push({ path: file.path, name, expected, rule: "MOD-4" });
+      if (expected) problems.push({ path: file.path, name, expected, rule: "MODULE-4" });
     }
   }
   return problems;
@@ -75,7 +75,7 @@ export function checkNames(files: SourceFile[]): NameProblem[] {
 function getIgnoredRules(text: string): Set<NameProblem["rule"]> {
   const ignored = new Set<NameProblem["rule"]>();
   for (const match of text.matchAll(/^\s*\/\/\s*ordo-ignore\s+([A-Z]+-\d+):[ \t]*\S/gm)) {
-    if (match[1] === "MOD-4" || match[1] === "MOD-8" || match[1] === "TEST-6") {
+    if (match[1] === "MODULE-4" || match[1] === "MODULE-8" || match[1] === "TEST-6") {
       ignored.add(match[1]);
     }
   }

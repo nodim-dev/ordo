@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { getOpinionOfRule, getRule, getRuleLocation } from "@/client/state/spec/index.ts";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/client/ui/hover-card.tsx";
 
-/** A mention of a rule (`SERV-2`, `RUST-9`): a link with a preview on hover. */
+/** A mention of a rule (`SERVER-2`, `RUST-9`): a link with a preview on hover. */
 export function SpecRuleReference({ ruleId, href }: { ruleId: string; href: string }) {
   const rule = getRule(ruleId);
   if (!rule) return <span>{ruleId}</span>;

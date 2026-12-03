@@ -5,17 +5,17 @@ alwaysApply: false
 ---
 # Server
 
-- **Every handler** (SERV-2): authenticate, validate, check access, call services,
+- **Every handler** (SERVER-2): authenticate, validate, check access, call services,
   map the result. Status codes carry the outcome; errors carry a stable code, never
   prose. A resource the caller doesn't own is a 404.
-- Services hold the rules (SERV-3). A sequence that needs a transaction, or is
+- Services hold the rules (SERVER-3). A sequence that needs a transaction, or is
   used by a second entry point, is a service method (LAYER-2).
 - Repos return `core` entities, and are the only place that builds queries
-  (SERV-4).
-- Background work is idempotent and has its own entry point (SERV-7).
+  (SERVER-4).
+- Background work is idempotent and has its own entry point (SERVER-7).
 - Operator commands in `server/src/cli/` are thin: the rules are service
-  methods. Destructive ones dry-run first (SERV-8, AGENT-6).
+  methods. Destructive ones dry-run first (SERVER-8, AGENT-6).
 - Logs (§11): structured, with the request ID; no bodies, tokens or personal data
   (LOG-3); an error is logged once, at the edge (LOG-4).
-- Security (§12): explicit limits and rate limits (SEC-1), cookie flags (SEC-2),
-  CSRF checks (SEC-3), validated input and parameterized queries (SEC-5).
+- Security (§12): explicit limits and rate limits (SECURITY-1), cookie flags (SECURITY-2),
+  CSRF checks (SECURITY-3), validated input and parameterized queries (SECURITY-5).

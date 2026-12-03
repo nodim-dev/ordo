@@ -33,7 +33,7 @@ extension file once you know which ones the project declares.
   something, ask or leave it on the open-questions list. Don't invent it.
 - AGENT-6 applies: no deploys, no applied migrations, no destructive commands. Don't
   commit unless asked.
-- Everything you write is in English (MOD-7).
+- Everything you write is in English (MODULE-7).
 
 ## 1. Find out what kind of project it is
 
@@ -62,7 +62,7 @@ Work out, from what you found, and ask only about what you couldn't:
 4. Does a server run on customers' local networks? (`lan`)
 5. Other extensions in `ext/` that fit (for example `riposte`).
 6. Runtime and hosting, the database, environments.
-7. Domains: the main concepts (`user`, `billing`, …), in English (MOD-7).
+7. Domains: the main concepts (`user`, `billing`, …), in English (MODULE-7).
 8. Locales for user-facing copy, and the default one.
 
 Then show the user the declaration, for example `ordo@0.2+lan+rust+tauri`
@@ -109,7 +109,7 @@ From `templates/`:
 - **`docs/operations/release.md`:** fill in the real commands, environments and
   version file. Delete the desktop section unless `tauri` or `lan` is declared.
 - **`docs/glossary.md`:** only if there are official non-English domain terms
-  (MOD-7).
+  (MODULE-7).
 - **`patches/RATIONALE.md`:** only if `patches/` exists. Fill in one entry per
   patch from what the code and history show, and mark anything unknown.
 
@@ -162,7 +162,7 @@ features, just enough to prove the wiring works end to end:
     project (STACK-4)
 - **Config:** `client/src/config.ts` with public config, and the server's one env
   reader with `.env.example` (LAYER-3). Copy, if the domain has any, goes in
-  `core/copy/` with the generated accessors (CLNT-5).
+  `core/copy/` with the generated accessors (CLIENT-5).
 - **Run it:** run `bun run check` and the dev server, and fix whatever fails.
 
 ## 7. Check your work

@@ -14,12 +14,12 @@ need no copyright notice or attribution.
 | `CLAUDE.md`                  | imports `AGENTS.md` and the always-on rules, for Claude Code (AGENT-2)                                                                       |
 | `.agents/rules/*.mdc`        | the starter rule set (AGENT-2)                                                                                                               |
 | `docs/operations/release.md` | the release checklist (REPO-5)                                                                                                               |
-| `docs/glossary.md`           | official domain terms kept in their own language (MOD-7)                                                                                     |
+| `docs/glossary.md`           | official domain terms kept in their own language (MODULE-7)                                                                                  |
 | `CHANGELOG.md`               | the changelog (REPO-4)                                                                                                                       |
 | `patches/RATIONALE.md`       | why each dependency patch exists (REPO-2)                                                                                                    |
 | `biome.jsonc`                | Biome with the §3 layer table, core purity and module shape (STACK-7)                                                                        |
 | `tools/biome/*.grit`         | Biome plugins for what Biome has no rule for: classes, function style, env, core's clock, fakes and fixtures only in tests (STACK-7, TEST-6) |
-| `tools/check-names.ts`       | the MOD-4, MOD-8 and TEST-6 name check, with its test; add `bun tools/check-names.ts` to `check`                                             |
+| `tools/check-names.ts`       | the MODULE-4, MODULE-8 and TEST-6 name check, with its test; add `bun tools/check-names.ts` to `check`                                       |
 | `Cargo.toml`                 | Rust server: the workspace with its lints (RUST-1, RUST-12)                                                                                  |
 | `clippy.toml`                | Rust server: env, printing and panics (RUST-5, RUST-10, RUST-17)                                                                             |
 

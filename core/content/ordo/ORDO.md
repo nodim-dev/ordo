@@ -20,11 +20,13 @@ platform.
   skeleton, starter rule files, a release checklist and other skeletons. Use the
   project's real names, not the placeholders used here.
 - **Existing project:** follow [Adopting Ordo in an existing codebase](#16-adopting-ordo-in-an-existing-codebase).
-- **Agents:** every rule has an ID (`LAYER-1`, `SERV-3`, …). The prefix names
-  the section in core (`PRIN`, `LAYER`, `CORE`, `LIB`, `SERV`, `CLNT`, `MOD`,
-  `STACK`, `TEST`, `LOG`, `SEC`, `REPO`, `AGENT`), and for an extension it's the
-  extension's name in uppercase (`ts` → `TS-4`, `rust` → `RUST-12`). A rule file may say "follows Ordo LAYER-1 to LAYER-4" and
-  only list the project-specific parts.
+- **Agents:** every rule has an ID (`LAYER-1`, `SERVER-3`, …). In core, the
+  prefix names the section (`LAYER`, `CORE`, `LIB`, `SERVER`, `CLIENT`,
+  `MODULE`, `STACK`, `TEST`, `LOG`, `SECURITY`, `REPO`, `AGENT`), and the
+  principles in §1 are Ordo's own (`ORDO-1`, `ORDO-2`, …). For an extension, the
+  prefix is the extension's name in uppercase (`ts` → `TS-4`, `rust` →
+  `RUST-12`). A rule file may say "follows Ordo LAYER-1 to LAYER-4" and only
+  list the project-specific parts.
 
 Rules use **must** for hard boundaries. Everything else is a default you can break
 when you have a reason, and you write that reason down.
@@ -68,7 +70,7 @@ when you have a reason, and you write that reason down.
 - An extension's name is its file name (`ext/rust.md` is `rust`): one lowercase
   word, letters only, and not one of core's prefixes. Its rules use the name in
   uppercase as their prefix (`RUST-1`).
-- An extension **binds** core rules to idioms ("MOD-1 in Rust: …") and may add
+- An extension **binds** core rules to idioms ("MODULE-1 in Rust: …") and may add
   rules with its own prefix (`TS-1`, `RUST-1`, `TAURI-1`). It may tighten a core rule,
   but never contradicts one. If an extension needs to contradict core, core is wrong
   or too specific, and core gets fixed.
@@ -106,15 +108,15 @@ when you have a reason, and you write that reason down.
    server over a plain API. As it grows, split it with lazily loaded routes and
    components, not server rendering.
 
-> **Opinion (PRIN-6): an unexported helper is a contained helper.** Splitting
+> **Opinion (ORDO-6): an unexported helper is a contained helper.** Splitting
 > code into more files doesn't prevent merge conflicts; it spreads them out, and it
 > adds exports you then have to trace. A helper that stays unexported in the one
 > file that uses it visibly has no other callers. If it breaks, you know the damage
 > stays in that file. _Cost:_ files get longer. Split when a second caller appears,
-> or when a file holds clearly separate concepts (MOD-9). Generic utilities are
-> the exception: one caller means inline (MOD-10).
+> or when a file holds clearly separate concepts (MODULE-9). Generic utilities are
+> the exception: one caller means inline (MODULE-10).
 
-> **Opinion (PRIN-9): SPAs are fine, and they're fast.** Meta-frameworks like
+> **Opinion (ORDO-9): SPAs are fine, and they're fast.** Meta-frameworks like
 > Next.js add a lot of weight and moving parts. They blur the line between server
 > and client (`"use client"` boundaries, confusing errors when you forget one).
 > Server functions also push you away from a proper REST API that other clients,
@@ -162,7 +164,7 @@ core/                       # code and contracts shared by client and server
       entity.ts             #   entities, enums (as const + union), schemas
       <logic>.ts            #   pure domain logic named after what it does
     lib/                    #   libs with both a client and a server half
-  copy/                     # user-facing text as data files, not code (CLNT-5)
+  copy/                     # user-facing text as data files, not code (CLIENT-5)
     <locale>/
       <domain>.ftl
   content/                  # optional: documents as Markdown (CORE-7)
@@ -180,7 +182,7 @@ server/                     # code that runs on the server
     db/                     # schema, migrations, connection, low-level DB helpers
     lib/                    # self-contained server-only modules
     config.ts               # the only reader of env, returns typed AppConfig
-    cli/                    # operator CLI: one file per command (SERV-8)
+    cli/                    # operator CLI: one file per command (SERVER-8)
     main.ts / worker.ts     # process entry points (fetch, queue, cron, …)
   ...                       # server build tooling and config
 tools/                      # dev tools: codegen, checks, scaffolding (no product data)
@@ -198,17 +200,17 @@ Notes:
 - Folder names are part of the convention: `views`, `components`, `state`, `ui`,
   `lib`, `api`, `services`, `repos`, `db`. Don't rename them per project. These
   names don't depend on any framework, because Ordo avoids meta-frameworks that
-  dictate a folder structure (PRIN-9). Every Ordo project looks the same.
+  dictate a folder structure (ORDO-9). Every Ordo project looks the same.
 - **Project shapes.** A full-stack project has `client/`, `core/` and `server/`.
   A project can also leave out `server/`:
   - **Client-only:** an app with no server of its own, or one that only uses
     third-party APIs. There's no env at all, only public config (LAYER-3), and
     nothing is secret. The client is the authority over nothing but the user's own
-    local data (PRIN-7). `core/` still holds the domain, contracts and logic.
+    local data (ORDO-7). `core/` still holds the domain, contracts and logic.
   - **Content site:** a client-only project whose main job is to present
     documents from `core/content/` (CORE-7), for example documentation. Pages may be
     pre-rendered **at build time** for search engines. That isn't server rendering
-    (PRIN-9), because no server runs when someone visits.
+    (ORDO-9), because no server runs when someone visits.
   - _Caveat for content sites:_ static site generators give you search,
     pre-rendering, navigation and themes for free, but they bring their own folder
     conventions. Following Ordo means building those yourself, on top of a `core`
@@ -365,7 +367,7 @@ both sides, pick one option per function and record the choice:
 long-form text that a user reads as a page: documentation, help articles, legal
 terms, release notes. _Checked by: check, review._
 
-|                | Copy (CLNT-5)                          | Content (CORE-7)                               |
+|                | Copy (CLIENT-5)                        | Content (CORE-7)                               |
 | -------------- | -------------------------------------- | ---------------------------------------------- |
 | What it is     | text that fills a slot in the UI       | the page itself                                |
 | Referenced by  | a message ID, from code                | a path or slug; code only lists and renders it |
@@ -458,7 +460,7 @@ _Checked by: review._
 
 ## 6. `server/`
 
-**SERV-1. Composition root.** `services/index.ts` builds the service graph once
+**SERVER-1. Composition root.** `services/index.ts` builds the service graph once
 per process or isolate (DI container or plain function) from `config`, `db` and
 `repos`. _Checked by: review._
 
@@ -479,7 +481,7 @@ per process or isolate (DI container or plain function) from `config`, `db` and
 > refactor. Allowing the locator at the edges only gets the convenience without
 > that cost. _Cost:_ a handler's dependencies are visible only by reading it.
 
-**SERV-2. API handlers** follow one contract, used for every endpoint. **The
+**SERVER-2. API handlers** follow one contract, used for every endpoint. **The
 transport's own standard is the source of truth.** It's described here for HTTP;
 other transports (WebSocket, IPC, RPC) follow their own standard, with the same
 steps and the same stable error codes. _Checked by: test, review._
@@ -503,16 +505,16 @@ steps and the same stable error codes. _Checked by: test, review._
 > JSON-RPC error objects) rather than a shared custom envelope. _Cost:_ each
 > transport maps errors on its own, through the same stable codes.
 
-**SERV-3. Services** hold application logic: orchestration, cross-entity rules,
+**SERVER-3. Services** hold application logic: orchestration, cross-entity rules,
 transactions, side effects (email, queues). Each one is built by a constructor
-function (MOD-1) that takes repos, other services and a config slice as its
+function (MODULE-1) that takes repos, other services and a config slice as its
 dependencies. _Checked by: review._
 
-**SERV-4. Repos** are per aggregate and return `core` entities, not raw rows.
+**SERVER-4. Repos** are per aggregate and return `core` entities, not raw rows.
 Query building, joins and mapping stay inside. Encryption and hashing of fields
 happens at this layer or below it, never in services. _Checked by: review._
 
-**SERV-5. DB.** The schema has **one source of truth**.
+**SERVER-5. DB.** The schema has **one source of truth**.
 _Checked by: check, review._
 
 - **Preferred: schema in code.** Migrations are generated from the schema by the
@@ -545,7 +547,7 @@ Every migration must work with both the deployed code and the new code:
 
 A rename becomes add, backfill and drop, spread across releases.
 
-**SERV-6. Invariants go in the DB** when the DB can express them (unique, FK,
+**SERVER-6. Invariants go in the DB** when the DB can express them (unique, FK,
 check, triggers), and are also documented in `AGENTS.md`. Service checks are there
 for good error messages. They don't replace the DB guarantees.
 _Checked by: test, review._
@@ -566,18 +568,18 @@ _Checked by: test, review._
 > can. _Cost:_ some logic lives in SQL, and moving to another database means
 > porting it. That's a rare, expensive project anyway.
 
-**SERV-7. Background work** (queues, cron) has its own entry point that
+**SERVER-7. Background work** (queues, cron) has its own entry point that
 initializes env and services the same way the request entry point does. Delivery is
 at least once, so every handler **must be idempotent**, using dedupe keys, upserts
 or a processed-message log. Each delivery is explicitly acked or retried exactly
 once. Errors are never swallowed. _Checked by: test, review._
 
-**SERV-8. Operator commands are a server entry point.** Commands that act on
+**SERVER-8. Operator commands are a server entry point.** Commands that act on
 product data (delete a user, purge test data, sync a catalog, decrypt a field for
 support) live in `server/src/cli/`, one file per command. _Checked by: review._
 
 - The CLI's entry point builds the **same services** through the same root
-  (SERV-1). Only the adapters may differ, for example a DB driver that reaches a
+  (SERVER-1). Only the adapters may differ, for example a DB driver that reaches a
   remote database from an operator's machine.
 - **Commands are thin edges (LAYER-2):** parse arguments, confirm, call a service
   method, print the result. The rules (what deleting a user removes) are service
@@ -592,18 +594,18 @@ support) live in `server/src/cli/`, one file per command. _Checked by: review._
 
 ## 7. `client/`
 
-**CLNT-1. Views** mirror the route tree. Redirects, guards and layouts belong to
+**CLIENT-1. Views** mirror the route tree. Redirects, guards and layouts belong to
 the router and views. Guards only improve UX; the API still enforces access.
 _Checked by: review._
 
-**CLNT-2. Components** are grouped by domain and named by the path-mirrored naming
-rule (MOD-4): `components/subscription/drawer/header.tsx` →
+**CLIENT-2. Components** are grouped by domain and named by the path-mirrored naming
+rule (MODULE-4): `components/subscription/drawer/header.tsx` →
 `SubscriptionDrawerHeader`. _Checked by: check._
 
-**CLNT-3. `ui/`** contains generic primitives with no domain imports. If a
+**CLIENT-3. `ui/`** contains generic primitives with no domain imports. If a
 primitive needs domain knowledge, wrap it in `components/`. _Checked by: lint._
 
-**CLNT-4. State is grouped by domain.** _Checked by: review._
+**CLIENT-4. State is grouped by domain.** _Checked by: review._
 
 - Server data goes through **one** fetch/cache layer (fetchers + mutators with
   explicit cache updates, either optimistic or confirmed). Don't add a parallel
@@ -623,7 +625,7 @@ primitive needs domain knowledge, wrap it in `components/`. _Checked by: lint._
 > the connection comes back. Starting explicit keeps the data flow readable, and
 > opting in is cheap. _Cost:_ you have to remember where stale data matters.
 
-**CLNT-5. User-facing text is data in `core/copy/`**, one file per locale and
+**CLIENT-5. User-facing text is data in `core/copy/`**, one file per locale and
 domain (`core/copy/en/billing.ftl`), not code. _Checked by: type, check._
 
 - **Format: Project Fluent (`.ftl`).** It has mature libraries for both TS
@@ -643,7 +645,7 @@ domain (`core/copy/en/billing.ftl`), not code. _Checked by: type, check._
 - **Completeness is checked in CI:** every locale has every message, with the
   same arguments, and the default locale is the fallback.
 
-**CLNT-6.** One wiring module per lib (`client/src/auth.ts`, `client/src/api.ts`).
+**CLIENT-6.** One wiring module per lib (`client/src/auth.ts`, `client/src/api.ts`).
 It creates the lib's client instance, and the rest of the app imports from there.
 _Checked by: review._
 
@@ -651,7 +653,7 @@ _Checked by: review._
 
 ## 8. Module shape
 
-**MOD-1. Constructor functions, no inheritance.** A stateful module (service,
+**MODULE-1. Constructor functions, no inheritance.** A stateful module (service,
 repo, lib) is built by one constructor function that takes all its dependencies as
 arguments and returns its public capabilities. _Checked by: lint, review._
 
@@ -670,11 +672,11 @@ arguments and returns its public capabilities. _Checked by: lint, review._
 > languages (Java, C#) need more boilerplate to build things this way than with
 > their usual class hierarchies.
 
-**MOD-2. Return capabilities, not wiring.** Results don't expose keys, model IDs
+**MODULE-2. Return capabilities, not wiring.** Results don't expose keys, model IDs
 or bindings. A capability keeps **the same name** at every layer, and you don't add
 pass-through wrappers that do nothing. _Checked by: review._
 
-**MOD-3. No barrel files.** Import from the module's real path. A folder's
+**MODULE-3. No barrel files.** Import from the module's real path. A folder's
 `index.*` is that module's entry point, not a re-export hub. A published package
 lists its public entry points in its manifest (`exports` in `package.json`), not in
 a barrel. _Checked by: lint._
@@ -692,7 +694,7 @@ a barrel. _Checked by: lint._
 > _Cost:_ without a manifest, any internal file can be imported. Inside the app,
 > review and lint rules guard that boundary instead.
 
-**MOD-4. Paths and names both mirror the concept.** A concept is defined by its
+**MODULE-4. Paths and names both mirror the concept.** A concept is defined by its
 domain, the thing itself and its role. The path spells that out as folders, and the
 exported name spells it out as `<Domain><Thing><Role>`. The layer folder
 (`components`, `services`, `state`, …) adds a role prefix or suffix to the name, not
@@ -720,7 +722,7 @@ _Checked by: lint, check._
 - `tools/check-names.ts` checks the names that drift most: components, stores
   and hooks, and the factories of services, repos and libs (STACK-7). A file
   that deviates says so in an `ordo-ignore` comment (STACK-7):
-  `// ordo-ignore MOD-4: <reason>`.
+  `// ordo-ignore MODULE-4: <reason>`.
 
 > **Opinion: the concept comes first.** The path and the name are two spellings of
 > the same thing. Because of that, a symbol only moves when its domain, thing or
@@ -729,12 +731,12 @@ _Checked by: lint, check._
 > what each thing is without opening the file. _Cost:_ names get long in deep
 > trees. That's intentional pressure to keep nesting shallow.
 
-**MOD-5. One definition, one file.** A tool's schema and its description, or an
+**MODULE-5. One definition, one file.** A tool's schema and its description, or an
 endpoint's input and output, live together. Group families of handlers or tools by
 domain (`<concern>/<domain>/index.ts` exports an array) and spread them at the
 composition root. _Checked by: review._
 
-**MOD-6. Types** _Checked by: review._
+**MODULE-6. Types** _Checked by: review._
 
 - Lib contracts go in `<lib>/types.ts`. Domain types go in `core/<domain>/entity.ts`.
   Schema-derived types are inferred next to the schema, not restated.
@@ -744,10 +746,10 @@ composition root. _Checked by: review._
   aliases.
 - The same concept has the same field name in every layer.
 
-**MOD-7. Code is written in English.** This covers identifiers, comments, file
+**MODULE-7. Code is written in English.** This covers identifiers, comments, file
 and folder names, DB schema names (tables, columns, enum values), error codes, log
 messages, and agent-facing docs. The only exceptions are user-facing copy in
-`core/copy/` (CLNT-5) and content in `core/content/` (CORE-7), which are in
+`core/copy/` (CLIENT-5) and content in `core/content/` (CORE-7), which are in
 whatever languages the product supports. _Checked by: review._
 
 - Official domain terms with no real English equivalent (a national ID scheme, an
@@ -756,13 +758,13 @@ whatever languages the product supports. _Checked by: review._
 
 > **Opinion: one language for code.** Code is read by people from anywhere, by
 > agents, and alongside libraries, frameworks and SQL that are all in English.
-> Mixing languages breaks naming consistency (MOD-4): the same concept ends up
+> Mixing languages breaks naming consistency (MODULE-4): the same concept ends up
 > with one name in the code and another in a library, or two names in two layers.
 > Keeping prose for users in `copy/` also means translating the product never
 > touches the code. _Cost:_ domain experts read the code in their second language,
 > which is what the glossary is for.
 
-**MOD-8. Modules are named for what they are, not what they do.** A file or
+**MODULE-8. Modules are named for what they are, not what they do.** A file or
 folder name is a noun: the thing, or the role it plays (`parser`, `pricing`,
 `entity`, `router`). Its exports say what it does (`core/src/invoice/parser.ts`
 exports `parseInvoice`). _Checked by: check, review._
@@ -770,36 +772,36 @@ exports `parseInvoice`). _Checked by: check, review._
 - A verb names an activity, and an activity has no edges: `parse.ts` collects
   everything that has anything to do with parsing.
 - No grab-bag names: `utils`, `helpers`, `common`, `misc`. They say where code was
-  put, not what it is (PRIN-8). `tools/check-names.ts` flags them. A generated
+  put, not what it is (ORDO-8). `tools/check-names.ts` flags them. A generated
   file you keep under its generator's name (shadcn's `ui/utils.ts`) is a
-  deviation: `// ordo-ignore MOD-8: <reason>`.
+  deviation: `// ordo-ignore MODULE-8: <reason>`.
 
-**MOD-9. A module that outgrows one concern becomes a folder.** When a file holds
+**MODULE-9. A module that outgrows one concern becomes a folder.** When a file holds
 several sub-concerns (a parser that also resolves links and builds previews), it
 becomes a folder with the same name. _Checked by: review._
 
-- `index.*` is the entry point and keeps the module's public exports (MOD-3).
+- `index.*` is the entry point and keeps the module's public exports (MODULE-3).
   Code outside the folder imports only from it.
-- Each sub-concern gets its own file, named for what it is (MOD-8):
+- Each sub-concern gets its own file, named for what it is (MODULE-8):
   `parser/index.ts`, `parser/links.ts`, `parser/rules.ts`.
 - Length is the signal, not the reason. Past about 300 lines, look for the
   sub-concerns. A long file with one concern stays one file.
 
-**MOD-10. No single-use utilities.** A generic utility (string, path, collection
+**MODULE-10. No single-use utilities.** A generic utility (string, path, collection
 or date handling that isn't about the module's concept) with one caller is written
 inline where it's used. _Checked by: review._
 
 - Before writing one, check the language, the platform and the dependencies you
   already have.
 - When a second caller appears, it moves to the narrowest `lib/` that fits (§14),
-  named for what it is (MOD-8). Never to a `utils` file.
+  named for what it is (MODULE-8). Never to a `utils` file.
 - Unexported helpers that name a step of the module's own job (`readChecks`,
-  `splitSections`) are fine (PRIN-6). They are about the concept, not generic.
+  `splitSections`) are fine (ORDO-6). They are about the concept, not generic.
 
 > **Opinion: a one-caller utility is indirection without reuse.** `capitalize()`
 > or `joinPath()` at the bottom of a file makes the reader jump away to read
 > two lines, and hides that nothing else uses them. Nobody finds them later
-> either, so the next caller writes a second, slightly different copy (PRIN-2).
+> either, so the next caller writes a second, slightly different copy (ORDO-2).
 > Written inline, the code says exactly what it does where it does it.
 > _Cost:_ some call sites get a few lines longer.
 
@@ -810,8 +812,8 @@ inline where it's used. _Checked by: review._
 Every Ordo project has a TypeScript client, so this section applies to all TS code,
 wherever it runs. TS server specifics are in the [`ts` extension](ext/ts.md).
 
-**STACK-1. Client stack:** React, React Router (SPA routing, PRIN-9), Tailwind
-CSS, shadcn/ui (in `ui/`), and Nanostores (state, CLNT-4). _Checked by: review._
+**STACK-1. Client stack:** React, React Router (SPA routing, ORDO-9), Tailwind
+CSS, shadcn/ui (in `ui/`), and Nanostores (state, CLIENT-4). _Checked by: review._
 
 **STACK-2. Shared stack:** Zod for schemas and validation, and Temporal for dates
 and times (CORE-4), with a polyfill until it's native everywhere you run.
@@ -846,7 +848,7 @@ developer machines and in CI. _Checked by: review._
 
 **STACK-5. TypeScript idioms** _Checked by: lint, type, review._
 
-- **MOD-1 in TS: factories.** `createX(deps)` returns an object of capabilities.
+- **MODULE-1 in TS: factories.** `createX(deps)` returns an object of capabilities.
   Private state and helpers are closures, and the type is
   `ReturnType<typeof createX>`.
 - **Enums (CORE-2):** an `as const` array, plus a union type derived from it:
@@ -866,8 +868,8 @@ developer machines and in CI. _Checked by: review._
   `erasableSyntaxOnly`, and Biome's `noEnum` gives a clearer message for enums.
 - **Schema types:** `z.infer<typeof Schema>`, inferred next to the schema, never
   restated.
-- **Named exports only** (MOD-4).
-- **Imports name the file, with its extension** (MOD-3): `./entity.ts`,
+- **Named exports only** (MODULE-4).
+- **Imports name the file, with its extension** (MODULE-3): `./entity.ts`,
   `@/core/user/entity.ts`, `@/client/state/user/index.ts`. Plain ESM, Bun and
   Vite's native config loader resolve the path as written. `tsconfig.json` sets
   `allowImportingTsExtensions`, because the project only typechecks; a lib that's
@@ -903,17 +905,17 @@ turned off can say why). ESLint and Prettier aren't used. _Checked by: lint._
 - Start from the recommended rules. Turn a rule off only with a comment in
   `biome.jsonc` saying why. A deviation in code is a `biome-ignore` comment that
   names the rule ID and the reason. Ordo's own check scripts read the same
-  shape, with Ordo's rule ID: `// ordo-ignore MOD-8: <reason>`. Each script
+  shape, with Ordo's rule ID: `// ordo-ignore MODULE-8: <reason>`. Each script
   acts only on the rules it checks.
 - **The §3 table is enforced by Biome:** path aliases (`@/client`, `@/core`,
   `@/server`), and an `overrides` entry per layer with `noRestrictedImports` for
   what that layer must not import. Cross-layer imports use the aliases.
 - **What Biome has no rule for is a GritQL plugin** in `tools/biome/`: no classes
-  (MOD-1), module-level function declarations (STACK-6), env access (LAYER-3),
+  (MODULE-1), module-level function declarations (STACK-6), env access (LAYER-3),
   core's clock and randomness (CORE-1), and fakes and fixtures only in tests
   (TEST-6).
 - A boundary neither can express gets a small check script that runs in CI, such
-  as `tools/check-names.ts` for MOD-4 and TEST-6.
+  as `tools/check-names.ts` for MODULE-4 and TEST-6.
 - Start from `templates/biome.jsonc` and `templates/tools/`.
 - Tailwind classes are sorted by Biome's `useTailwindSortedClasses` (still in the
   nursery group, so enable it explicitly).
@@ -1011,7 +1013,7 @@ and a suffix names their role: `<file>.test.*`, `<file>.fake.*` and
 > **Opinion: a suffix, not a folder.** A test folder (`test/`, `__tests__/`)
 > puts the test away from its code, so a rename has to move two files in two
 > places, and small modules grow a folder for one file. With a suffix, the path
-> says what a file is for and the suffix says its role, the way MOD-4 names
+> says what a file is for and the suffix says its role, the way MODULE-4 names
 > things: the fake for `subscription.ts` is `subscription.fake.ts`. _Cost:_ a
 > folder holds more files, which editors can fold, and keeping fakes out of
 > production code takes a lint rule instead of a folder boundary.
@@ -1028,7 +1030,7 @@ and skip trivial pass-through code. _Checked by: review._
 structured logging. _Checked by: review._
 
 - Every entry has: time, level, an event name, a short message in English
-  (MOD-7), the request or job ID (LOG-2) and the principal's ID when there is
+  (MODULE-7), the request or job ID (LOG-2) and the principal's ID when there is
   one.
 - **Levels have fixed meanings:**
   - `error`: something failed and a human should look at it
@@ -1039,7 +1041,7 @@ structured logging. _Checked by: review._
 **LOG-2. Every request and job has an ID.** _Checked by: test, review._
 
 - The edge creates it, or takes it from a trusted proxy header, and returns it in
-  a response header (`X-Request-Id`). Background work (SERV-7) gets a job ID.
+  a response header (`X-Request-Id`). Background work (SERVER-7) gets a job ID.
 - It reaches every log entry through the language's context mechanism (spans, or
   async-local storage), not as an argument to every function.
 - The client shows it in error UI, so a user can quote it to support.
@@ -1059,7 +1061,7 @@ structured logging. _Checked by: review._
 - The edge's error mapping logs unexpected errors (5xx) with their cause, as
   `error`.
 - Expected outcomes with a stable code (4xx: validation, not found, conflict) are
-  part of the contract (SERV-2), not errors. Log them at `debug`, or not at all.
+  part of the contract (SERVER-2), not errors. Log them at `debug`, or not at all.
 - Don't log and rethrow. Add context to the error instead, and let the edge log
   it.
 
@@ -1068,20 +1070,20 @@ structured logging. _Checked by: review._
 ## 12. Security baseline
 
 These apply to every server reachable over a network, and to every client.
-Authentication and access checks are part of the handler contract (SERV-2).
+Authentication and access checks are part of the handler contract (SERVER-2).
 
-**SEC-1. Limits.** Request body size, header-read and request timeouts, concurrent
+**SECURITY-1. Limits.** Request body size, header-read and request timeouts, concurrent
 requests and open connections are set explicitly, never left at defaults. Auth
 endpoints (sign-in, sign-up, password reset, codes) and expensive endpoints are
 rate-limited, per IP and per account. _Checked by: review._
 
-**SEC-2. Cookies and tokens.** _Checked by: test._
+**SECURITY-2. Cookies and tokens.** _Checked by: test._
 
 - Session cookies are `HttpOnly`, `Secure`, `SameSite=Lax` (or `Strict` where
   cross-site navigation isn't needed), with the `__Host-` prefix.
 - Tokens are never stored in `localStorage` or anything else scripts can read.
 
-**SEC-3. CSRF.** _Checked by: test._ With cookie auth:
+**SECURITY-3. CSRF.** _Checked by: test._ With cookie auth:
 
 - `GET` and `HEAD` never change state.
 - Every state-changing request is checked: its `Origin` (or `Sec-Fetch-Site`) must
@@ -1089,19 +1091,19 @@ rate-limited, per IP and per account. _Checked by: review._
 - Write endpoints accept only their declared content type (JSON), so a plain HTML
   form can't reach them.
 
-**SEC-4. Headers.** _Checked by: test._
+**SECURITY-4. Headers.** _Checked by: test._
 
 - A strict CSP for the SPA: `default-src 'self'`, no `'unsafe-inline'` scripts,
   no `'unsafe-eval'`, every other origin listed explicitly, and
   `frame-ancestors 'none'`.
 - `Strict-Transport-Security` on HTTPS origins, `X-Content-Type-Options: nosniff`,
   `Referrer-Policy: strict-origin-when-cross-origin`.
-- CORS is off: the SPA and the API share an origin (PRIN-9). If another origin
+- CORS is off: the SPA and the API share an origin (ORDO-9). If another origin
   really needs access, list it explicitly. Never `*` with credentials.
 
-**SEC-5. Untrusted input.** _Checked by: lint, review._
+**SECURITY-5. Untrusted input.** _Checked by: lint, review._
 
-- Validated at the edge (SERV-2). Queries are parameterized; SQL is never built
+- Validated at the edge (SERVER-2). Queries are parameterized; SQL is never built
   from strings with user input in them.
 - The client never renders data as raw HTML unless it's sanitized first. URLs from
   data are checked for their scheme (`https:`, `mailto:`), so `javascript:` can't
@@ -1109,7 +1111,7 @@ rate-limited, per IP and per account. _Checked by: review._
 - When the server fetches a URL that a user provided, it checks it against an
   allowlist, and never reaches internal addresses (SSRF).
 
-**SEC-6. Secrets** live only in env or a secret store (LAYER-3): never committed,
+**SECURITY-6. Secrets** live only in env or a secret store (LAYER-3): never committed,
 never in the client, never logged (LOG-3). `.env.example` lists the names, without
 values. A leaked secret is rotated, not just removed from history. Passwords, if the
 product stores any, are hashed with a modern KDF (Argon2id), usually through the
@@ -1158,7 +1160,7 @@ operators, not as a commit log. _Checked by: review._
 It lives in `docs/operations/release.md` (AGENT-6) and covers:
 
 - version bumped, changelog moved from `Unreleased` to the version
-- migrations reviewed, including the expand/contract phase (SERV-5)
+- migrations reviewed, including the expand/contract phase (SERVER-5)
 - config and env changes listed, and in place before the deploy
 - backup taken, rollback plan written down
 - deploy, smoke check, tag
@@ -1172,31 +1174,31 @@ It lives in `docs/operations/release.md` (AGENT-6) and covers:
 - Branches are named by purpose (`fix/reminder-timezone`, `add/reminder-snooze`).
   The main branch is always releasable.
 - Never commit secrets or build output. Generated contracts and copy accessors are
-  the exception (CORE-3, CLNT-5), because CI checks them for drift.
+  the exception (CORE-3, CLIENT-5), because CI checks them for drift.
 
 ---
 
 ## 14. Where does it go?
 
-| I need…                                                  | Put it in                                                                                                  |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| A new page                                               | `client/src/views/...` + a route                                                                           |
-| A domain widget                                          | `client/src/components/<domain>/...`                                                                       |
-| A reusable primitive                                     | `client/src/ui/`                                                                                           |
-| Data fetching or a mutation                              | `client/src/state/<domain>/`                                                                               |
-| An entity, enum or wire schema                           | `core/src/<domain>/entity.*`                                                                               |
-| A calculation used anywhere                              | `core/src/<domain>/<logic>.*`                                                                              |
-| A new endpoint                                           | `server/src/api/<domain>/` → a service method                                                              |
-| A business rule involving several entities or I/O        | `server/src/services/<domain>/`                                                                            |
-| A new query                                              | `server/src/repos/<aggregate>`                                                                             |
-| A new column or table                                    | `server/src/db/schema/` + generated migration, or a new SQL migration (SERV-5, per the language extension) |
-| A vendor integration                                     | `lib/<vendor-or-concern>/` + `server/src/services/<concern>/` + thin route                                 |
-| User-facing text                                         | `core/copy/<locale>/<domain>.ftl`                                                                          |
-| A document users read as a page (docs, help, legal text) | `core/content/<collection>/<slug>.md`                                                                      |
-| A public client setting                                  | `client/src/config.ts` (never env)                                                                         |
-| A generic helper                                         | inline if it has one caller; otherwise the narrowest `lib/` that fits, as a utility lib (MOD-10)           |
-| An operator command on product data                      | `server/src/cli/<command>.ts` → a service method (SERV-8)                                                  |
-| A codegen step, check or scaffolding script              | `tools/`                                                                                                   |
+| I need…                                                  | Put it in                                                                                                    |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| A new page                                               | `client/src/views/...` + a route                                                                             |
+| A domain widget                                          | `client/src/components/<domain>/...`                                                                         |
+| A reusable primitive                                     | `client/src/ui/`                                                                                             |
+| Data fetching or a mutation                              | `client/src/state/<domain>/`                                                                                 |
+| An entity, enum or wire schema                           | `core/src/<domain>/entity.*`                                                                                 |
+| A calculation used anywhere                              | `core/src/<domain>/<logic>.*`                                                                                |
+| A new endpoint                                           | `server/src/api/<domain>/` → a service method                                                                |
+| A business rule involving several entities or I/O        | `server/src/services/<domain>/`                                                                              |
+| A new query                                              | `server/src/repos/<aggregate>`                                                                               |
+| A new column or table                                    | `server/src/db/schema/` + generated migration, or a new SQL migration (SERVER-5, per the language extension) |
+| A vendor integration                                     | `lib/<vendor-or-concern>/` + `server/src/services/<concern>/` + thin route                                   |
+| User-facing text                                         | `core/copy/<locale>/<domain>.ftl`                                                                            |
+| A document users read as a page (docs, help, legal text) | `core/content/<collection>/<slug>.md`                                                                        |
+| A public client setting                                  | `client/src/config.ts` (never env)                                                                           |
+| A generic helper                                         | inline if it has one caller; otherwise the narrowest `lib/` that fits, as a utility lib (MODULE-10)          |
+| An operator command on product data                      | `server/src/cli/<command>.ts` → a service method (SERVER-8)                                                  |
+| A codegen step, check or scaffolding script              | `tools/`                                                                                                     |
 
 If nothing fits, the concept is probably missing from `core`.
 
@@ -1252,7 +1254,7 @@ the current conversation. _Checked by: review._
 
 - Before asking, the agent states what will happen and what it implies: which
   environment, whether it can be undone, what the migration changes, and whether
-  the change is still in the expand phase or already contracting (SERV-5).
+  the change is still in the expand phase or already contracting (SERVER-5).
 - Approval covers that one run only.
 - Production releases follow the release checklist (REPO-5), with extra care.
   The operator must understand the implications before approving.
@@ -1267,7 +1269,7 @@ made a difference. Listing every rule that applied is noise. _Checked by: review
   `core` because of CORE-5").
 - **Deviations:** every rule the change breaks, with the reason. The reason is also
   written where the deviation lives: the change, `AGENTS.md`, or a comment at the
-  spot (`// Deviates from SERV-6: …`). Code comments cite rules only at
+  spot (`// Deviates from SERVER-6: …`). Code comments cite rules only at
   deviations.
 - **Gaps:** situations no rule covered, or where two rules pulled in different
   directions. These also go on the open-questions list in

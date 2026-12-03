@@ -18,7 +18,7 @@ Version: <x.y.z> · Date: <YYYY-MM-DD>
 
 - [ ] `bun run deploy` (operator approval): builds, then uploads `dist/` to the
       `ordo` Cloudflare Worker (`wrangler.jsonc`). Needs `wrangler login` once.
-      `client/public/_headers` sets the security headers (SEC-4); the Worker
+      `client/public/_headers` sets the security headers (SECURITY-4); the Worker
       serves `index.html` for unknown paths. A bad deploy is undone with
       `wrangler rollback`.
 - [ ] Smoke check on https://ordo.nodim.hu: the introduction, a core section, an extension, a rule link
