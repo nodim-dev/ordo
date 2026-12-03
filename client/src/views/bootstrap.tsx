@@ -1,6 +1,6 @@
-import { SpecDocumentPage } from "@/client/components/spec/document-page";
-import { getDocument } from "@/client/state/spec";
-import { NotFound } from "./not-found";
+import { SpecDocumentPage } from "@/client/components/spec/document-page.tsx";
+import { getDocument } from "@/client/state/spec/index.ts";
+import { NotFound } from "./not-found.tsx";
 
 export function Bootstrap() {
   const document = getDocument("bootstrap/SKILL");

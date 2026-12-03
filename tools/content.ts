@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
-import type { ContentFile } from "../core/src/spec/entity";
+import type { ContentFile } from "../core/src/spec/entity.ts";
 
 export const CONTENT_DIR = resolve(import.meta.dirname, "../core/content/ordo");
 

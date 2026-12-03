@@ -6,9 +6,9 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 import { parse as parseYaml } from "yaml";
-import type { ContentFile, DocumentKind, ExtensionMeta, Heading, SpecDocument } from "../entity";
-import { getDocumentId, getDocumentRoute } from "../route";
-import { setProperties } from "./tree";
+import type { ContentFile, DocumentKind, ExtensionMeta, Heading, SpecDocument } from "../entity.ts";
+import { getDocumentId, getDocumentRoute } from "../route.ts";
+import { setProperties } from "./tree.ts";
 
 const markdown = unified().use(remarkParse).use(remarkGfm).use(remarkFrontmatter, ["yaml"]);
 

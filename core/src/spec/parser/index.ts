@@ -8,15 +8,15 @@ import type {
   SourceFile,
   Spec,
   SpecDocument,
-} from "../entity";
-import { getReferencePrefixes } from "../reference";
-import { getSourceRoute } from "../route";
-import { createDraft, type Draft } from "./documents";
-import { type LinkContext, rewriteLinks } from "./links";
-import { checkSourceReferences, insertReferences } from "./references";
-import { collectRulesAndOpinions } from "./rules";
-import { type CoreSection, splitCoreSections } from "./sections";
-import { toHastRoot, walk } from "./tree";
+} from "../entity.ts";
+import { getReferencePrefixes } from "../reference.ts";
+import { getSourceRoute } from "../route.ts";
+import { createDraft, type Draft } from "./documents.ts";
+import { type LinkContext, rewriteLinks } from "./links.ts";
+import { checkSourceReferences, insertReferences } from "./references.ts";
+import { collectRulesAndOpinions } from "./rules.ts";
+import { type CoreSection, splitCoreSections } from "./sections.ts";
+import { toHastRoot, walk } from "./tree.ts";
 
 /**
  * Builds the spec from the files in `core/content/ordo/`. Pure: the caller reads

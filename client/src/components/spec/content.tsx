@@ -2,12 +2,12 @@ import type { Root } from "hast";
 import { type Components, toJsxRuntime } from "hast-util-to-jsx-runtime";
 import { type ComponentProps, useMemo } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import { cn } from "@/client/ui/utils";
-import { isRuleCheck } from "@/core/spec/entity";
-import { SpecLink } from "./link";
-import { SpecOpinionCallout } from "./opinion-callout";
-import { SpecRuleBlock } from "./rule-block";
-import { SpecRuleChecks } from "./rule-checks";
+import { cn } from "@/client/ui/utils.ts";
+import { isRuleCheck } from "@/core/spec/entity.ts";
+import { SpecLink } from "./link.tsx";
+import { SpecOpinionCallout } from "./opinion-callout.tsx";
+import { SpecRuleBlock } from "./rule-block.tsx";
+import { SpecRuleChecks } from "./rule-checks.tsx";
 
 const components: Partial<Components> = {
   a: SpecLink,

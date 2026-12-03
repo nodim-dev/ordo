@@ -6,7 +6,7 @@ import {
 } from "@nanostores/persistent";
 import { cleanStores } from "nanostores";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { $settings, cycleTheme, toggleOpinionMode } from "@/client/state/settings";
+import { $settings, cycleTheme, toggleOpinionMode } from "@/client/state/settings/index.ts";
 
 beforeAll(() => {
   useTestStorageEngine();

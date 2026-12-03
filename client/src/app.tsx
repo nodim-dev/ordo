@@ -1,14 +1,14 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
-import { Bootstrap } from "./views/bootstrap";
-import { CoreSection } from "./views/core/section";
-import { Extension } from "./views/ext/extension";
-import { Home } from "./views/index";
-import { Layout } from "./views/layout";
-import { NotFound } from "./views/not-found";
-import { Opinions } from "./views/opinions";
-import { Rules } from "./views/rules";
-import { Source } from "./views/source";
-import { Templates } from "./views/templates";
+import { Bootstrap } from "./views/bootstrap.tsx";
+import { CoreSection } from "./views/core/section.tsx";
+import { Extension } from "./views/ext/extension.tsx";
+import { Home } from "./views/index.tsx";
+import { Layout } from "./views/layout.tsx";
+import { NotFound } from "./views/not-found.tsx";
+import { Opinions } from "./views/opinions.tsx";
+import { Rules } from "./views/rules.tsx";
+import { Source } from "./views/source.tsx";
+import { Templates } from "./views/templates.tsx";
 
 export const routes = [
   {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { checkSpec } from "./checker";
-import { buildContentFiles } from "./entity.fixture";
-import { parseSpec } from "./parser";
+import { checkSpec } from "./checker.ts";
+import { buildContentFiles } from "./entity.fixture.ts";
+import { parseSpec } from "./parser/index.ts";
 
 describe("checkSpec", () => {
   it("passes consistent content", () => {

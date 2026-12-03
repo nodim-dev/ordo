@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
-import { ordoSpec } from "./tools/vite-spec";
+import { ordoSpec } from "./tools/vite-spec.ts";
 
 const alias = {
   "@/core": resolve(import.meta.dirname, "core/src"),

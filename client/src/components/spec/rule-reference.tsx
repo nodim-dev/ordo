@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { getOpinionOfRule, getRule, getRuleLocation } from "@/client/state/spec";
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/client/ui/hover-card";
+import { getOpinionOfRule, getRule, getRuleLocation } from "@/client/state/spec/index.ts";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/client/ui/hover-card.tsx";
 
 /** A mention of a rule (`SERV-2`, `RS-9`): a link with a preview on hover. */
 export function SpecRuleReference({ ruleId, href }: { ruleId: string; href: string }) {

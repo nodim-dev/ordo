@@ -1,8 +1,8 @@
 import type { Root } from "hast";
 import type { ReactNode } from "react";
-import type { Rule, Section } from "@/core/spec/entity";
-import { SpecContent } from "./content";
-import { SpecOutline } from "./outline";
+import type { Rule, Section } from "@/core/spec/entity.ts";
+import { SpecContent } from "./content.tsx";
+import { SpecOutline } from "./outline.tsx";
 
 /** The common page shape: a header, the rendered content, and an outline. */
 export function SpecDocumentPage({

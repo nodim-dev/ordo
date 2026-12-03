@@ -1,8 +1,8 @@
 import { Link, useParams } from "react-router";
-import { SpecDocumentPage } from "@/client/components/spec/document-page";
-import { getCore, getCoreSection, getRule } from "@/client/state/spec";
-import type { Rule } from "@/core/spec/entity";
-import { NotFound } from "../not-found";
+import { SpecDocumentPage } from "@/client/components/spec/document-page.tsx";
+import { getCore, getCoreSection, getRule } from "@/client/state/spec/index.ts";
+import type { Rule } from "@/core/spec/entity.ts";
+import { NotFound } from "../not-found.tsx";
 
 export function CoreSection() {
   const { slug = "" } = useParams();

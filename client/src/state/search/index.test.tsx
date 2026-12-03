@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { spec } from "@/client/state/spec";
-import { searchSpec } from "./index";
+import { spec } from "@/client/state/spec/index.ts";
+import { searchSpec } from "./index.ts";
 
 describe("searchSpec", () => {
   it("puts an exact rule ID first", () => {

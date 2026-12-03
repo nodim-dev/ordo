@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { searchSpec } from "@/client/state/search";
-import { Dialog, DialogContent, DialogTitle } from "@/client/ui/dialog";
-import { cn } from "@/client/ui/utils";
+import { searchSpec } from "@/client/state/search/index.ts";
+import { Dialog, DialogContent, DialogTitle } from "@/client/ui/dialog.tsx";
+import { cn } from "@/client/ui/utils.ts";
 
 export function SearchDialog({
   open,

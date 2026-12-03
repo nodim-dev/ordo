@@ -1,5 +1,5 @@
 import spec from "virtual:ordo/spec";
-import type { Opinion, Rule, Section, SpecDocument } from "@/core/spec/entity";
+import type { Opinion, Rule, Section, SpecDocument } from "@/core/spec/entity.ts";
 
 /** The spec is built into the bundle at build time, so lookups are synchronous. */
 export { spec };

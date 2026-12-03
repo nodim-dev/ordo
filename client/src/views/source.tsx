@@ -1,9 +1,9 @@
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
-import { getSource } from "@/client/state/spec";
-import { Button } from "@/client/ui/button";
-import { NotFound } from "./not-found";
+import { getSource } from "@/client/state/spec/index.ts";
+import { Button } from "@/client/ui/button.tsx";
+import { NotFound } from "./not-found.tsx";
 
 export function Source() {
   const path = useParams()["*"] ?? "";

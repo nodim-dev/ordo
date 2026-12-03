@@ -1,4 +1,4 @@
-import type { ContentFile } from "./entity";
+import type { ContentFile } from "./entity.ts";
 
 /** A small but complete content folder: core with two sections, and two extensions. */
 export function buildContentFiles(overrides: Record<string, string> = {}): ContentFile[] {

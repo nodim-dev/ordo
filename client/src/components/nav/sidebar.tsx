@@ -1,6 +1,6 @@
 import { NavLink } from "react-router";
-import { getCore, getExtensions } from "@/client/state/spec";
-import { cn } from "@/client/ui/utils";
+import { getCore, getExtensions } from "@/client/state/spec/index.ts";
+import { cn } from "@/client/ui/utils.ts";
 
 function linkClass({ isActive }: { isActive: boolean }) {
   return cn(

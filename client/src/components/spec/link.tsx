@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { Link } from "react-router";
-import { SpecRuleReference } from "./rule-reference";
+import { SpecRuleReference } from "./rule-reference.tsx";
 
 /** Internal links use the router; rule references get a preview card. */
 export function SpecLink({

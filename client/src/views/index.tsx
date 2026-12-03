@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { SpecDocumentPage } from "@/client/components/spec/document-page";
-import { getCore } from "@/client/state/spec";
+import { SpecDocumentPage } from "@/client/components/spec/document-page.tsx";
+import { getCore } from "@/client/state/spec/index.ts";
 
 export function Home() {
   const core = getCore();

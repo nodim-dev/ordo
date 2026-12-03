@@ -1,10 +1,10 @@
 import GithubSlugger from "github-slugger";
 import type { RootContent } from "mdast";
 import { toString as toPlainText } from "mdast-util-to-string";
-import type { Section } from "../entity";
-import { getCoreSectionRoute } from "../route";
-import type { Draft } from "./documents";
-import { getAnchor } from "./tree";
+import type { Section } from "../entity.ts";
+import { getCoreSectionRoute } from "../route.ts";
+import type { Draft } from "./documents.ts";
+import { getAnchor } from "./tree.ts";
 
 /** A core section while the spec is built: its metadata and its Markdown nodes. */
 export interface CoreSection {

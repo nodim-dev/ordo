@@ -1,4 +1,4 @@
-import type { Rule, Section } from "@/core/spec/entity";
+import type { Rule, Section } from "@/core/spec/entity.ts";
 
 /** The right-hand outline: a page's sections and the rules it defines. */
 export function SpecOutline({ sections, rules }: { sections: Section[]; rules: Rule[] }) {

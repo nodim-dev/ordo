@@ -1,4 +1,4 @@
-import type { Problem, Spec } from "./entity";
+import type { Problem, Spec } from "./entity.ts";
 
 /**
  * Every problem in the spec: the ones found while parsing (broken links, unknown

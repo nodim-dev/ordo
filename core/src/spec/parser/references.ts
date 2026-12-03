@@ -1,8 +1,8 @@
 import type { Link, Root, RootContent, Text } from "mdast";
-import type { SourceFile } from "../entity";
-import { findReferenceTokens } from "../reference";
-import type { LinkContext } from "./links";
-import { isRuleLabel } from "./tree";
+import type { SourceFile } from "../entity.ts";
+import { findReferenceTokens } from "../reference.ts";
+import type { LinkContext } from "./links.ts";
+import { isRuleLabel } from "./tree.ts";
 
 /** Replaces rule IDs (`LAYER-1`, `RS-9`) and `§3` in text with links. */
 export function insertReferences(tree: Root, path: string, context: LinkContext): void {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildContentFiles } from "../entity.fixture";
-import { parseSpec } from "./index";
+import { buildContentFiles } from "../entity.fixture.ts";
+import { parseSpec } from "./index.ts";
 
 function findInHast(
   node: unknown,

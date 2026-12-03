@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-import { SpecDocumentPage } from "@/client/components/spec/document-page";
-import { getDocument, spec } from "@/client/state/spec";
-import { NotFound } from "./not-found";
+import { SpecDocumentPage } from "@/client/components/spec/document-page.tsx";
+import { getDocument, spec } from "@/client/state/spec/index.ts";
+import { NotFound } from "./not-found.tsx";
 
 export function Templates() {
   const document = getDocument("templates/README");

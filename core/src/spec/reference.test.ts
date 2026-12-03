@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findReferenceTokens, getReferencePrefixes } from "./reference";
+import { findReferenceTokens, getReferencePrefixes } from "./reference.ts";
 
 describe("findReferenceTokens", () => {
   const prefixes = getReferencePrefixes(["LAYER-1", "SERV-2", "RS-9", "TAURI-2"]);

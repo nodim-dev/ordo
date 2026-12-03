@@ -1,6 +1,6 @@
-import { checkSpec } from "../core/src/spec/checker";
-import { parseSpec } from "../core/src/spec/parser";
-import { readContentFiles } from "./content";
+import { checkSpec } from "../core/src/spec/checker.ts";
+import { parseSpec } from "../core/src/spec/parser/index.ts";
+import { readContentFiles } from "./content.ts";
 
 /** Fails when the content has broken links, unknown rule references or other drift. */
 const spec = parseSpec(readContentFiles());

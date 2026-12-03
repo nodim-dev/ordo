@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
-import { useSettings } from "@/client/state/settings";
-import { spec } from "@/client/state/spec";
+import { useSettings } from "@/client/state/settings/index.ts";
+import { spec } from "@/client/state/spec/index.ts";
 
 /** An `Opinion` blockquote: why Ordo makes a choice. Collapsible site-wide. */
 export function SpecOpinionCallout({

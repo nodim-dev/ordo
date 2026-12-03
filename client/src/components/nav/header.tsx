@@ -1,10 +1,10 @@
 import { Menu, MessageSquareQuote, Monitor, Moon, Search, Sun } from "lucide-react";
 import { Link } from "react-router";
-import { config } from "@/client/config";
-import { cycleTheme, toggleOpinionMode, useSettings } from "@/client/state/settings";
-import { spec } from "@/client/state/spec";
-import { Button } from "@/client/ui/button";
-import { NavSigil } from "./sigil";
+import { config } from "@/client/config.ts";
+import { cycleTheme, toggleOpinionMode, useSettings } from "@/client/state/settings/index.ts";
+import { spec } from "@/client/state/spec/index.ts";
+import { Button } from "@/client/ui/button.tsx";
+import { NavSigil } from "./sigil.tsx";
 
 /** GitHub's mark; lucide no longer ships brand icons. */
 function GitHubMark() {

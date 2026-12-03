@@ -1,6 +1,6 @@
 import { HoverCard as HoverCardPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
-import { cn } from "./utils";
+import { cn } from "./utils.ts";
 
 export const HoverCard = HoverCardPrimitive.Root;
 export const HoverCardTrigger = HoverCardPrimitive.Trigger;

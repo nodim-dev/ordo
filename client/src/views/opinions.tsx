@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { getDocument, spec } from "@/client/state/spec";
+import { getDocument, spec } from "@/client/state/spec/index.ts";
 
 export function Opinions() {
   return (

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router";
-import { NavHeader } from "@/client/components/nav/header";
-import { NavSidebar } from "@/client/components/nav/sidebar";
-import { SearchDialog } from "@/client/components/search/dialog";
-import { useSettings } from "@/client/state/settings";
-import { cn } from "@/client/ui/utils";
+import { NavHeader } from "@/client/components/nav/header.tsx";
+import { NavSidebar } from "@/client/components/nav/sidebar.tsx";
+import { SearchDialog } from "@/client/components/search/dialog.tsx";
+import { useSettings } from "@/client/state/settings/index.ts";
+import { cn } from "@/client/ui/utils.ts";
 
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);

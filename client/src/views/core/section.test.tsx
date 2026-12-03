@@ -2,9 +2,9 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
-import { routes } from "@/client/app";
-import { $settings } from "@/client/state/settings";
-import { getCore, getOpinionOfRule, spec } from "@/client/state/spec";
+import { routes } from "@/client/app.tsx";
+import { $settings } from "@/client/state/settings/index.ts";
+import { getCore, getOpinionOfRule, spec } from "@/client/state/spec/index.ts";
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });

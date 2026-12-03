@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import type { ExtensionMeta } from "@/core/spec/entity";
+import type { ExtensionMeta } from "@/core/spec/entity.ts";
 
 export function SpecExtensionBadges({ extension }: { extension: ExtensionMeta }) {
   return (

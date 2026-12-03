@@ -1,5 +1,5 @@
-import { cn } from "@/client/ui/utils";
-import type { RuleCheck } from "@/core/spec/entity";
+import { cn } from "@/client/ui/utils.ts";
+import type { RuleCheck } from "@/core/spec/entity.ts";
 
 const DESCRIPTIONS: Record<RuleCheck, string> = {
   lint: "The linter or the build fails on a violation.",

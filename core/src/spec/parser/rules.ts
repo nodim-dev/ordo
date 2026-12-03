@@ -7,11 +7,11 @@ import {
   RULE_CHECKS,
   type Rule,
   type RuleCheck,
-} from "../entity";
-import { getRuleAnchor } from "../route";
-import type { Draft } from "./documents";
-import type { CoreSection } from "./sections";
-import { getAnchor, markRuleLabel, setProperties, toBlockText } from "./tree";
+} from "../entity.ts";
+import { getRuleAnchor } from "../route.ts";
+import type { Draft } from "./documents.ts";
+import type { CoreSection } from "./sections.ts";
+import { getAnchor, markRuleLabel, setProperties, toBlockText } from "./tree.ts";
 
 const RULE_ID_PATTERN = /^([A-Z]+-\d+)\.(?:\s+|$)/;
 const CHECK_PATTERN = /^Checked by: (.+)\.$/;

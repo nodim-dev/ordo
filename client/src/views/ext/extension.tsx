@@ -1,8 +1,8 @@
 import { useParams } from "react-router";
-import { SpecDocumentPage } from "@/client/components/spec/document-page";
-import { SpecExtensionBadges } from "@/client/components/spec/extension-badges";
-import { getDocument, getRulesOfDocument } from "@/client/state/spec";
-import { NotFound } from "../not-found";
+import { SpecDocumentPage } from "@/client/components/spec/document-page.tsx";
+import { SpecExtensionBadges } from "@/client/components/spec/extension-badges.tsx";
+import { getDocument, getRulesOfDocument } from "@/client/state/spec/index.ts";
+import { NotFound } from "../not-found.tsx";
 
 export function Extension() {
   const { name = "" } = useParams();

@@ -1,6 +1,6 @@
 import type { Plugin } from "vite";
-import { parseSpec } from "../core/src/spec/parser";
-import { CONTENT_DIR, readContentFiles } from "./content";
+import { parseSpec } from "../core/src/spec/parser/index.ts";
+import { CONTENT_DIR, readContentFiles } from "./content.ts";
 
 const MODULE_ID = "virtual:ordo/spec";
 const RESOLVED_ID = `\0${MODULE_ID}`;

@@ -1,9 +1,9 @@
 import type { RootContent } from "mdast";
-import type { Problem, Rule, SourceFile } from "../entity";
-import type { ReferencePrefixes } from "../reference";
-import type { Draft } from "./documents";
-import type { CoreSection } from "./sections";
-import { walk } from "./tree";
+import type { Problem, Rule, SourceFile } from "../entity.ts";
+import type { ReferencePrefixes } from "../reference.ts";
+import type { Draft } from "./documents.ts";
+import type { CoreSection } from "./sections.ts";
+import { walk } from "./tree.ts";
 
 /** What link and reference resolution needs to know about the whole spec. */
 export interface LinkContext {

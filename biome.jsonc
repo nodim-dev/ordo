@@ -24,6 +24,11 @@
         // LAYER-3: no env in a client-only project.
         "noProcessEnv": "error"
       },
+      "correctness": {
+        // Imports name the file, `.ts` included (`./tree.ts`, `@/client/state/spec/index.ts`):
+        // Vite's native config loader and plain ESM need it.
+        "useImportExtensions": { "level": "error", "fix": "safe" }
+      },
       "performance": {
         // MOD-3: no barrel files.
         "noBarrelFile": "error",

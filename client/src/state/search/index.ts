@@ -1,5 +1,5 @@
 import MiniSearch from "minisearch";
-import { spec } from "@/client/state/spec";
+import { spec } from "@/client/state/spec/index.ts";
 
 export const SEARCH_RESULT_KINDS = ["rule", "section", "opinion", "page"] as const;
 export type SearchResultKind = (typeof SEARCH_RESULT_KINDS)[number];

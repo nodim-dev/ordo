@@ -1,10 +1,10 @@
 import { MessageSquareQuote } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
-import { SpecRuleChecks } from "@/client/components/spec/rule-checks";
-import { getOpinionOfRule, getRuleLocation, spec } from "@/client/state/spec";
-import { cn } from "@/client/ui/utils";
-import { RULE_CHECKS, type RuleCheck } from "@/core/spec/entity";
+import { SpecRuleChecks } from "@/client/components/spec/rule-checks.tsx";
+import { getOpinionOfRule, getRuleLocation, spec } from "@/client/state/spec/index.ts";
+import { cn } from "@/client/ui/utils.ts";
+import { RULE_CHECKS, type RuleCheck } from "@/core/spec/entity.ts";
 
 export function Rules() {
   const [filter, setFilter] = useState("");
