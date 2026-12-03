@@ -1107,6 +1107,11 @@ auth library. _Checked by: review._
 issue, and **when it can be removed**. Check that criterion on every update of the
 patched package. Never drop a patch without checking it. _Checked by: review._
 
+- A version override is a patch too, without a file: `overrides` in
+  `package.json`, or `[patch]` in `Cargo.toml`. It gets an entry in
+  `patches/RATIONALE.md` the same way, typically to pull a security fix into a
+  dependency that pins an older version.
+
 **REPO-3. Versions follow semver**, for every artifact that's released: apps,
 servers and libs. _Checked by: review._
 

@@ -18,6 +18,10 @@ All notable changes to Ordo and its site. The format follows
 
 ### Changed
 
+- REPO-2: version overrides (`overrides` in `package.json`, `[patch]` in
+  `Cargo.toml`) count as patches, so each one is listed in
+  `patches/RATIONALE.md` with when it can be removed. The template shows an
+  override entry.
 - AGENT-2: tool folders are no longer symlinks to `.agents/rules/`. Git checks
   symlinks out as plain files on Windows by default, and tools read different
   rule formats. `CLAUDE.md` now imports `AGENTS.md` and the always-on rules
