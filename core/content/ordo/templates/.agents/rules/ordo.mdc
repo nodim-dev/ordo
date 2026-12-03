@@ -4,7 +4,7 @@ alwaysApply: true
 ---
 # Ordo
 
-This project follows **Ordo <version> + <extensions>**. The rules are in
+This project follows **`ordo@<version>+<extension>…`**. The rules are in
 `docs/ordo/` (core in `ORDO.md`, extensions in `ext/`). Rule IDs in these files
 (`LAYER-1`, `SERV-2`, `TS-4`) refer to them.
 

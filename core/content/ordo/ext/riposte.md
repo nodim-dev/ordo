@@ -14,7 +14,7 @@ Reference: the Riposte README, next to the library's source.
 
 ## Client
 
-**RP-1. One wiring module (CLNT-6).** `client/src/riposte.ts` creates the client
+**RIPOSTE-1. One wiring module (CLNT-6).** `client/src/riposte.ts` creates the client
 with `createRiposteClient({ fetch?, onError, onUnexpectedError })` and exports
 `riposte`, `createFetcher` and `createMutator`. The rest of the app imports from
 there. *Checked by: review.*
@@ -24,11 +24,11 @@ there. *Checked by: review.*
   rejects once `init.signal` aborts, with the signal's reason. Tests pass a fake
   `fetch` here (TEST-4) instead of stubbing the global.
 - `onError` receives a `RiposteError` (`status`, `code`, `body`) for a failed
-  request with an RP-6 error body; the UI picks its text by `code` (CLNT-5).
+  request with an RIPOSTE-6 error body; the UI picks its text by `code` (CLNT-5).
   `onUnexpectedError` receives everything else: network failures, error
   responses without a `code`, decoding errors.
 
-**RP-2. Fetchers and mutators live in `client/src/state/<domain>/` (CLNT-4).**
+**RIPOSTE-2. Fetchers and mutators live in `client/src/state/<domain>/` (CLNT-4).**
 *Checked by: review.*
 - Fetchers are named as stores (`$widgets`). The cache key is the request (path +
   query). A fetcher waits while any query value is empty.
@@ -37,33 +37,33 @@ there. *Checked by: review.*
   `confirmed`.
 - Revalidation is explicit (CLNT-4): on mount, after mutations, or `refetch()`.
 
-**RP-3. Requests are strings:** `"METHOD /path/:param"`, or a bare path for `GET`.
+**RIPOSTE-3. Requests are strings:** `"METHOD /path/:param"`, or a bare path for `GET`.
 `:param` segments are filled from `input` and checked at compile time. The other
 fields become the JSON body, or the query string for `GET` and `DELETE`.
 *Checked by: type.*
 
-**RP-4. Schemas come from `core` (CORE-3).** The request schema is `expects` and the
+**RIPOSTE-4. Schemas come from `core` (CORE-3).** The request schema is `expects` and the
 response schema is `returns`. Codecs (Zod `z.codec`) turn wire JSON into app types
 such as `Temporal.PlainDate`. Schemas live in `core/src/<domain>/`, not under
 `server/api`. *Checked by: type.*
 
 ## Server (requires `ts`)
 
-**RP-5. Handlers use the helpers** from one server wiring module that calls
+**RIPOSTE-5. Handlers use the helpers** from one server wiring module that calls
 `createRiposte<ApiErrorCode>()`. *Checked by: type, review.*
 - `ApiErrorCode` is the union of the API's error codes, an `as const` enum in
   `core` (CORE-2), so a mistyped code fails the type check.
 - `error(status, code, message?)` or `error(status, { code, message?, fields? })`
   and `success(data, schema?)` return a `Response`.
 - `checkFields(data, Schema)` returns the parsed data, or a `400` with code
-  `invalid_fields` and `fields` (RP-6). A custom check names its field code with
+  `invalid_fields` and `fields` (RIPOSTE-6). A custom check names its field code with
   `params: { code }` (for example `refine(isFree, { params: { code: "name_taken" } })`).
 - The handler shape is SERV-2: `withAuth` → `checkFields` → access check →
   services → `success`.
 
 ## Wire format
 
-**RP-6. SERV-2's format.** *Checked by: type, test.*
+**RIPOSTE-6. SERV-2's format.** *Checked by: type, test.*
 - On success: the HTTP status plus the JSON resource (`204` without a body).
   There's no envelope, and the client derives success UX itself.
 - On error: a non-2xx status and `{ code, message?, fields? }`.
@@ -81,4 +81,4 @@ such as `Temporal.PlainDate`. Schemas live in `core/src/<domain>/`, not under
 - An error response without a `code` (a proxy's page, a crash) is not an API
   error: the client reports it as unexpected.
 
-Any server can speak this format; a non-TS server writes the same JSON (RS-5).
+Any server can speak this format; a non-TS server writes the same JSON (RUST-5).

@@ -1,5 +1,5 @@
 /**
- * A rule ID is a prefix, a hyphen and a number (`LAYER-1`, `RS-9`, `TAURI-2`).
+ * A rule ID is a prefix, a hyphen and a number (`LAYER-1`, `RUST-9`, `TAURI-2`).
  * A token only counts as a reference when a real rule uses its prefix, so
  * `P-256` or `SHA-256` are never mistaken for rule IDs.
  */
@@ -12,7 +12,7 @@ export type ReferenceToken = {
   kind: "rule" | "section";
 };
 
-/** The prefixes real rules use (`LAYER`, `RS`). */
+/** The prefixes real rules use (`LAYER`, `RUST`). */
 export type ReferencePrefixes = ReadonlySet<string>;
 
 export function getReferencePrefixes(ruleIds: Iterable<string>): ReferencePrefixes {

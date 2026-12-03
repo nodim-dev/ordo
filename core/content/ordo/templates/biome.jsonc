@@ -3,7 +3,7 @@
 // - Paths assume one client app (`client/src/`) and a TS server (`server/src/`).
 //   With several apps (§2), repeat the client overrides per `client/<app>/src/`
 //   and add `client/shared/src/`. With a Rust server, delete the server overrides
-//   and keep the client and core ones; the crates enforce the server layers (RS-1).
+//   and keep the client and core ones; the crates enforce the server layers (RUST-1).
 // - Cross-layer imports use the path aliases (`@/client/…`, `@/core/…`,
 //   `@/server/…`). The `../**/<layer>` patterns catch relative imports that
 //   leave a layer.

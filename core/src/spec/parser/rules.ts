@@ -223,7 +223,7 @@ function getOpinionTitle(blockquote: Blockquote): { title: string; ruleId: strin
   const strong = paragraph.children[0];
   if (strong?.type !== "strong") return null;
   const text = toPlainText(strong);
-  const match = /^Opinion(?:\s*\(([A-Z]+-\d+|[A-Z]\d+)\))?:\s*(.*)$/.exec(text);
+  const match = /^Opinion(?:\s*\(([A-Z]+-\d+)\))?:\s*(.*)$/.exec(text);
   if (!match) return null;
   const title = cleanTitle(match[2] ?? "");
   return { title: title.charAt(0).toUpperCase() + title.slice(1), ruleId: match[1] ?? null };

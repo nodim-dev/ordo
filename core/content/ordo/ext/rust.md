@@ -10,7 +10,7 @@ idioms for the module-shape rules.
 
 ## Layout
 
-**RS-1. A cargo workspace with one crate per layer.** _Checked by: lint._
+**RUST-1. A cargo workspace with one crate per layer.** _Checked by: lint._
 
 ```
 server/
@@ -24,7 +24,7 @@ server/
     services/               # <app>-services: services + the root (SERV-1)
     api/                    # <app>-api: axum Router, handlers, error mapping
     lib/<name>/             # portable libs, one crate each (LIB-1)
-    contracts-gen/          # dev tool: exports TS contracts for the client (RS-6, `tools/` in §2)
+    contracts-gen/          # dev tool: exports TS contracts for the client (RUST-6, `tools/` in §2)
   bins/
     server/                 # main.rs: config → services → api → serve
 ```
@@ -43,7 +43,7 @@ server/
 
 ## Module shape
 
-**RS-2. MOD-1 in Rust:** a struct with private fields and a `new(deps)`
+**RUST-2. MOD-1 in Rust:** a struct with private fields and a `new(deps)`
 constructor. It holds its dependencies and exposes capabilities as methods.
 _Checked by: review._
 
@@ -67,7 +67,7 @@ impl FeaturePlansService {
 - Async trait methods behind `dyn` use `async-trait` until the language supports
   that natively.
 
-**RS-3. MOD-4 in Rust: follow Rust's naming conventions.** The module path is
+**RUST-3. MOD-4 in Rust: follow Rust's naming conventions.** The module path is
 part of the name, so the concept is spelled by **path + item** together.
 _Checked by: review._
 
@@ -81,12 +81,12 @@ _Checked by: review._
 - Clippy's pedantic `module_name_repetitions` lint stays off, because
   `user::UserRepo` is fine.
 
-**RS-4. MOD-3 in Rust: the crate root is the manifest.** `lib.rs` declares the
+**RUST-4. MOD-3 in Rust: the crate root is the manifest.** `lib.rs` declares the
 modules and is the only place where `pub use` shapes the crate's public API. Nested
 modules don't re-export as hubs, and there are no glob re-exports (`pub use x::*`).
 Internals are `pub(crate)` by default. _Checked by: review._
 
-**RS-5. Errors carry stable codes (SERV-2, CLNT-5).**
+**RUST-5. Errors carry stable codes (SERV-2, CLNT-5).**
 _Checked by: lint, review._
 
 - Each lib or service crate defines its own error enums with `thiserror`.
@@ -99,7 +99,7 @@ _Checked by: lint, review._
 
 ## Contracts and domain types
 
-**RS-6. CORE-3 in Rust: Rust types are the source.** _Checked by: type, check._
+**RUST-6. CORE-3 in Rust: Rust types are the source.** _Checked by: type, check._
 
 - Wire types live in `core` and derive `serde::{Serialize, Deserialize}` and
   `specta::Type`.
@@ -116,7 +116,7 @@ _Checked by: lint, review._
 > client in sync without maintaining a third definition. _Cost:_ the client only
 > sees contract changes after regeneration, which is why CI checks for drift.
 
-**RS-7. CORE-4 in Rust:** _Checked by: review._
+**RUST-7. CORE-4 in Rust:** _Checked by: review._
 
 - **Time:** `jiff` (`Timestamp`, `civil::Date`, `Zoned`). It's modelled on
   Temporal, so types match the client one to one.
@@ -127,7 +127,7 @@ _Checked by: lint, review._
 
 ## Server
 
-**RS-8. HTTP: tokio + axum + tower.** _Checked by: test, review._
+**RUST-8. HTTP: tokio + axum + tower.** _Checked by: test, review._
 
 - A handler is: an auth extractor (the `withAuth` binding, which yields the
   principal), a validated input, access checks, service calls, then a response
@@ -138,7 +138,7 @@ _Checked by: lint, review._
   `tower-http`: request body size, concurrent requests, request and header-read
   timeouts, and open connections.
 
-**RS-9. DB: SERV-5's SQL-first path, with sqlx for SQLite and Postgres.**
+**RUST-9. DB: SERV-5's SQL-first path, with sqlx for SQLite and Postgres.**
 _Checked by: type, check._
 
 - Migrations are ordered SQL files in `crates/db/migrations/` (`sqlx migrate add`),
@@ -179,14 +179,14 @@ _Checked by: type, check._
 > migrations are written by hand, so expand/contract (SERV-5) needs more
 > discipline in review.
 
-**RS-10. Config (LAYER-3):** the `config` crate is the only reader of env vars, CLI
+**RUST-10. Config (LAYER-3):** the `config` crate is the only reader of env vars, CLI
 arguments (`clap`) and config files. It returns a typed `AppConfig`. Secrets never
 appear in logs or `Debug` output; wrap them (for example with `secrecy`).
 _Checked by: lint, type._
 
 ## Tests
 
-**RS-11. §10 in Rust:** _Checked by: review._
+**RUST-11. §10 in Rust:** _Checked by: review._
 
 - **Unit tests** go in `#[cfg(test)] mod tests` in the same file (TEST-6).
   **Integration tests** go in the crate's `tests/` folder.
@@ -199,26 +199,26 @@ _Checked by: lint, type._
 - **Clock and randomness** are injected through traits (`Clock`, `IdSource`)
   (TEST-5).
 
-**RS-12. Tooling:** _Checked by: lint._
+**RUST-12. Tooling:** _Checked by: lint._
 
 - `rustfmt`, plus `clippy` with `-D warnings`
 - `cargo test` in CI
 - edition 2024, with the toolchain pinned in `rust-toolchain.toml`
 - start from `templates/Cargo.toml` (workspace lints) and `templates/clippy.toml`:
-  env only in the config crate (RS-10), no `println!` outside the CLI's output
-  (RS-17), and no `unwrap()` / `expect()` outside tests (RS-5). A crate that's
+  env only in the config crate (RUST-10), no `println!` outside the CLI's output
+  (RUST-17), and no `unwrap()` / `expect()` outside tests (RUST-5). A crate that's
   allowed one of these says so at its root, with the rule ID.
 
 ## Libs
 
-**RS-13. LIB-3 in Rust:** a product lib is one `Lib::new(config)` constructor. It
+**RUST-13. LIB-3 in Rust:** a product lib is one `Lib::new(config)` constructor. It
 exposes its routes as `fn router(&self) -> axum::Router`, which the app nests under
 its base path. Adapters are traits, callbacks are `Arc<dyn Fn ...>` or small
 traits, and the lib owns no app concepts (LIB-4). _Checked by: review._
 
 ## Copy
 
-**RS-14. CLNT-5 in Rust:** _Checked by: test._
+**RUST-14. CLNT-5 in Rust:** _Checked by: test._
 
 - Server-originated text (email, push, PDFs) is rendered with `fluent-bundle`
   from the same `core/copy/<locale>/<domain>.ftl` files the client uses. They're
@@ -229,7 +229,7 @@ traits, and the lib owns no app concepts (LIB-4). _Checked by: review._
 
 ## Running on customers' machines
 
-**RS-15. A headless server is a plain binary, no Tauri.** `bins/server` builds
+**RUST-15. A headless server is a plain binary, no Tauri.** `bins/server` builds
 without GUI dependencies. _Checked by: review._
 
 - **CLI (SERV-8):** `clap` subcommands. `serve` runs the server. Admin tasks
@@ -239,11 +239,11 @@ without GUI dependencies. _Checked by: review._
   process, and as a Windows service through a small adapter (`windows-service`).
   Logs go to stdout/stderr or the OS log, never only to a file next to the binary.
 - **Data folder:** one per installation, from the platform's conventions
-  (`directories`), overridable with a CLI flag. The config crate (RS-10) reads the
+  (`directories`), overridable with a CLI flag. The config crate (RUST-10) reads the
   config file from there.
 - **Self-update** (if offered) only installs signed builds (LAN-11).
 
-**RS-16. `lan` in Rust.** _Checked by: test, review._
+**RUST-16. `lan` in Rust.** _Checked by: test, review._
 
 - **TLS:** `rustls`, with the self-signed certificate generated by `rcgen`
   (LAN-4).
@@ -261,11 +261,11 @@ without GUI dependencies. _Checked by: review._
   in-process (TAURI-8).
 - Signature checks are a `tower` layer on the LAN router, so a handler can't
   forget them. The layer puts the verified device into request extensions for the
-  auth extractor (RS-8).
+  auth extractor (RUST-8).
 
 ## Logging
 
-**RS-17. Logging (§11):** `tracing` with a JSON `tracing-subscriber` in
+**RUST-17. Logging (§11):** `tracing` with a JSON `tracing-subscriber` in
 production. `tower-http`'s request-ID layers create and return the ID (LOG-2), and a
 span per request carries it, with the principal's ID added by the auth extractor.
 Never `println!` outside the CLI's own output. _Checked by: lint, review._

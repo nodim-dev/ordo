@@ -5,12 +5,12 @@ alwaysApply: false
 ---
 # Rust
 
-- One crate per layer; each `Cargo.toml` follows §3 (RS-1).
-- Structs with `new(deps)`, `Arc<dyn Trait>` for dependencies (RS-2). Rust naming:
-  `billing::FeaturePlansService`, no `mod.rs` (RS-3). `lib.rs` is the manifest
-  (RS-4).
-- Errors are `thiserror` enums with stable codes; `anyhow` only in binaries (RS-5).
+- One crate per layer; each `Cargo.toml` follows §3 (RUST-1).
+- Structs with `new(deps)`, `Arc<dyn Trait>` for dependencies (RUST-2). Rust naming:
+  `billing::FeaturePlansService`, no `mod.rs` (RUST-3). `lib.rs` is the manifest
+  (RUST-4).
+- Errors are `thiserror` enums with stable codes; `anyhow` only in binaries (RUST-5).
 - Wire types derive `specta::Type`. After changing them, regenerate the TS
-  contracts and commit the output (RS-6).
-- sqlx with checked queries. Refresh `.sqlx/` with `cargo sqlx prepare` (RS-9).
-- `tracing` for logs, never `println!` outside CLI output (RS-17).
+  contracts and commit the output (RUST-6).
+- sqlx with checked queries. Refresh `.sqlx/` with `cargo sqlx prepare` (RUST-9).
+- `tracing` for logs, never `println!` outside CLI output (RUST-17).

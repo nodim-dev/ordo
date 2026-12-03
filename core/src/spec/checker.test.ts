@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { checkSpec } from "./checker.ts";
 import { buildContentFiles } from "./entity.fixture.ts";
+import type { Problem, Spec } from "./entity.ts";
 import { parseSpec } from "./parser/index.ts";
 
 describe("checkSpec", () => {
@@ -32,4 +33,50 @@ describe("checkSpec", () => {
     expect(messages).toContainEqual('Extension "delta" is missing from the extension table.');
     expect(messages).toContainEqual('The extension table lists "beta", which has no file.');
   });
+
+  it("reports extension rules that don't use the extension's name as prefix", () => {
+    const spec = parseSpec(
+      buildContentFiles({
+        "ext/beta.md":
+          "# Ordo extension: `beta`\n\n**BETA-1.** Fine. *Checked by: review.*\n\n**GAMMA-1.** Wrong. *Checked by: review.*\n",
+      }),
+    );
+    expect(messagesOf(spec, "rule-prefix")).toEqual([
+      'Rule GAMMA-1 in extension "beta" must use the prefix BETA.',
+    ]);
+  });
+
+  it("reports extension names that aren't one lowercase word, or collide with core", () => {
+    const files = buildContentFiles();
+    files.push(
+      {
+        path: "ext/layer.md",
+        text: "# Ordo extension: `layer`\n\n**LAYER-9.** X. *Checked by: review.*\n",
+      },
+      { path: "ext/b2.md", text: "# Ordo extension: `b2`\n" },
+    );
+    expect(messagesOf(parseSpec(files), "extension-name")).toEqual([
+      'Extension "layer" collides with core\'s LAYER prefix.',
+      'Extension "b2" must be named with one lowercase word, letters only.',
+    ]);
+  });
+
+  it("reports core sections that mix prefixes or share one", () => {
+    const core = buildContentFiles().find((file) => file.path === "ORDO.md")?.text ?? "";
+    const spec = parseSpec(
+      buildContentFiles({
+        "ORDO.md": core.replace("**LAYER-2. Edges are thin.**", "**PRIN-9. Edges are thin.**"),
+      }),
+    );
+    expect(messagesOf(spec, "rule-prefix")).toEqual([
+      'Section "Layers" mixes rule prefixes: LAYER, PRIN.',
+      'Sections "Principles" and "Layers" both use the prefix PRIN.',
+    ]);
+  });
 });
+
+function messagesOf(spec: Spec, kind: Problem["kind"]): string[] {
+  return checkSpec(spec)
+    .filter((problem) => problem.kind === kind)
+    .map((problem) => problem.message);
+}

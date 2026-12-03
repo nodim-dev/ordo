@@ -18,6 +18,21 @@ All notable changes to Ordo and its site. The format follows
 
 ### Changed
 
+- **Extension rule IDs use the extension's name.** An extension's prefix is its
+  file name in uppercase, so `rust` and `riposte` change; numbers stay the same:
+
+  | 0.1      | 0.2           |
+  | -------- | ------------- |
+  | `RS-<n>` | `RUST-<n>`    |
+  | `RP-<n>` | `RIPOSTE-<n>` |
+
+  Rule anchors on the site change with them (`#rs-12` is now `#rust-12`).
+  Extension names are one lowercase word, letters only, and not a core prefix.
+  The content check enforces the prefixes and names, and that each core section
+  has its own prefix.
+- **The declaration is one token:** `ordo@<major.minor>`, then `+<extension>`
+  for each extension in alphabetical order, for example `ordo@0.2+riposte+ts`
+  (was "Ordo 0.1 + ts + riposte"). Extensions share core's version.
 - STACK-5: object shapes are `type` aliases, not `interface`, so they look like
   the inferred and union types around them, can't merge by accident, and fit
   `Record<string, …>`. `interface` stays for augmenting a library's types.
@@ -52,9 +67,9 @@ All notable changes to Ordo and its site. The format follows
   `test/` folders move their files there.
 - Riposte (`ext/riposte.md`) closes its two declared gaps. The client takes a
   `fetch` option, so a Tauri app sends requests through its `api_request` bridge
-  and tests pass a fake `fetch` (RP-1). Error bodies carry a stable `code`, with
+  and tests pass a fake `fetch` (RIPOSTE-1). Error bodies carry a stable `code`, with
   `message` for developers only; the server helpers take the app's union of error
-  codes (RP-5). RP-6 now spells out the field errors: a code and wording params
+  codes (RIPOSTE-5). RIPOSTE-6 now spells out the field errors: a code and wording params
   per field, never the user's input. The "Gaps in Riposte today" section is gone.
 
 ## [0.1.1] - 2026-11-30

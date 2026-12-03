@@ -5,7 +5,7 @@ import type { Problem, Spec } from "./entity.ts";
  * references, duplicate rules), plus checks across documents.
  */
 export function checkSpec(spec: Spec): Problem[] {
-  const problems = [...spec.problems];
+  const problems = [...spec.problems, ...checkRulePrefixes(spec)];
   const extensions = spec.documents.flatMap((document) =>
     document.extension ? [document.extension] : [],
   );
@@ -41,5 +41,69 @@ export function checkSpec(spec: Spec): Problem[] {
     });
   }
 
+  return problems;
+}
+
+/**
+ * Core rules use one prefix per section, and no two sections share one. An
+ * extension is named with one lowercase word that isn't a core prefix, and its
+ * rules use that name in uppercase (`ext/rust.md` → `RUST-1`).
+ */
+function checkRulePrefixes(spec: Spec): Problem[] {
+  const problems: Problem[] = [];
+  const prefixOf = (ruleId: string) => ruleId.slice(0, ruleId.lastIndexOf("-"));
+
+  const sectionOfPrefix = new Map<string, string>();
+  for (const document of spec.documents.filter((item) => item.kind === "core")) {
+    for (const section of document.sections) {
+      const prefixes = new Set(section.ruleIds.map(prefixOf));
+      if (prefixes.size > 1) {
+        problems.push({
+          kind: "rule-prefix",
+          path: document.path,
+          message: `Section "${section.title}" mixes rule prefixes: ${[...prefixes].join(", ")}.`,
+        });
+      }
+      for (const prefix of prefixes) {
+        const other = sectionOfPrefix.get(prefix);
+        if (other && other !== section.title) {
+          problems.push({
+            kind: "rule-prefix",
+            path: document.path,
+            message: `Sections "${other}" and "${section.title}" both use the prefix ${prefix}.`,
+          });
+        }
+        sectionOfPrefix.set(prefix, section.title);
+      }
+    }
+  }
+
+  for (const document of spec.documents) {
+    if (document.kind !== "extension") continue;
+    // From the path, so a file whose header can't be read is still checked.
+    const name = /^ext\/(.+)\.md$/.exec(document.path)?.[1] ?? document.path;
+    const prefix = name.toUpperCase();
+    if (!/^[a-z]+$/.test(name)) {
+      problems.push({
+        kind: "extension-name",
+        path: document.path,
+        message: `Extension "${name}" must be named with one lowercase word, letters only.`,
+      });
+    } else if (sectionOfPrefix.has(prefix)) {
+      problems.push({
+        kind: "extension-name",
+        path: document.path,
+        message: `Extension "${name}" collides with core's ${prefix} prefix.`,
+      });
+    }
+    for (const rule of spec.rules.filter((item) => item.documentId === document.id)) {
+      if (prefixOf(rule.id) === prefix) continue;
+      problems.push({
+        kind: "rule-prefix",
+        path: document.path,
+        message: `Rule ${rule.id} in extension "${name}" must use the prefix ${prefix}.`,
+      });
+    }
+  }
   return problems;
 }

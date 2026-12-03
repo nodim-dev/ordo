@@ -65,8 +65,9 @@ Work out, from what you found, and ask only about what you couldn't:
 7. Domains: the main concepts (`user`, `billing`, …), in English (MOD-7).
 8. Locales for user-facing copy, and the default one.
 
-Then show the user the declaration, for example "Ordo 0.1 + rust + lan + tauri",
-with one line per extension saying why it applies. Wait for a yes before writing
+Then show the user the declaration, for example `ordo@0.2+lan+rust+tauri`
+(extensions in alphabetical order), with one line per extension saying why it
+applies. Wait for a yes before writing
 anything.
 
 ## 3. Vendor Ordo
@@ -90,7 +91,7 @@ From `templates/`:
   - Copy the core rule files, and the `ext-*.mdc` files for the declared
     extensions only.
   - Set every `globs` value to the target's real paths. For a Rust server, the
-    `server.mdc` and `db.mdc` globs point at the crates (RS-1).
+    `server.mdc` and `db.mdc` globs point at the crates (RUST-1).
   - Replace every `<placeholder>` in them.
 - **Existing rule files:** sort each one into one of three groups:
   - **covered by Ordo:** remove it, because the starter set cites the rule instead
@@ -143,7 +144,7 @@ Create the layout from §2 and the declared extensions. Don't write business
 features, just enough to prove the wiring works end to end:
 
 - **Folders:** every layer folder from §2, plus the extension's layout (the Rust
-  workspace from RS-1, `desktop/` from TAURI-1, and so on).
+  workspace from RUST-1, `desktop/` from TAURI-1, and so on).
 - **Domain:** one example domain that goes through every layer: a `core` entity,
   a repo, a service, an endpoint, a fetcher and a view, with a test at each layer
   (TEST-2). Name it after a real domain of the product, not `example`.
@@ -156,7 +157,7 @@ features, just enough to prove the wiring works end to end:
   - `biome.jsonc`, `tools/biome/` and `tools/check-names.ts` from the templates
     (STACK-7), with `bun tools/check-names.ts` in the `check` script. For a Rust
     server, the workspace lints from `templates/Cargo.toml` and
-    `templates/clippy.toml` (RS-12)
+    `templates/clippy.toml` (RUST-12)
   - Vite with the `/api` proxy, and Vitest with a plain project and a happy-dom
     project (STACK-4)
 - **Config:** `client/src/config.ts` with public config, and the server's one env

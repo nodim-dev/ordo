@@ -20,8 +20,8 @@ need no copyright notice or attribution.
 | `biome.jsonc`                | Biome with the §3 layer table, core purity and module shape (STACK-7)                                                                        |
 | `tools/biome/*.grit`         | Biome plugins for what Biome has no rule for: classes, function style, env, core's clock, fakes and fixtures only in tests (STACK-7, TEST-6) |
 | `tools/check-names.ts`       | the MOD-4, MOD-8 and TEST-6 name check, with its test; add `bun tools/check-names.ts` to `check`                                             |
-| `Cargo.toml`                 | Rust server: the workspace with its lints (RS-1, RS-12)                                                                                      |
-| `clippy.toml`                | Rust server: env, printing and panics (RS-5, RS-10, RS-17)                                                                                   |
+| `Cargo.toml`                 | Rust server: the workspace with its lints (RUST-1, RUST-12)                                                                                  |
+| `clippy.toml`                | Rust server: env, printing and panics (RUST-5, RUST-10, RUST-17)                                                                             |
 
 ## With an agent
 
@@ -60,7 +60,7 @@ The steps below are what the agent does, if you'd rather do it by hand.
    `.agents/rules/` file. No symlinks: they break on Windows checkouts.
 5. **Existing codebase:** also create `docs/ordo-adoption.md` with the list of
    deviations to fix (§16), and link it from `AGENTS.md`.
-6. **Turn on the checks** (STACK-7, RS-12). Copy `biome.jsonc` and `tools/`, and for
+6. **Turn on the checks** (STACK-7, RUST-12). Copy `biome.jsonc` and `tools/`, and for
    a Rust server `clippy.toml` and the lints from `Cargo.toml`. Fit the paths to the
    project, and delete the overrides for layers it doesn't have. A new project runs
    them in `check` from the start. An existing codebase runs them once, puts what

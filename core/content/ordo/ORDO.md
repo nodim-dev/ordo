@@ -22,8 +22,8 @@ platform.
 - **Existing project:** follow [Adopting Ordo in an existing codebase](#16-adopting-ordo-in-an-existing-codebase).
 - **Agents:** every rule has an ID (`LAYER-1`, `SERV-3`, …). The prefix names
   the section in core (`PRIN`, `LAYER`, `CORE`, `LIB`, `SERV`, `CLNT`, `MOD`,
-  `STACK`, `TEST`, `LOG`, `SEC`, `REPO`, `AGENT`) and the extension otherwise
-  (`TS-4`). A rule file may say "follows Ordo LAYER-1 to LAYER-4" and
+  `STACK`, `TEST`, `LOG`, `SEC`, `REPO`, `AGENT`), and for an extension it's the
+  extension's name in uppercase (`ts` → `TS-4`, `rust` → `RUST-12`). A rule file may say "follows Ordo LAYER-1 to LAYER-4" and
   only list the project-specific parts.
 
 Rules use **must** for hard boundaries. Everything else is a default you can break
@@ -60,11 +60,16 @@ when you have a reason, and you write that reason down.
 | [`lan`](ext/lan.md)         | capability      | —                                | servers on a local network: pinned TLS, pairing, signed requests, admin |
 | [`riposte`](ext/riposte.md) | library         | client; `ts` for the server half | the Riposte API client and server helpers                               |
 
-- A project declares what it follows in `AGENTS.md`, for example
-  "Ordo 0.1 + ts + riposte" or "Ordo 0.1 + rust + lan + tauri". Agents load exactly
-  those files.
+- A project declares what it follows in `AGENTS.md`, as one token with no
+  spaces: `ordo@<major.minor>`, then `+<extension>` for each extension, in
+  alphabetical order. For example `ordo@0.2+riposte+ts` or
+  `ordo@0.2+lan+rust+tauri`. Agents load exactly those files. Extensions share
+  core's version, so the one version covers them all.
+- An extension's name is its file name (`ext/rust.md` is `rust`): one lowercase
+  word, letters only, and not one of core's prefixes. Its rules use the name in
+  uppercase as their prefix (`RUST-1`).
 - An extension **binds** core rules to idioms ("MOD-1 in Rust: …") and may add
-  rules with its own prefix (`TS-1`, `RS-1`, `TAURI-1`). It may tighten a core rule,
+  rules with its own prefix (`TS-1`, `RUST-1`, `TAURI-1`). It may tighten a core rule,
   but never contradicts one. If an extension needs to contradict core, core is wrong
   or too specific, and core gets fixed.
 - An extension lists what it requires. Opinion callouts work the same way as here.
@@ -915,7 +920,7 @@ turned off can say why). ESLint and Prettier aren't used. _Checked by: lint._
 - Type errors are caught by `tsc --noEmit`, not by the linter. Both run in every
   check (AGENT-5).
 - Every language keeps one formatter and one linter in CI. Rust uses rustfmt and
-  clippy (RS-12).
+  clippy (RUST-12).
 
 > **Opinion: one tool, few plugins.** ESLint and Prettier are two tools with two
 > configs, and their plugins often lag behind major versions, which turns routine

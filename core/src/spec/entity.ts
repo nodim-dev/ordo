@@ -103,6 +103,8 @@ export const PROBLEM_KINDS = [
   "extension-table",
   "missing-check",
   "unknown-check",
+  "rule-prefix",
+  "extension-name",
 ] as const;
 export type ProblemKind = (typeof PROBLEM_KINDS)[number];
 

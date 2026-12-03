@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { findReferenceTokens, getReferencePrefixes } from "./reference.ts";
 
 describe("findReferenceTokens", () => {
-  const prefixes = getReferencePrefixes(["LAYER-1", "SERV-2", "RS-9", "TAURI-2"]);
+  const prefixes = getReferencePrefixes(["LAYER-1", "SERV-2", "RUST-9", "TAURI-2"]);
 
   it("finds rule IDs whose prefix is used by a real rule, in the same form", () => {
-    const tokens = findReferenceTokens("See LAYER-1, RS-9 and TAURI-12 (SERV-3).", prefixes);
-    expect(tokens.map((token) => token.text)).toEqual(["LAYER-1", "RS-9", "TAURI-12", "SERV-3"]);
+    const tokens = findReferenceTokens("See LAYER-1, RUST-9 and TAURI-12 (SERV-3).", prefixes);
+    expect(tokens.map((token) => token.text)).toEqual(["LAYER-1", "RUST-9", "TAURI-12", "SERV-3"]);
   });
 
   it("ignores lookalikes: other prefixes, and known prefixes without a hyphen", () => {

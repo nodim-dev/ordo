@@ -47,9 +47,9 @@ client/                     # one client tree per app (core §2)
 core/
 server/                     # rust workspace (rust ext)
   crates/api/               #   the product API (served on the LAN)
-  crates/admin-api/         #   the admin API, never on the network (RS-16)
-  crates/lib/lan-pairing/   #   pairing + request signing, both sides (RS-16)
-  bins/server/              #   optional headless server (RS-15)
+  crates/admin-api/         #   the admin API, never on the network (RUST-16)
+  crates/lib/lan-pairing/   #   pairing + request signing, both sides (RUST-16)
+  bins/server/              #   optional headless server (RUST-15)
 desktop/                    # one Tauri app crate per app (Tauri's "src-tauri")
   <client-app>/
     src/
@@ -61,7 +61,7 @@ desktop/                    # one Tauri app crate per app (Tauri's "src-tauri")
     tauri.conf.json         #   frontendDist → the client app's build output
   <server-app>/
     src/
-      main.rs               #   config → services → serve api on the LAN (RS-16) → Tauri builder
+      main.rs               #   config → services → serve api on the LAN (RUST-16) → Tauri builder
       bridge.rs             #   api_request → admin-api in-process
       commands/<domain>.rs
     capabilities/
@@ -72,11 +72,11 @@ desktop/                    # one Tauri app crate per app (Tauri's "src-tauri")
   `tauri.conf.json` itself.
 - The cargo workspace moves to the repository root (`Cargo.toml` with members
   `server/crates/*`, `server/bins/*` and `desktop/*`), because the app crates
-  depend on server crates. RS-1's crate layout is unchanged otherwise.
+  depend on server crates. RUST-1's crate layout is unchanged otherwise.
 - **Dependencies follow the roles.** A client app crate depends on `core`,
   `lan-pairing` and other libs, never on `services`, `repos` or `db`. A server app
   crate depends on what `bins/server` does, plus `admin-api`. The compiler then
-  enforces TAURI-1 (RS-1).
+  enforces TAURI-1 (RUST-1).
 - A standalone app is one crate whose bridge calls `api` in-process, and which
   opens no port.
 
@@ -141,7 +141,7 @@ _Checked by: review._
 **TAURI-8. A server app is a LAN server (LAN-2) with a webview admin UI.**
 _Checked by: review._
 
-- It runs the same server code as the headless shape (RS-15, RS-16): the same
+- It runs the same server code as the headless shape (RUST-15, RUST-16): the same
   `api` on the LAN listener, and `admin-api` reached in-process through the bridge
   instead of on loopback.
 - It starts serving when it starts, keeps serving while its window is closed
@@ -155,7 +155,7 @@ _Checked by: review._
   secret lives on a server.
 
 **TAURI-10. Data and migrations.** The app that owns the database (a server app
-or a standalone app) follows LAN-11 and RS-9: back up, migrate at startup, refuse a
+or a standalone app) follows LAN-11 and RUST-9: back up, migrate at startup, refuse a
 newer schema. _Checked by: review._
 
 **TAURI-11. Updates are always signed** (the Tauri updater, with the public key in

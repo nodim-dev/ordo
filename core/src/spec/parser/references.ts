@@ -4,7 +4,7 @@ import { findReferenceTokens } from "../reference.ts";
 import type { LinkContext } from "./links.ts";
 import { isRuleLabel } from "./tree.ts";
 
-/** Replaces rule IDs (`LAYER-1`, `RS-9`) and `§3` in text with links. */
+/** Replaces rule IDs (`LAYER-1`, `RUST-9`) and `§3` in text with links. */
 export function insertReferences(tree: Root, path: string, context: LinkContext): void {
   const roots: { children: RootContent[] }[] = [tree];
   if (path === "ORDO.md") {

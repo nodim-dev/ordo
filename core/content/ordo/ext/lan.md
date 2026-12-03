@@ -9,7 +9,7 @@ CA-signed certificate or a public domain, so this extension defines how clients
 trust them, how they trust clients, and how they're administered.
 
 The rules here don't depend on the server language. Each server language
-extension says how to build them (for Rust: RS-15 and RS-16).
+extension says how to build them (for Rust: RUST-15 and RUST-16).
 
 ---
 
@@ -143,7 +143,7 @@ _Checked by: review._
   in a Tauri server app, and starts with the machine.
 - It owns its database: it backs it up and applies migrations at startup, and
   refuses a schema newer than it knows (no downgrades). The server language
-  extension says how (RS-9).
+  extension says how (RUST-9).
 - **Updates are signed.** The operator publishes update channels (AGENT-6). AGENT-6
   applies to publishing releases, not to customers' machines. LAN-7 covers servers
   and clients that update at different times.

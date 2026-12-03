@@ -5,5 +5,5 @@ alwaysApply: false
 ---
 # Riposte
 
-Follow Ordo `ext/riposte.md` (RP-1 to RP-6) for fetchers, mutators and handler
+Follow Ordo `ext/riposte.md` (RIPOSTE-1 to RIPOSTE-6) for fetchers, mutators and handler
 responses. Cache updates are explicit, either optimistic or confirmed.
