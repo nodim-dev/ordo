@@ -16,7 +16,7 @@ and is built from the same Markdown that agents read, so the two can't drift apa
 | Layer         | Path                                       | Notes                                                                                |
 | ------------- | ------------------------------------------ | ------------------------------------------------------------------------------------ |
 | Content       | `core/content/ordo/`                       | **the product**: `ORDO.md`, `ext/`, `templates/`, `bootstrap/`                       |
-| Core          | `core/src/spec/`                           | the parser (Markdown → spec), the checks, routes; pure (CORE-1)                      |
+| Core          | `core/src/spec/`                           | `parser/` (Markdown → spec), `checker.ts`, routes; pure (CORE-1)                     |
 | Views         | `client/src/views/`                        | route tree in `client/src/app.tsx`                                                   |
 | Components    | `client/src/components/{spec,nav,search}/` |                                                                                      |
 | State         | `client/src/state/{spec,settings,search}/` | the spec is a build-time virtual module                                              |

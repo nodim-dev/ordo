@@ -1,5 +1,5 @@
 import type { Plugin } from "vite";
-import { parseSpec } from "../core/src/spec/parse";
+import { parseSpec } from "../core/src/spec/parser";
 import { CONTENT_DIR, readContentFiles } from "./content";
 
 const MODULE_ID = "virtual:ordo/spec";

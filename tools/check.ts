@@ -1,5 +1,5 @@
-import { checkSpec } from "../core/src/spec/check";
-import { parseSpec } from "../core/src/spec/parse";
+import { checkSpec } from "../core/src/spec/checker";
+import { parseSpec } from "../core/src/spec/parser";
 import { readContentFiles } from "./content";
 
 /** Fails when the content has broken links, unknown rule references or other drift. */
