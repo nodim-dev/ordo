@@ -19,5 +19,5 @@ alwaysApply: false
 - A generic utility with one caller is inline (MOD-10). A second caller moves it
   to the narrowest `lib/`.
 - `function` declarations at module level, arrows inside (STACK-6).
-- Enums are `as const` arrays with a derived union (CORE-2). Schema types are
-  `z.infer`, never restated.
+- Enums are `as const` arrays with a derived union, never `enum` (CORE-2,
+  STACK-5). Schema types are `z.infer`, never restated.

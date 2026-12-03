@@ -51,8 +51,8 @@ such as `Temporal.PlainDate`. Schemas live in `core/src/<domain>/`, not under
 
 **RP-5. Handlers use the helpers** from one server wiring module that calls
 `createRiposte<ApiErrorCode>()`. *Checked by: type, review.*
-- `ApiErrorCode` is the union of the API's error codes, an enum in `core`
-  (CORE-2), so a mistyped code fails the type check.
+- `ApiErrorCode` is the union of the API's error codes, an `as const` enum in
+  `core` (CORE-2), so a mistyped code fails the type check.
 - `error(status, code, message?)` or `error(status, { code, message?, fields? })`
   and `success(data, schema?)` return a `Response`.
 - `checkFields(data, Schema)` returns the parsed data, or a `400` with code

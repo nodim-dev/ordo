@@ -21,6 +21,8 @@
       "style": {
         // MOD-4: named exports only.
         "noDefaultExport": "error",
+        // CORE-2, STACK-5: enums are `as const` arrays with a derived union.
+        "noEnum": "error",
         // LAYER-3: no env in a client-only project.
         "noProcessEnv": "error"
       },

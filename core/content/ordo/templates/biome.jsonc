@@ -32,6 +32,8 @@
       "style": {
         // MOD-4: named exports only, so a name is the same at every import site.
         "noDefaultExport": "error",
+        // CORE-2, STACK-5: enums are `as const` arrays with a derived union.
+        "noEnum": "error",
         // LAYER-3: env is read only in server/src/config.ts (allowed below).
         "noProcessEnv": "error"
       },

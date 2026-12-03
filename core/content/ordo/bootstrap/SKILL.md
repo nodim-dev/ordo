@@ -151,8 +151,8 @@ features, just enough to prove the wiring works end to end:
   numbers from Ordo or from memory.
   - `package.json` scripts: `dev`, `build`, `check` (format, lint, types, tests),
     `test` and `gen`
-  - `tsconfig.json`: strict, with the path aliases and
-    `allowImportingTsExtensions` (STACK-5)
+  - `tsconfig.json`: strict, with the path aliases,
+    `allowImportingTsExtensions` and `erasableSyntaxOnly` (STACK-5)
   - `biome.jsonc`, `tools/biome/` and `tools/check-names.ts` from the templates
     (STACK-7), with `bun tools/check-names.ts` in the `check` script. For a Rust
     server, the workspace lints from `templates/Cargo.toml` and

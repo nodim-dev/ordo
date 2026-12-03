@@ -315,7 +315,8 @@ _Checked by: lint, review._
 
 **CORE-2.** Entities and enums live in `core/<domain>/entity.*`. An enum is defined
 once and gives you both the runtime list of values and the type (in TS, an
-`as const` array plus a derived union; see STACK-5). _Checked by: review._
+`as const` array plus a derived union, never an `enum`; see STACK-5).
+_Checked by: review._
 
 **CORE-3. One source of truth per contract.** Wire contracts (request and response
 shapes, error codes) are defined once, and every other side uses that definition
@@ -837,12 +838,20 @@ developer machines and in CI. _Checked by: review._
   through a separate Vitest project (for example `client/**/*.test.tsx`).
 - TypeScript runs in strict mode. Typechecking is part of every check (AGENT-5).
 
-**STACK-5. TypeScript idioms** _Checked by: lint, review._
+**STACK-5. TypeScript idioms** _Checked by: lint, type, review._
 
 - **MOD-1 in TS: factories.** `createX(deps)` returns an object of capabilities.
   Private state and helpers are closures, and the type is
   `ReturnType<typeof createX>`.
-- **Enums (CORE-2):** an `as const` array, plus a union type derived from it.
+- **Enums (CORE-2):** an `as const` array, plus a union type derived from it:
+  `export const USER_ROLES = ["admin", "member"] as const;` and
+  `export type UserRole = (typeof USER_ROLES)[number];`. Zod takes the array
+  directly (`z.enum(USER_ROLES)`), so the list, the type and the schema share one
+  definition (CORE-3). Never the `enum` keyword.
+- **Only erasable TS syntax.** No `enum`, `namespace` or other TS syntax that
+  compiles to runtime code, so the code runs wherever types are only stripped
+  (Node's built-in TS support, for example). `tsconfig.json` sets
+  `erasableSyntaxOnly`, and Biome's `noEnum` gives a clearer message for enums.
 - **Schema types:** `z.infer<typeof Schema>`, inferred next to the schema, never
   restated.
 - **Named exports only** (MOD-4).
