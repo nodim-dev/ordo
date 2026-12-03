@@ -18,6 +18,11 @@ All notable changes to Ordo and its site. The format follows
 
 ### Changed
 
+- STACK-5: object shapes are `type` aliases, not `interface`, so they look like
+  the inferred and union types around them, can't merge by accident, and fit
+  `Record<string, …>`. `interface` stays for augmenting a library's types.
+  `templates/biome.jsonc` turns on `useConsistentTypeDefinitions` with
+  `"style": "type"`, and `tools/check-names.ts` follows it.
 - STACK-5 and CORE-2: an enum in TS is an `as const` array with a derived union,
   never the `enum` keyword, and TS code uses only erasable syntax (no `enum` or
   `namespace`), so it runs where types are only stripped. `tsconfig.json` sets

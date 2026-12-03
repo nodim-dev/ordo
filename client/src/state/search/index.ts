@@ -4,14 +4,14 @@ import { spec } from "@/client/state/spec/index.ts";
 export const SEARCH_RESULT_KINDS = ["rule", "section", "opinion", "page"] as const;
 export type SearchResultKind = (typeof SEARCH_RESULT_KINDS)[number];
 
-export interface SearchEntry {
+export type SearchEntry = {
   id: string;
   kind: SearchResultKind;
   label: string;
   title: string;
   text: string;
   route: string;
-}
+};
 
 let index: MiniSearch<SearchEntry> | null = null;
 let entries: Map<string, SearchEntry> | null = null;

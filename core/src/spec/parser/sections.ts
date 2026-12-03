@@ -7,10 +7,10 @@ import type { Draft } from "./documents.ts";
 import { getAnchor } from "./tree.ts";
 
 /** A core section while the spec is built: its metadata and its Markdown nodes. */
-export interface CoreSection {
+export type CoreSection = {
   section: Omit<Section, "body">;
   nodes: RootContent[];
-}
+};
 
 /** Splits core at its `##` headings. The part before the first one stays as the intro. */
 export function splitCoreSections(core: Draft): CoreSection[] {

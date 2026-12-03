@@ -23,6 +23,8 @@
         "noDefaultExport": "error",
         // CORE-2, STACK-5: enums are `as const` arrays with a derived union.
         "noEnum": "error",
+        // STACK-5: object shapes are `type` aliases, like inferred and union types.
+        "useConsistentTypeDefinitions": { "level": "error", "options": { "style": "type" } },
         // LAYER-3: no env in a client-only project.
         "noProcessEnv": "error"
       },

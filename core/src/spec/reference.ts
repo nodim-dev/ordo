@@ -5,12 +5,12 @@
  */
 const TOKEN_PATTERN = /\b[A-Z]+-\d+\b|§\d+/g;
 
-export interface ReferenceToken {
+export type ReferenceToken = {
   text: string;
   start: number;
   end: number;
   kind: "rule" | "section";
-}
+};
 
 /** The prefixes real rules use (`LAYER`, `RS`). */
 export type ReferencePrefixes = ReadonlySet<string>;

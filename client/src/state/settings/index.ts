@@ -7,7 +7,6 @@ export type Theme = (typeof THEMES)[number];
 export const OPINION_MODES = ["shown", "collapsed"] as const;
 export type OpinionMode = (typeof OPINION_MODES)[number];
 
-// A type, not an interface: persistentMap needs an index signature.
 export type Settings = {
   theme: Theme;
   opinions: OpinionMode;

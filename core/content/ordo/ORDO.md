@@ -651,8 +651,9 @@ repo, lib) is built by one constructor function that takes all its dependencies 
 arguments and returns its public capabilities. _Checked by: lint, review._
 
 - State and helpers stay private.
-- No inheritance hierarchies. Shared behavior comes from composition, or from an
-  interface that more than one implementation fulfils (adapters, fakes).
+- No inheritance hierarchies. Shared behavior comes from composition, or from a
+  contract (an interface, in the general sense) that more than one
+  implementation fulfils (adapters, fakes).
 - Each language binds this to its idiom: factories with closures in TS (STACK-5), a
   struct with `new(deps)` in Rust.
 
@@ -848,6 +849,12 @@ developer machines and in CI. _Checked by: review._
   `export type UserRole = (typeof USER_ROLES)[number];`. Zod takes the array
   directly (`z.enum(USER_ROLES)`), so the list, the type and the schema share one
   definition (CORE-3). Never the `enum` keyword.
+- **Object shapes are `type` aliases**, not `interface`: most types are aliases
+  anyway (`z.infer`, `ReturnType<typeof createX>`, unions), so every type has
+  one form. A `type` can't merge with a second declaration of the same name, and
+  it's assignable to `Record<string, …>`, which an `interface` isn't. Use
+  `interface` only to augment a library's types (`declare module`), with a
+  `biome-ignore` comment. Biome's `useConsistentTypeDefinitions` checks it.
 - **Only erasable TS syntax.** No `enum`, `namespace` or other TS syntax that
   compiles to runtime code, so the code runs wherever types are only stripped
   (Node's built-in TS support, for example). `tsconfig.json` sets

@@ -13,13 +13,13 @@ import { setProperties } from "./tree.ts";
 const markdown = unified().use(remarkParse).use(remarkGfm).use(remarkFrontmatter, ["yaml"]);
 
 /** Everything known about one Markdown file while the spec is being built. */
-export interface Draft {
+export type Draft = {
   document: Omit<SpecDocument, "body" | "sections">;
   tree: Root;
   /** Heading anchor → the core section anchor that contains it. */
   sectionOfAnchor: Map<string, string>;
   anchors: Set<string>;
-}
+};
 
 /**
  * Parses a page and takes its header apart: frontmatter, the `#` title, and the

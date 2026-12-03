@@ -6,14 +6,14 @@ import type { CoreSection } from "./sections.ts";
 import { walk } from "./tree.ts";
 
 /** What link and reference resolution needs to know about the whole spec. */
-export interface LinkContext {
+export type LinkContext = {
   drafts: Draft[];
   coreSections: CoreSection[];
   sources: SourceFile[];
   rulesById: Map<string, Rule>;
   prefixes: ReferencePrefixes;
   problems: Problem[];
-}
+};
 
 /** Turns links between content files into site routes, and reports the broken ones. */
 export function rewriteLinks(draft: Draft, context: LinkContext): void {

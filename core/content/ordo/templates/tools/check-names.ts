@@ -22,18 +22,18 @@ import { join, relative } from "node:path";
  * Tests and generated code are skipped. Run: `bun tools/check-names.ts`.
  */
 
-export interface SourceFile {
+export type SourceFile = {
   /** Relative to the project root, with `/` separators. */
   path: string;
   text: string;
-}
+};
 
-export interface NameProblem {
+export type NameProblem = {
   path: string;
   name: string;
   expected: string;
   rule: "MOD-4" | "MOD-8" | "TEST-6";
-}
+};
 
 const GRAB_BAG_NAMES = new Set(["utils", "util", "helpers", "helper", "common", "misc"]);
 

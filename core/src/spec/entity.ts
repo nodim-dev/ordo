@@ -1,23 +1,23 @@
 import type { Root as HastRoot } from "hast";
 
 /** A file under `core/content/ordo/`, with its path relative to that folder. */
-export interface ContentFile {
+export type ContentFile = {
   path: string;
   text: string;
-}
+};
 
 export const DOCUMENT_KINDS = ["core", "extension", "page"] as const;
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 
-export interface Heading {
+export type Heading = {
   depth: number;
   text: string;
   /** GitHub-compatible anchor, so links written for GitHub keep working. */
   anchor: string;
-}
+};
 
 /** A `##` section. Core sections are pages of their own; others are outline entries. */
-export interface Section {
+export type Section = {
   /** The section number in core (`3` for "## 3. Layers …"), if it has one. */
   number: number | null;
   title: string;
@@ -28,16 +28,16 @@ export interface Section {
   ruleIds: string[];
   /** Rendered body. Only filled for core sections. */
   body: HastRoot | null;
-}
+};
 
-export interface ExtensionMeta {
+export type ExtensionMeta = {
   name: string;
   kind: string;
   requires: string[];
   worksWith: string[];
-}
+};
 
-export interface SpecDocument {
+export type SpecDocument = {
   /** `core`, `ext/<name>`, or the path without `.md` for other pages. */
   id: string;
   kind: DocumentKind;
@@ -51,7 +51,7 @@ export interface SpecDocument {
   body: HastRoot;
   headings: Heading[];
   sections: Section[];
-}
+};
 
 /**
  * How a project checks a rule, from the rule's `*Checked by: …*` marker. Every
@@ -64,7 +64,7 @@ export function isRuleCheck(value: string): value is RuleCheck {
   return (RULE_CHECKS as readonly string[]).includes(value);
 }
 
-export interface Rule {
+export type Rule = {
   id: string;
   title: string;
   /** Empty for principles, which other rules make concrete. */
@@ -75,9 +75,9 @@ export interface Rule {
   sectionAnchor: string | null;
   anchor: string;
   route: string;
-}
+};
 
-export interface Opinion {
+export type Opinion = {
   title: string;
   /** The rule it explains: named in the title (`Opinion (PRIN-6)`), or the rule before it. */
   ruleId: string | null;
@@ -85,15 +85,15 @@ export interface Opinion {
   anchor: string;
   route: string;
   preview: string;
-}
+};
 
 /** A non-Markdown file shown as source, such as a template rule file. */
-export interface SourceFile {
+export type SourceFile = {
   path: string;
   route: string;
   text: string;
   language: string;
-}
+};
 
 export const PROBLEM_KINDS = [
   "duplicate-rule",
@@ -106,13 +106,13 @@ export const PROBLEM_KINDS = [
 ] as const;
 export type ProblemKind = (typeof PROBLEM_KINDS)[number];
 
-export interface Problem {
+export type Problem = {
   kind: ProblemKind;
   path: string;
   message: string;
-}
+};
 
-export interface Spec {
+export type Spec = {
   version: string | null;
   documents: SpecDocument[];
   rules: Rule[];
@@ -121,4 +121,4 @@ export interface Spec {
   /** Extension names linked from core's extension table. */
   listedExtensions: string[];
   problems: Problem[];
-}
+};
