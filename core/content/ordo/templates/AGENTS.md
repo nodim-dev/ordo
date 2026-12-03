@@ -75,6 +75,21 @@ run, after stating what they do and imply):
 
 Production releases follow [docs/operations/release.md](docs/operations/release.md).
 
+## Rule files
+
+Always-on rules (`ordo.mdc`, `agent-workflow.mdc`, `layers.mdc`) load through
+`CLAUDE.md`. Read the path-scoped ones before changing their paths (AGENT-2).
+<Keep the rows for the rule files you kept, with their real globs.>
+
+| Rule file                        | Paths                     |
+| -------------------------------- | ------------------------- |
+| `.agents/rules/client.mdc`       | `client/**`               |
+| `.agents/rules/server.mdc`       | `server/**`               |
+| `.agents/rules/db.mdc`           | <db and migrations paths> |
+| `.agents/rules/module-shape.mdc` | `**/*.ts`, `**/*.tsx`     |
+| `.agents/rules/tests.mdc`        | `**/*.test.*`             |
+| `.agents/rules/ext-<name>.mdc`   | <the extension's paths>   |
+
 ## Project-specific rules
 
 <Only what Ordo doesn't say. Link to the rule file for details.>

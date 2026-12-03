@@ -82,8 +82,10 @@ From `templates/`:
   sections that don't apply, and the template's HTML comments. For an existing
   codebase, keep the "being adopted" note. The map describes the code as it is
   today, not as Ordo wants it.
-- **`CLAUDE.md`:** the one-line pointer. If one exists with content, move the
-  content into `AGENTS.md` first.
+- **`CLAUDE.md`:** `@AGENTS.md` plus the always-on rule files, from the
+  template (AGENT-2). If one exists with content, move the content into
+  `AGENTS.md` first. Replace any symlinked rules folder (`.claude/`, `.cursor/`)
+  with stubs that point to `.agents/rules/`.
 - **`.agents/rules/`:**
   - Copy the core rule files, and the `ext-*.mdc` files for the declared
     extensions only.

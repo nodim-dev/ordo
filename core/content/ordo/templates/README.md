@@ -11,7 +11,7 @@ need no copyright notice or attribution.
 | File                         | For                                                                                                                                          |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `AGENTS.md`                  | the agent entry point (AGENT-1)                                                                                                              |
-| `CLAUDE.md`                  | a one-line pointer to `AGENTS.md`, for tools that look for it                                                                                |
+| `CLAUDE.md`                  | imports `AGENTS.md` and the always-on rules, for Claude Code (AGENT-2)                                                                       |
 | `.agents/rules/*.mdc`        | the starter rule set (AGENT-2)                                                                                                               |
 | `docs/operations/release.md` | the release checklist (REPO-5)                                                                                                               |
 | `docs/glossary.md`           | official domain terms kept in their own language (MOD-7)                                                                                     |
@@ -53,10 +53,11 @@ The steps below are what the agent does, if you'd rather do it by hand.
    - Add project rules next to them for things Ordo doesn't know (a critical
      pipeline, an invariant that's easy to break). Name them after the concern,
      not after Ordo.
-4. **Link the tool folders** (AGENT-2). Point each agent tool's rules folder at
-   `.agents/rules`, usually with a symlink. Check what file format and
-   frontmatter each tool expects; some need a different extension or field
-   names.
+4. **Point the tools at the rules** (AGENT-2). `CLAUDE.md` imports `AGENTS.md`
+   and the always-on rules; keep its list in step with the rule files you kept.
+   `AGENTS.md` lists the path-scoped rules. A tool that only reads its own rules
+   folder gets one stub per rule there, in its own format, pointing to the
+   `.agents/rules/` file. No symlinks: they break on Windows checkouts.
 5. **Existing codebase:** also create `docs/ordo-adoption.md` with the list of
    deviations to fix (§16), and link it from `AGENTS.md`.
 6. **Turn on the checks** (STACK-7, RS-12). Copy `biome.jsonc` and `tools/`, and for

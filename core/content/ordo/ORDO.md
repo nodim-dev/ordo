@@ -124,7 +124,7 @@ when you have a reason, and you write that reason down.
 
 ```
 .agents/                    # agent-facing rules, skills, scripts (tool-neutral)
-  rules/                    #   one concern per file; symlink to .claude/, .cursor/ as needed
+  rules/                    #   one concern per file; other tools refer to it (AGENT-2)
   skills/
 docs/                       # human-facing docs, also good for agents to ingest
   architecture/             #   layering, data flow, integrations
@@ -179,7 +179,7 @@ server/                     # code that runs on the server
     main.ts / worker.ts     # process entry points (fetch, queue, cron, …)
   ...                       # server build tooling and config
 tools/                      # dev tools: codegen, checks, scaffolding (no product data)
-AGENTS.md                   # agent entry point (CLAUDE.md is a symlink or one-line pointer)
+AGENTS.md                   # agent entry point (CLAUDE.md imports it, AGENT-2)
 README.md                   # human entry point
 ```
 
@@ -1182,8 +1182,21 @@ Point to code and rules instead of repeating them. _Checked by: review._
 
 **AGENT-2.** `.agents/rules/` holds one concern per file, with frontmatter that
 scopes it (`globs`, `alwaysApply`). Always-on rules stay short. Path-scoped rules
-can go deeper. Tool-specific folders (`.claude/`, `.cursor/`) are symlinks to it.
-_Checked by: review._
+can go deeper. It's the only copy of the rules: other tools get an entry point
+that refers to it. _Checked by: review._
+
+- **`AGENTS.md` lists the path-scoped rules** with the paths they cover, so every
+  tool that reads `AGENTS.md` finds them.
+- **A tool with imports imports them.** `CLAUDE.md` is `@AGENTS.md` plus one
+  `@.agents/rules/<file>.mdc` line per always-on rule. A new always-on rule is
+  added there too.
+- **A tool that needs its own rules folder gets stubs:** one short file per rule,
+  in the tool's own format and frontmatter, saying which `.agents/rules/` file to
+  follow. Stubs hold no rules themselves.
+- **No symlinks and no copies.** Git checks symlinks out as plain text files on
+  Windows unless Developer Mode and `core.symlinks` are on, and tools differ in
+  file extension and frontmatter (`globs` or `paths`), so a linked folder often
+  doesn't load anyway. A copy drifts.
 
 **AGENT-3.** Keep docs in sync. Any change to behavior, architecture or workflow
 updates `AGENTS.md`, rules, skills and `docs/` in the same change. Each task ends

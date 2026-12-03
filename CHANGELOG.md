@@ -16,6 +16,12 @@ All notable changes to Ordo and its site. The format follows
 
 ### Changed
 
+- AGENT-2: tool folders are no longer symlinks to `.agents/rules/`. Git checks
+  symlinks out as plain files on Windows by default, and tools read different
+  rule formats. `CLAUDE.md` now imports `AGENTS.md` and the always-on rules
+  (`@.agents/rules/ordo.mdc`, …), `AGENTS.md` lists the path-scoped rules, and a
+  tool that needs its own rules folder gets stub files that point to
+  `.agents/rules/`. The templates and the bootstrap skill follow.
 - TEST-6: fakes and fixtures sit next to the code they belong to, like tests, as
   `<file>.fake.*` and `<file>.fixture.*`. The module `test/` folders are gone:
   `repos/test/subscription.ts` is now `repos/subscription.fake.ts`. A new

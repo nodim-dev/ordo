@@ -6,12 +6,11 @@ are under "Deviations from Ordo" in `AGENTS.md`. Each item ships on its own.
 
 ## Agent rules
 
-- [ ] Claude Code doesn't load `.agents/rules/`: `CLAUDE.md` only points to
+- [x] Claude Code doesn't load `.agents/rules/`: `CLAUDE.md` only points to
       `AGENTS.md`, so the always-on rules (`ordo.mdc`, `agent-workflow.mdc`,
       `layers.mdc`) are never read automatically (AGENT-2). Fix: `CLAUDE.md`
       imports `AGENTS.md` and the always-on rules with `@` imports, and
-      `AGENTS.md` lists the path-scoped rules with their globs. Depends on the
-      open question below.
+      `AGENTS.md` lists the path-scoped rules with their globs.
 
 ## Structure and naming
 
@@ -37,10 +36,10 @@ are under "Deviations from Ordo" in `AGENTS.md`. Each item ships on its own.
 
 ## Open questions for Ordo
 
-- AGENT-2 says tool-specific folders (`.claude/`, `.cursor/`) are symlinks to
-  `.agents/rules/`. Git checks symlinks out as plain text files on Windows
-  without Developer Mode and `core.symlinks`, and the tools don't read the same
-  rule format (Cursor's `.mdc` with `globs`, Claude Code's `.md` with `paths`).
-  Proposal: tool entry points import or point to `.agents/rules/` instead
-  (`CLAUDE.md` with `@` imports, small stub files where a tool needs its own
-  folder), with no symlinks.
+- **Resolved (Unreleased):** AGENT-2 said tool-specific folders (`.claude/`,
+  `.cursor/`) are symlinks to `.agents/rules/`. Git checks symlinks out as plain
+  text files on Windows without Developer Mode and `core.symlinks`, and the
+  tools don't read the same rule format (Cursor's `.mdc` with `globs`, Claude
+  Code's `.md` with `paths`). Proposal: tool entry points import or point to
+  `.agents/rules/` instead (`CLAUDE.md` with `@` imports, small stub files where
+  a tool needs its own folder), with no symlinks.

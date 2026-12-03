@@ -42,6 +42,16 @@ editing any content file reloads the page.
 **Operator only** (AGENT-6): deploying the site with `bun run deploy`, to the
 `ordo` Cloudflare Worker (`docs/operations/release.md`).
 
+## Rule files
+
+Always-on rules (`ordo.mdc`, `agent-workflow.mdc`, `layers.mdc`) load through
+`CLAUDE.md`. Read the path-scoped ones before changing their paths (AGENT-2).
+
+| Rule file                   | Paths             |
+| --------------------------- | ----------------- |
+| `.agents/rules/client.mdc`  | `client/**`       |
+| `.agents/rules/content.mdc` | `core/content/**` |
+
 ## Project-specific rules
 
 - **Writing Ordo content:** see `.agents/rules/content.mdc`. In short: plain
