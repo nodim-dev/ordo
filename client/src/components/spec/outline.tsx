@@ -1,7 +1,7 @@
-import type { Rule, Section } from "@/core/spec/entity.ts";
+import type { Rule, SectionEntry } from "@/core/spec/entity.ts";
 
 /** The right-hand outline: a page's sections and the rules it defines. */
-export function SpecOutline({ sections, rules }: { sections: Section[]; rules: Rule[] }) {
+export function SpecOutline({ sections, rules }: { sections: SectionEntry[]; rules: Rule[] }) {
   if (sections.length === 0 && rules.length === 0) return null;
   return (
     <nav aria-label="On this page" className="space-y-4 text-sm">

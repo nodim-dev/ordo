@@ -6,9 +6,11 @@ import { routes } from "@/client/app.tsx";
 import { $settings } from "@/client/state/settings/index.ts";
 import { getCore, getOpinionOfRule, spec } from "@/client/state/spec/index.ts";
 
-function renderAt(path: string) {
+/** Renders the page at a path, once its body has loaded. */
+async function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   render(<RouterProvider router={router} />);
+  await screen.findByRole("heading", { level: 1 });
   return router;
 }
 
@@ -21,8 +23,8 @@ describe("core section page", () => {
   const section = getCore().sections.find((item) => item.ruleIds.length > 0);
   if (!section) throw new Error("The content has no core section with rules.");
 
-  it("renders the section with an anchor for each of its rules", () => {
-    renderAt(section.route);
+  it("renders the section with an anchor for each of its rules", async () => {
+    await renderAt(section.route);
     expect(screen.getByRole("heading", { level: 1, name: section.title })).toBeTruthy();
     expect(screen.queryByRole("heading", { level: 2, name: new RegExp(section.title) })).toBeNull();
     for (const id of section.ruleIds) {
@@ -30,8 +32,8 @@ describe("core section page", () => {
     }
   });
 
-  it("shows how each rule is checked", () => {
-    renderAt(section.route);
+  it("shows how each rule is checked", async () => {
+    await renderAt(section.route);
     for (const id of section.ruleIds) {
       const rule = spec.rules.find((item) => item.id === id);
       if (!rule || rule.checks.length === 0) continue;
@@ -43,9 +45,9 @@ describe("core section page", () => {
     }
   });
 
-  it("links rule references to the rule", () => {
+  it("links rule references to the rule", async () => {
     const rule = spec.rules.find((item) => item.route.startsWith(section.route));
-    renderAt(section.route);
+    await renderAt(section.route);
     const references = [...document.querySelectorAll<HTMLAnchorElement>("a[data-ref]")];
     for (const reference of references) {
       const target = spec.rules.find((item) => item.id === reference.dataset.ref);
@@ -60,7 +62,7 @@ describe("core section page", () => {
       item.ruleIds.some((id) => getOpinionOfRule(id)),
     );
     if (!withOpinion) return;
-    renderAt(withOpinion.route);
+    await renderAt(withOpinion.route);
     expect(document.querySelector("aside.spec-opinion")).toBeTruthy();
 
     await userEvent.click(screen.getByRole("button", { name: "Collapse opinions" }));

@@ -1,6 +1,6 @@
 import type { Root } from "hast";
 import type { ReactNode } from "react";
-import type { Rule, Section } from "@/core/spec/entity.ts";
+import type { Rule, SectionEntry } from "@/core/spec/entity.ts";
 import { SpecContent } from "./content.tsx";
 import { SpecOutline } from "./outline.tsx";
 
@@ -18,7 +18,7 @@ export function SpecDocumentPage({
   title: ReactNode;
   header?: ReactNode;
   body: Root;
-  sections?: Section[];
+  sections?: SectionEntry[];
   rules?: Rule[];
   footer?: ReactNode;
 }) {

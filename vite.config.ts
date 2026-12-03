@@ -18,6 +18,13 @@ export default defineConfig({
   build: {
     outDir: resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,
+    rolldownOptions: {
+      output: {
+        // Libraries change less often than the content and the site's code, so
+        // they get their own chunk that stays cached across those deploys.
+        codeSplitting: { groups: [{ name: "vendor", test: /node_modules/ }] },
+      },
+    },
   },
   server: { port: 9301 },
 });

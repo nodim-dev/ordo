@@ -1,6 +1,6 @@
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLoaderData, useParams } from "react-router";
 import { getSource } from "@/client/state/spec/index.ts";
 import { Button } from "@/client/ui/button.tsx";
 import { NotFound } from "./not-found.tsx";
@@ -8,11 +8,12 @@ import { NotFound } from "./not-found.tsx";
 export function Source() {
   const path = useParams()["*"] ?? "";
   const source = getSource(path);
+  const text = useLoaderData<string | null>();
   const [copied, setCopied] = useState(false);
-  if (!source) return <NotFound />;
+  if (!source || text === null) return <NotFound />;
 
   const copy = async () => {
-    await navigator.clipboard.writeText(source.text);
+    await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -34,7 +35,7 @@ export function Source() {
         </Button>
       </div>
       <pre className="border-border bg-muted mt-6 overflow-x-auto rounded-lg border p-4 text-sm leading-relaxed">
-        <code>{source.text}</code>
+        <code>{text}</code>
       </pre>
     </div>
   );

@@ -1,27 +1,31 @@
-import spec from "virtual:ordo/spec";
-import type { Opinion, Rule, Section, SpecDocument } from "@/core/spec/entity.ts";
+import spec, { bodies, sourceTexts } from "virtual:ordo/spec";
+import type { Root } from "hast";
+import type { DocumentEntry, Opinion, Rule, SectionEntry } from "@/core/spec/entity.ts";
 
-/** The spec is built into the bundle at build time, so lookups are synchronous. */
+/**
+ * The spec's index is built into the bundle at build time, so lookups are
+ * synchronous. Page bodies and source texts are loaded per page, by route.
+ */
 export { spec };
 
 const documentsById = new Map(spec.documents.map((document) => [document.id, document]));
 const rulesById = new Map(spec.rules.map((rule) => [rule.id, rule]));
 
-export function getDocument(id: string): SpecDocument | undefined {
+export function getDocument(id: string): DocumentEntry | undefined {
   return documentsById.get(id);
 }
 
-export function getCore(): SpecDocument {
+export function getCore(): DocumentEntry {
   const core = documentsById.get("core");
   if (!core) throw new Error("The content has no ORDO.md.");
   return core;
 }
 
-export function getCoreSection(slug: string): Section | undefined {
+export function getCoreSection(slug: string): SectionEntry | undefined {
   return getCore().sections.find((section) => section.slug === slug);
 }
 
-export function getExtensions(): SpecDocument[] {
+export function getExtensions(): DocumentEntry[] {
   return spec.documents.filter((document) => document.kind === "extension");
 }
 
@@ -39,6 +43,18 @@ export function getOpinionOfRule(ruleId: string): Opinion | undefined {
 
 export function getSource(path: string) {
   return spec.sources.find((source) => source.path === path);
+}
+
+/** The body of the page at a route: a document, or a core section. */
+export async function loadBody(route: string): Promise<Root | null> {
+  const load = bodies[route];
+  return load ? (await load()).default : null;
+}
+
+/** The text of the source file at a route. */
+export async function loadSourceText(route: string): Promise<string | null> {
+  const load = sourceTexts[route];
+  return load ? (await load()).default : null;
 }
 
 /** The document a rule lives in, with a readable label ("Core §3", "rust"). */

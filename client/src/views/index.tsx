@@ -1,14 +1,17 @@
-import { Link } from "react-router";
+import type { Root } from "hast";
+import { Link, useLoaderData } from "react-router";
 import { SpecDocumentPage } from "@/client/components/spec/document-page.tsx";
 import { getCore } from "@/client/state/spec/index.ts";
 
 export function Home() {
   const core = getCore();
+  const body = useLoaderData<Root | null>();
+  if (!body) return null;
   return (
     <SpecDocumentPage
       eyebrow={core.version && `Version ${core.version}`}
       title={core.title}
-      body={core.body}
+      body={body}
       footer={
         <ol className="grid gap-2 sm:grid-cols-2">
           {core.sections.map((section) => (

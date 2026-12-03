@@ -1,16 +1,18 @@
-import { Link } from "react-router";
+import type { Root } from "hast";
+import { Link, useLoaderData } from "react-router";
 import { SpecDocumentPage } from "@/client/components/spec/document-page.tsx";
 import { getDocument, spec } from "@/client/state/spec/index.ts";
 import { NotFound } from "./not-found.tsx";
 
 export function Templates() {
   const document = getDocument("templates/README");
-  if (!document) return <NotFound />;
+  const body = useLoaderData<Root | null>();
+  if (!document || !body) return <NotFound />;
   const files = spec.sources.filter((source) => source.path.startsWith("templates/"));
   return (
     <SpecDocumentPage
       title={document.title}
-      body={document.body}
+      body={body}
       sections={document.sections}
       footer={
         <div>

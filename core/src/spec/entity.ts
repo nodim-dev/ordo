@@ -124,3 +124,23 @@ export type Spec = {
   listedExtensions: string[];
   problems: Problem[];
 };
+
+/** A section without its body, for the site's index. */
+export type SectionEntry = Omit<Section, "body">;
+
+/** A document without its bodies, for the site's index. */
+export type DocumentEntry = Omit<SpecDocument, "body" | "sections"> & {
+  sections: SectionEntry[];
+};
+
+/** A source file without its text, for the site's index. */
+export type SourceEntry = Omit<SourceFile, "text">;
+
+/**
+ * What the site loads up front: everything but page bodies and source texts,
+ * which it loads per page, by route.
+ */
+export type SpecIndex = Omit<Spec, "documents" | "sources"> & {
+  documents: DocumentEntry[];
+  sources: SourceEntry[];
+};

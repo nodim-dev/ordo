@@ -10,6 +10,10 @@ All notable changes to Ordo and its site. The format follows
 
 - **Site:** wider pages and outline, and thin themed scrollbars without arrow
   buttons.
+- **Site:** pages load faster. Each page's text and each template file is a
+  chunk of its own, loaded when the page opens, and the libraries are a separate
+  chunk that stays cached across deploys. The first load is about 600 KB of
+  JavaScript instead of 1.1 MB.
 
 ## [0.3.0] - 2026-12-03
 

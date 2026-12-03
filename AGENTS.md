@@ -24,8 +24,11 @@ and is built from the same Markdown that agents read, so the two can't drift apa
 | Dev tools     | `tools/`                                   | `check.ts` (content check), `content.ts` (file reader), `vite-spec.ts` (Vite plugin) |
 
 How the content reaches the site: `tools/vite-spec.ts` reads `core/content/ordo/`,
-runs `parseSpec` from `core`, and serves the result as `virtual:ordo/spec`. In dev,
-editing any content file reloads the page.
+runs `parseSpec` and `splitSpec` from `core`, and serves the result as
+`virtual:ordo/spec`. That module holds the index (titles, routes, rules, opinions),
+and imports each page body and source text lazily, so each is a chunk of its own
+that the router's loaders fetch for the page being opened. In dev, editing any
+content file reloads the page.
 
 ## Commands
 

@@ -1,4 +1,5 @@
-import { Link, useParams } from "react-router";
+import type { Root } from "hast";
+import { Link, useLoaderData, useParams } from "react-router";
 import { SpecDocumentPage } from "@/client/components/spec/document-page.tsx";
 import { getCore, getCoreSection, getRule } from "@/client/state/spec/index.ts";
 import type { Rule } from "@/core/spec/entity.ts";
@@ -7,7 +8,8 @@ import { NotFound } from "../not-found.tsx";
 export function CoreSection() {
   const { slug = "" } = useParams();
   const section = getCoreSection(slug);
-  if (!section?.body) return <NotFound />;
+  const body = useLoaderData<Root | null>();
+  if (!section || !body) return <NotFound />;
 
   const sections = getCore().sections;
   const index = sections.indexOf(section);
@@ -21,7 +23,7 @@ export function CoreSection() {
     <SpecDocumentPage
       eyebrow={`Core §${section.number}`}
       title={section.title}
-      body={section.body}
+      body={body}
       rules={rules}
       footer={
         <div className="flex justify-between gap-4 text-sm">
