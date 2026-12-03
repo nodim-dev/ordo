@@ -6,6 +6,15 @@ All notable changes to Ordo and its site. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Riposte (`ext/riposte.md`) closes its two declared gaps. The client takes a
+  `fetch` option, so a Tauri app sends requests through its `api_request` bridge
+  and tests pass a fake `fetch` (RP-1). Error bodies carry a stable `code`, with
+  `message` for developers only; the server helpers take the app's union of error
+  codes (RP-5). RP-6 now spells out the field errors: a code and wording params
+  per field, never the user's input. The "Gaps in Riposte today" section is gone.
+
 ## [0.1.1] - 2026-11-30
 
 ### Added
