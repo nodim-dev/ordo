@@ -711,7 +711,9 @@ _Checked by: lint, check._
   a name. If a name gets too long, the folder nesting is too deep.
 - Unexported helpers inside a module are named locally (`isActive`, `toRow`).
 - `tools/check-names.ts` checks the names that drift most: components, stores
-  and hooks, and the factories of services, repos and libs (STACK-7).
+  and hooks, and the factories of services, repos and libs (STACK-7). A file
+  that deviates says so in an `ordo-ignore` comment (STACK-7):
+  `// ordo-ignore MOD-4: <reason>`.
 
 > **Opinion: the concept comes first.** The path and the name are two spellings of
 > the same thing. Because of that, a symbol only moves when its domain, thing or
@@ -761,7 +763,9 @@ exports `parseInvoice`). _Checked by: check, review._
 - A verb names an activity, and an activity has no edges: `parse.ts` collects
   everything that has anything to do with parsing.
 - No grab-bag names: `utils`, `helpers`, `common`, `misc`. They say where code was
-  put, not what it is (PRIN-8). `tools/check-names.ts` flags them.
+  put, not what it is (PRIN-8). `tools/check-names.ts` flags them. A generated
+  file you keep under its generator's name (shadcn's `ui/utils.ts`) is a
+  deviation: `// ordo-ignore MOD-8: <reason>`.
 
 **MOD-9. A module that outgrows one concern becomes a folder.** When a file holds
 several sub-concerns (a parser that also resolves links and builds previews), it
@@ -871,7 +875,9 @@ turned off can say why). ESLint and Prettier aren't used. _Checked by: lint._
   `biome ci`, which fails on any formatting difference or lint warning.
 - Start from the recommended rules. Turn a rule off only with a comment in
   `biome.jsonc` saying why. A deviation in code is a `biome-ignore` comment that
-  names the rule ID and the reason.
+  names the rule ID and the reason. Ordo's own check scripts read the same
+  shape, with Ordo's rule ID: `// ordo-ignore MOD-8: <reason>`. Each script
+  acts only on the rules it checks.
 - **The §3 table is enforced by Biome:** path aliases (`@/client`, `@/core`,
   `@/server`), and an `overrides` entry per layer with `noRestrictedImports` for
   what that layer must not import. Cross-layer imports use the aliases.

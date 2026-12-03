@@ -63,4 +63,21 @@ describe("checkNames", () => {
       ["server/src/helpers", "MOD-8"],
     ]);
   });
+
+  it("skips a rule the file deviates from, with a reason", () => {
+    const problems = checkNames([
+      file("client/src/ui/utils.ts", "// ordo-ignore MOD-8: shadcn's cn()\nexport function cn() {}\n"),
+      file("client/src/state/theme/index.ts", "// ordo-ignore MOD-4: legacy\nexport const $mode = atom();\n"),
+      file("client/src/lib/helpers.ts", "// ordo-ignore MOD-8:\nexport function x() {}\n"),
+      file("client/src/helpers/date.ts", "// ordo-ignore MOD-8: dates\nexport function x() {}\n"),
+      file("client/src/state/user/index.ts", "// ordo-ignore MOD-8: wrong rule\nexport const $me = atom();\n"),
+      file("client/src/state/team/index.ts", "// ordo-ignore CLNT-5: other check\nexport const $crew = atom();\n"),
+    ]);
+    expect(problems.map((problem) => [problem.path, problem.name, problem.rule])).toEqual([
+      ["client/src/lib/helpers.ts", "helpers", "MOD-8"],
+      ["client/src/helpers", "helpers", "MOD-8"],
+      ["client/src/state/user/index.ts", "$me", "MOD-4"],
+      ["client/src/state/team/index.ts", "$crew", "MOD-4"],
+    ]);
+  });
 });

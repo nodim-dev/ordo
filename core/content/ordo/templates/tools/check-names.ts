@@ -12,6 +12,11 @@ import { join, relative } from "node:path";
  *
  * MOD-8: no grab-bag file or folder names (`utils`, `helpers`, `common`, `misc`).
  *
+ * A deviation is an `ordo-ignore` comment in the file that names the rule and the
+ * reason, like `// ordo-ignore MOD-8: shadcn's generated cn() helper`. It covers
+ * that file's own name and its exports, not its folders. Without a reason it
+ * doesn't count. Comments for other rules are left to their own checks.
+ *
  * Tests, `test/` folders and generated code are skipped. Run: `bun tools/check-names.ts`.
  */
 
@@ -35,22 +40,32 @@ export function checkNames(files: SourceFile[]): NameProblem[] {
   const grabBags = new Set<string>();
   for (const file of files) {
     if (isSkipped(file.path)) continue;
+    const ignored = getIgnoredRules(file.text);
     const segments = file.path.split("/");
     for (const [index, segment] of segments.entries()) {
       const name = segment.replace(/\.[^/]*$/, "");
       const path = segments.slice(0, index + 1).join("/");
       if (!GRAB_BAG_NAMES.has(name) || grabBags.has(path)) continue;
+      if (path === file.path && ignored.has("MOD-8")) continue;
       grabBags.add(path);
       problems.push({ path, name, expected: "a noun for what it holds", rule: "MOD-8" });
     }
     const check = getNameCheck(file.path);
-    if (!check) continue;
+    if (!check || ignored.has("MOD-4")) continue;
     for (const name of getExportNames(file.text)) {
       const expected = check(name);
       if (expected) problems.push({ path: file.path, name, expected, rule: "MOD-4" });
     }
   }
   return problems;
+}
+
+function getIgnoredRules(text: string): Set<NameProblem["rule"]> {
+  const ignored = new Set<NameProblem["rule"]>();
+  for (const match of text.matchAll(/^\s*\/\/\s*ordo-ignore\s+([A-Z]+-\d+):[ \t]*\S/gm)) {
+    if (match[1] === "MOD-4" || match[1] === "MOD-8") ignored.add(match[1]);
+  }
+  return ignored;
 }
 
 /** Returns what the name should look like, or null when it's fine or not checked. */

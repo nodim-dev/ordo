@@ -6,6 +6,14 @@ All notable changes to Ordo and its site. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Deviations from Ordo's check scripts are recorded in code with an
+  `ordo-ignore` comment: `// ordo-ignore MOD-8: <reason>`, the same shape as
+  `biome-ignore` (STACK-7). `tools/check-names.ts` honors it for MOD-4 and MOD-8,
+  for the file's own name and exports. A comment without a reason doesn't
+  count. MOD-8 uses shadcn's `ui/utils.ts` as the example.
+
 ### Changed
 
 - Riposte (`ext/riposte.md`) closes its two declared gaps. The client takes a
